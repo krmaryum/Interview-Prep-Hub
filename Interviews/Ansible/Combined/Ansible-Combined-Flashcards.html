@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansible Combined — Flashcards & Quiz</title>
+<style>
+:root{--bg:#0f1419;--panel:#1a2129;--panel2:#222b35;--text:#e6edf3;--muted:#8b98a5;--acc:#4aa3ff;--ok:#2ea043;--bad:#da3633;--B:#3fb950;--I:#d29922;--A:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:14px 18px 8px;max-width:980px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.4}
+.warn{background:#2d2208;border:1px solid #5a4410;color:#f0c86a;border-radius:8px;padding:6px 10px;font-size:.78rem;margin-top:8px}
+.bar{max-width:980px;margin:10px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid #2c3641}
+.grp button{border:0;background:none;color:var(--muted);padding:7px 11px;cursor:pointer;font-size:.85rem}
+.grp button.on{background:var(--acc);color:#fff}
+main{max-width:980px;margin:auto;padding:14px 18px 40px}
+.card{perspective:1200px;height:330px;cursor:pointer;user-select:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid #2c3641;overflow:auto}
+.back{transform:rotateY(180deg);background:#13261a;border-color:#245c34}
+.lv{position:absolute;top:12px;left:16px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#0b0f13}
+.lv.B{color:var(--B)}.lv.I{color:var(--I)}.lv.A{color:var(--A)}
+.num{position:absolute;top:12px;right:16px;color:var(--muted);font-size:.78rem}
+.en{font-size:1.25rem;line-height:1.45}
+.ru{font-size:1.02rem;color:#a9c7e8;margin-top:10px;line-height:1.45}
+.back .en{font-size:1.1rem}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--muted);font-size:.72rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:var(--acc)}
+.btn.ok{background:#173d22;border-color:#2ea043}.btn.bad{background:#401a1a;border-color:#da3633}
+.stats{text-align:center;color:var(--muted);margin-top:10px;font-size:.85rem}
+.list .item{background:var(--panel);border:1px solid #2c3641;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.list .q{font-weight:600}.list .a{color:#9fe2b0;margin-top:5px}
+.qz .q{background:var(--panel);border:1px solid #2c3641;border-radius:14px;padding:20px 22px;position:relative}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.opt.right{background:#173d22;border-color:var(--ok)}.opt.wrong{background:#401a1a;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{background:var(--panel);border-radius:14px;padding:24px;text-align:center}
+.big{font-size:2.4rem;font-weight:800;margin:6px 0}
+table.lvl{margin:12px auto;border-collapse:collapse}table.lvl td{padding:4px 12px;border-bottom:1px solid #2c3641}
+.hidden{display:none}
+@media(max-width:600px){.card{height:380px}.en{font-size:1.08rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ansible — Combined Interview Flashcards</h1>
+  <div class="sub">Prepared by: Muhammad Khalid Khan · Subject: Ansible · Sources: Study with Varsha (Video 1) + Edureka (Video 2), merged &amp; validated with official docs (30 Nov 2026) · Beginner → Advanced</div>
+  <div class="warn">This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.</div>
+</header>
+<div class="bar">
+  <div class="grp" id="mode"><button data-v="cards" class="on">Flashcards</button><button data-v="quiz">Quiz (MCQ)</button><button data-v="list">All cards</button></div>
+  <div class="grp" id="lang"><button data-v="both" class="on">Both</button><button data-v="en">English</button><button data-v="ru">Roman Urdu</button></div>
+  <div class="grp" id="level"><button data-v="all" class="on">All</button><button data-v="B">Beginner</button><button data-v="I">Intermediate</button><button data-v="A">Advanced</button></div>
+</div>
+<main>
+  <section id="cards">
+    <div class="card" id="card"><div class="inner">
+      <div class="face front"><span class="lv" id="fl"></span><span class="num" id="fn"></span><div class="en" id="fqe"></div><div class="ru" id="fqr"></div><div class="hint">Tap / Space to flip · ← → to move</div></div>
+      <div class="face back"><span class="lv" id="bl"></span><span class="num" id="bn"></span><div class="en" id="bae"></div><div class="ru" id="bar"></div></div>
+    </div></div>
+    <div class="ctl">
+      <button class="btn" id="prev">← Previous</button>
+      <button class="btn bad" id="again">✗ Again</button>
+      <button class="btn ok" id="know">✓ I know it</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="onlyAgain">Only "again" cards</button>
+      <button class="btn" id="restart">Start over</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section id="quiz" class="hidden qz"></section>
+  <section id="list" class="hidden list"></section>
+</main>
+<script>
+const CARDS = [{"lv": "B", "q_en": "What is Ansible mainly used for?", "q_ru": "Ansible zyada tar kis kaam ke liye use hota hai?", "a_en": "Open-source automation: configuration management, app deployment, orchestration, provisioning.", "a_ru": "Open-source automation: configuration management, app deployment, orchestration, provisioning.", "opts": ["Configuration management & automation", "Container orchestration only", "Source code version control", "Application performance monitoring"]}, {"lv": "B", "q_en": "Ansible's architecture is described as…", "q_ru": "Ansible ki architecture ko kya kehte hain?", "a_en": "Agentless — push over SSH, no agent on managed nodes.", "a_ru": "Agentless — SSH par push, managed nodes par koi agent nahi.", "opts": ["Agentless (push over SSH)", "Agent-based pull", "Event-based", "Master-slave with agents"]}, {"lv": "B", "q_en": "Which file lists the hosts Ansible manages?", "q_ru": "Ansible jin hosts ko manage karta hai unki list kis file mein hoti hai?", "a_en": "The inventory (INI/YAML file or dynamic plugin).", "a_ru": "Inventory (INI/YAML file ya dynamic plugin).", "opts": ["Inventory", "Playbook", "ansible.cfg", "Handler file"]}, {"lv": "B", "q_en": "What are the two types of inventory?", "q_ru": "Inventory ki do types kaun si hain?", "a_en": "Static (fixed file) and dynamic (fetched by a plugin, e.g. aws_ec2).", "a_ru": "Static (fixed file) aur dynamic (plugin se, jaise aws_ec2).", "opts": ["Static and dynamic", "Local and remote", "Public and private", "Core and extras"]}, {"lv": "B", "q_en": "In what format are playbooks written?", "q_ru": "Playbooks kis format mein likhe jate hain?", "a_en": "YAML — human-readable key-value format.", "a_ru": "YAML — human-readable key-value format.", "opts": ["YAML", "JSON only", "Ruby DSL", "XML"]}, {"lv": "B", "q_en": "What is idempotency?", "q_ru": "Idempotency kya hai?", "a_en": "Running the same playbook again makes no change if the system is already in the desired state.", "a_ru": "Wahi playbook dobara chalane se koi change nahi hota agar system pehle se desired state mein ho.", "opts": ["Same result on repeated runs; no change if already correct", "Running tasks in parallel", "Encrypting sensitive data", "Running only tagged tasks"]}, {"lv": "B", "q_en": "Default port Ansible uses to connect to Linux hosts?", "q_ru": "Linux hosts se connect hone ke liye Ansible ka default port?", "a_en": "22 (SSH).", "a_ru": "22 (SSH).", "opts": ["22", "80", "443", "5986"]}, {"lv": "B", "q_en": "What is the Ansible configuration file called?", "q_ru": "Ansible configuration file ka naam kya hai?", "a_en": "ansible.cfg (search: ANSIBLE_CONFIG → ./ → ~/.ansible.cfg → /etc/ansible/).", "a_ru": "ansible.cfg (talash: ANSIBLE_CONFIG → ./ → ~/.ansible.cfg → /etc/ansible/).", "opts": ["ansible.cfg", "ansible.yml", "hosts.cfg", "config.json"]}, {"lv": "B", "q_en": "What does 'become' do?", "q_ru": "'become' kya karta hai?", "a_en": "Privilege escalation — run tasks as another user, usually root via sudo.", "a_ru": "Privilege escalation — tasks ko doosre user (aksar sudo se root) ke tor par chalana.", "opts": ["Privilege escalation (sudo)", "Changes the inventory", "Encrypts a file", "Restarts a service"]}, {"lv": "B", "q_en": "Correct ad hoc command to test connectivity to all hosts?", "q_ru": "Saare hosts ki connectivity test karne ki sahi ad hoc command?", "a_en": "ansible all -m ping", "a_ru": "ansible all -m ping", "opts": ["ansible all -m ping", "ansible-playbook ping all", "ansible ping --all", "ansible -vault ping"]}, {"lv": "B", "q_en": "Current minimum control-node Python for ansible-core 2.20/2.21?", "q_ru": "ansible-core 2.20/2.21 ke liye control node par kam az kam Python?", "a_en": "Python 3.12 (supported 3.12–3.14). Python 2.6 is long obsolete.", "a_ru": "Python 3.12 (3.12–3.14 supported). Python 2.6 bohot purana ho chuka.", "opts": ["Python 3.12", "Python 2.6", "Python 3.6", "Python 2.7"]}, {"lv": "B", "q_en": "What is Ansible Tower called today?", "q_ru": "Ansible Tower ko aaj kya kehte hain?", "a_en": "Automation controller, part of Red Hat Ansible Automation Platform (upstream: AWX).", "a_ru": "Automation controller, Red Hat Ansible Automation Platform ka hissa (upstream: AWX).", "opts": ["Automation controller (in AAP)", "Ansible Galaxy", "Ansible Vault", "ansible-navigator"]}, {"lv": "B", "q_en": "Ansible vs Terraform — main difference?", "q_ru": "Ansible aur Terraform mein asal farq?", "a_en": "Terraform provisions infrastructure; Ansible configures servers and deploys apps.", "a_ru": "Terraform infrastructure banata hai; Ansible servers configure aur apps deploy karta hai.", "opts": ["Terraform provisions, Ansible configures", "Both only provision", "Ansible provisions, Terraform configures", "Terraform is agentless, Ansible is agent-based"]}, {"lv": "B", "q_en": "What does FQCN stand for (e.g. ansible.builtin.copy)?", "q_ru": "FQCN ka matlab kya hai (jaise ansible.builtin.copy)?", "a_en": "Fully Qualified Collection Name — namespace.collection.module.", "a_ru": "Fully Qualified Collection Name — namespace.collection.module.", "opts": ["Fully Qualified Collection Name", "Final Queue Control Node", "File Quick Copy Name", "Full Query Config Notation"]}, {"lv": "I", "q_en": "What are roles used for?", "q_ru": "Roles kis liye use hote hain?", "a_en": "To organise playbooks into reusable components (tasks, handlers, templates, vars, defaults, files).", "a_ru": "Playbooks ko reusable components (tasks, handlers, templates, vars, defaults, files) mein organise karne ke liye.", "opts": ["Organise reusable components", "Encrypt passwords", "Gather facts", "Define inventory groups only"]}, {"lv": "I", "q_en": "When does a handler run?", "q_ru": "Handler kab chalta hai?", "a_en": "Only when notified by a task that reported 'changed' — once, at the end of the play.", "a_ru": "Sirf tab jab 'changed' wala task notify kare — play ke aakhir mein ek dafa.", "opts": ["Only when notified by a changed task", "Before every task", "On every playbook run", "Only in check mode"]}, {"lv": "I", "q_en": "What does 'register' do?", "q_ru": "'register' kya karta hai?", "a_en": "Saves a task's output into a variable.", "a_ru": "Task ka output ek variable mein save karta hai.", "opts": ["Stores task output in a variable", "Registers a host in inventory", "Adds a role to Galaxy", "Registers a handler"]}, {"lv": "I", "q_en": "import_tasks vs include_tasks?", "q_ru": "import_tasks vs include_tasks?", "a_en": "import = static (parse time); include = dynamic (run time).", "a_ru": "import = static (parse time); include = dynamic (run time).", "opts": ["import static, include dynamic", "import dynamic, include static", "Both dynamic", "No difference"]}, {"lv": "I", "q_en": "Which module gathers facts?", "q_ru": "Facts kaun sa module gather karta hai?", "a_en": "The setup module.", "a_ru": "Setup module.", "opts": ["setup", "gather", "facts", "debug"]}, {"lv": "I", "q_en": "What does delegate_to do?", "q_ru": "delegate_to kya karta hai?", "a_en": "Runs one task on a different specific host (e.g. load balancer, localhost).", "a_ru": "Ek task ko kisi doosre khaas host par chalata hai (jaise load balancer, localhost).", "opts": ["Runs a task on another specific host", "Runs the task on all hosts", "Delegates sudo rights", "Delegates vault passwords"]}, {"lv": "I", "q_en": "Run only tasks tagged 'git'?", "q_ru": "Sirf 'git' tag wale tasks kaise chalayen?", "a_en": "ansible-playbook site.yml --tags git", "a_ru": "ansible-playbook site.yml --tags git", "opts": ["--tags git", "--limit git", "--only git", "--skip-tags git"]}, {"lv": "I", "q_en": "Which module supports pipes and redirection?", "q_ru": "Kaun sa module pipes aur redirection support karta hai?", "a_en": "shell (command runs without a shell).", "a_ru": "shell (command baghair shell ke chalta hai).", "opts": ["shell", "command", "raw only", "copy"]}, {"lv": "I", "q_en": "Templating engine used by Ansible?", "q_ru": "Ansible kaun sa templating engine use karta hai?", "a_en": "Jinja2 (template module, .j2 files).", "a_ru": "Jinja2 (template module, .j2 files).", "opts": ["Jinja2", "Mustache", "Handlebars", "ERB"]}, {"lv": "I", "q_en": "Encrypt a single variable with Vault?", "q_ru": "Vault se akela variable kaise encrypt karein?", "a_en": "ansible-vault encrypt_string 'value' --name 'var'", "a_ru": "ansible-vault encrypt_string 'value' --name 'var'", "opts": ["ansible-vault encrypt_string", "ansible-vault create_var", "ansible encrypt -v", "ansible-galaxy encrypt"]}, {"lv": "I", "q_en": "Hide a task's secret output even with -v?", "q_ru": "-v ke saath bhi task ka secret output kaise chhupayen?", "a_en": "no_log: true", "a_ru": "no_log: true", "opts": ["no_log: true", "hide: true", "silent: yes", "verbose: false"]}, {"lv": "I", "q_en": "Dry run a playbook and show file differences?", "q_ru": "Playbook ka dry run aur files ka farq kaise dekhein?", "a_en": "--check --diff", "a_ru": "--check --diff", "opts": ["--check --diff", "--dry --show", "--plan", "--syntax-check only"]}, {"lv": "I", "q_en": "Install nginx only on Amazon Linux among 50 servers?", "q_ru": "50 servers mein se sirf Amazon Linux par nginx?", "a_en": "Gather facts + when: ansible_facts['distribution'] == 'Amazon'", "a_ru": "Facts gather + when: ansible_facts['distribution'] == 'Amazon'", "opts": ["Facts + when on distribution", "Use delegate_to", "Use serial: 1", "Use no_log"]}, {"lv": "I", "q_en": "Role defaults vs role vars priority?", "q_ru": "Role defaults vs role vars ki priority?", "a_en": "defaults = lowest; vars = high.", "a_ru": "defaults = sab se kam; vars = zyada.", "opts": ["defaults lowest, vars high", "defaults highest", "Both equal", "vars lowest"]}, {"lv": "I", "q_en": "Which variables always win in precedence?", "q_ru": "Precedence mein kaun se variables hamesha jeet-te hain?", "a_en": "Extra vars passed with -e.", "a_ru": "-e se diye gaye extra vars.", "opts": ["Extra vars (-e)", "Role defaults", "Inventory vars", "Facts"]}, {"lv": "I", "q_en": "Is 'AskPass' a module? What is its default?", "q_ru": "Kya 'AskPass' module hai? Default kya hai?", "a_en": "No — it's the ask_pass setting / --ask-pass (-k); default false.", "a_ru": "Nahi — yeh ask_pass setting / --ask-pass (-k) hai; default false.", "opts": ["Setting, default false", "Module, default true", "Module, default false", "Plugin, default true"]}, {"lv": "A", "q_en": "What does serial control?", "q_ru": "serial kya control karta hai?", "a_en": "How many hosts the play runs on per batch — used for rolling updates.", "a_ru": "Har batch mein kitne hosts par play chale — rolling updates ke liye.", "opts": ["Batch size per run (rolling)", "Number of forks", "Task order", "SSH timeout"]}, {"lv": "A", "q_en": "Default execution strategy?", "q_ru": "Default execution strategy kaun si hai?", "a_en": "linear (others: free, host_pinned, debug).", "a_ru": "linear (doosri: free, host_pinned, debug).", "opts": ["linear", "free", "host_pinned", "parallel"]}, {"lv": "A", "q_en": "async: 600, poll: 0 means…", "q_ru": "async: 600, poll: 0 ka matlab…", "a_en": "Run in background up to 600 s, don't wait (fire and forget); check later with async_status.", "a_ru": "Background mein 600 s tak chalao, intezar mat karo; baad mein async_status se check.", "opts": ["Background, fire and forget", "Retry 600 times", "Wait 600 s before start", "Poll every 600 s"]}, {"lv": "A", "q_en": "Reduce SSH overhead in ansible.cfg?", "q_ru": "ansible.cfg mein SSH overhead kaise kam karein?", "a_en": "pipelining = True (plus ControlPersist).", "a_ru": "pipelining = True (saath ControlPersist).", "opts": ["pipelining = True", "forks = 1", "gather_facts = true", "host_key_checking = true"]}, {"lv": "A", "q_en": "Try / catch / finally in Ansible?", "q_ru": "Ansible mein try / catch / finally?", "a_en": "block / rescue / always.", "a_ru": "block / rescue / always.", "opts": ["block / rescue / always", "try / except / finally", "when / else / end", "pre_tasks / tasks / post_tasks"]}, {"lv": "A", "q_en": "AWS dynamic inventory plugin and file-name rule?", "q_ru": "AWS dynamic inventory plugin aur file naam ka usool?", "a_en": "amazon.aws.aws_ec2; file must end with aws_ec2.yml; needs boto3 + credentials.", "a_ru": "amazon.aws.aws_ec2; file ka naam aws_ec2.yml par khatam; boto3 + credentials chahiye.", "opts": ["amazon.aws.aws_ec2, *aws_ec2.yml", "ec2.py script only", "aws_inventory.ini", "community.aws.ec2_dyn"]}, {"lv": "A", "q_en": "Module to launch EC2 instances today?", "q_ru": "Aaj EC2 instances launch karne ka module?", "a_en": "amazon.aws.ec2_instance (old 'ec2' module was removed).", "a_ru": "amazon.aws.ec2_instance (purana 'ec2' module hata diya gaya).", "opts": ["amazon.aws.ec2_instance", "ec2", "aws_ec2", "community.aws.ec2_start"]}, {"lv": "A", "q_en": "Reach private servers through a bastion?", "q_ru": "Bastion ke zariye private servers tak kaise pohanchein?", "a_en": "ansible_ssh_common_args with ProxyJump (-J) or ProxyCommand.", "a_ru": "ansible_ssh_common_args mein ProxyJump (-J) ya ProxyCommand.", "opts": ["ansible_ssh_common_args ProxyJump", "delegate_to bastion", "ansible_port 22", "become_user bastion"]}, {"lv": "A", "q_en": "Container image with ansible-core + collections + deps?", "q_ru": "ansible-core + collections + deps wali container image?", "a_en": "Execution environment (built with ansible-builder, run with ansible-navigator).", "a_ru": "Execution environment (ansible-builder se banti, ansible-navigator se chalti).", "opts": ["Execution environment", "Galaxy role", "Inventory plugin", "Callback plugin"]}, {"lv": "A", "q_en": "Run automation automatically on alerts/webhooks?", "q_ru": "Alerts/webhooks par automation khud kaise chale?", "a_en": "Event-Driven Ansible with rulebooks (sources, rules, actions).", "a_ru": "Event-Driven Ansible, rulebooks ke saath (sources, rules, actions).", "opts": ["Event-Driven Ansible", "ansible-pull", "Callback plugin", "check mode"]}];
+const LVN={B:"Beginner",I:"Intermediate",A:"Advanced"};
+let lang="both", level="all", deck=[], pos=0, marks={}, onlyAgain=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function pool(){return CARDS.map((c,i)=>({...c,id:i})).filter(c=>level==="all"||c.lv===level)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){deck=pool();if(onlyAgain)deck=deck.filter(c=>marks[c.id]==="again");pos=0;render()}
+function txt(en,ru){if(lang==="both"&&en===ru)return [en,""];return [lang!=="ru"?en:"", lang!=="en"?ru:""]}
+function render(){
+  $("card").classList.remove("flip");
+  if(!deck.length){$("fqe").textContent=onlyAgain?"No cards marked \"again\" 🎉":"No cards";$("fqr").textContent="";$("fl").textContent="";$("fn").textContent="";stats();return}
+  const c=deck[pos];const [qe,qr]=txt(c.q_en,c.q_ru);const [ae,ar]=txt(c.a_en,c.a_ru);
+  $("fqe").textContent=qe;$("fqr").textContent=qr;$("bae").textContent=ae;$("bar").textContent=ar;
+  for(const k of ["fl","bl"]){$(k).textContent=LVN[c.lv];$(k).className="lv "+c.lv}
+  $("fn").textContent=$("bn").textContent=(pos+1)+" / "+deck.length;stats()}
+function stats(){const p=pool();const k=p.filter(c=>marks[c.id]==="know").length,a=p.filter(c=>marks[c.id]==="again").length;
+  $("stats").textContent=`✓ Know: ${k}   ✗ Again: ${a}   Not marked: ${p.length-k-a}   (${p.length} cards in this level filter)`}
+function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+function mark(m){if(!deck.length)return;marks[deck[pos].id]=m;move(1)}
+$("card").onclick=()=>$("card").classList.toggle("flip");
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("know").onclick=()=>mark("know");$("again").onclick=()=>mark("again");
+$("shuffle").onclick=()=>{shuffle(deck);pos=0;render()};
+$("onlyAgain").onclick=()=>{onlyAgain=true;build()};
+$("restart").onclick=()=>{onlyAgain=false;marks={};build()};
+document.addEventListener("keydown",e=>{if($("cards").classList.contains("hidden"))return;
+  if(e.code==="Space"){e.preventDefault();$("card").classList.toggle("flip")}
+  if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+// list
+function renderList(){$("list").innerHTML=pool().map((c,i)=>{const [qe,qr]=txt(c.q_en,c.q_ru),[ae,ar]=txt(c.a_en,c.a_ru);
+ return `<div class="item"><span class="lv ${c.lv}" style="position:static">${LVN[c.lv]}</span> <b>${i+1}.</b> <div class="q">${esc(qe)}${qr?`<div class="ru">${esc(qr)}</div>`:""}</div><div class="a">${esc(ae)}${ar?`<div class="ru">${esc(ar)}</div>`:""}</div></div>`}).join("")}
+// quiz
+let qz=[],qi=0,score=0,wrong=[],answers=[];
+function startQuiz(list){qz=shuffle((list||pool()).map(c=>({...c,o:shuffle(c.opts.map((t,i)=>({t,ok:i===0})))})));qi=0;score=0;wrong=[];answers=[];showQ()}
+function showQ(){const s=$("quiz");if(!qz.length){s.innerHTML="<div class='res'>No questions for this level.</div>";return}
+ if(qi>=qz.length)return result();const c=qz[qi];const [qe,qr]=txt(c.q_en,c.q_ru);
+ s.innerHTML=`<div class="q"><span class="lv ${c.lv}">${LVN[c.lv]}</span><span class="num">${qi+1} / ${qz.length} · Score ${score}</span><div style="margin-top:18px" class="en">${esc(qe)}</div>${qr?`<div class="ru">${esc(qr)}</div>`:""}
+ ${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o.t)}</button>`).join("")}
+ <div id="fb" class="stats"></div><div class="ctl"><button class="btn hidden" id="nq">Next question →</button></div></div>`;
+ s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){const c=qz[qi];const bs=$("quiz").querySelectorAll(".opt");bs.forEach(b=>b.disabled=true);
+ const ok=c.o[i].ok;c.o.forEach((o,k)=>{if(o.ok)bs[k].classList.add("right")});if(!ok){bs[i].classList.add("wrong");wrong.push(c)}else score++;
+ answers.push({lv:c.lv,ok});const [ae,ar]=txt(c.a_en,c.a_ru);$("fb").innerHTML=(ok?"✓ Correct. ":"✗ Not quite. ")+esc(ae)+(ar?"<br><span class='ru'>"+esc(ar)+"</span>":"");
+ const n=$("nq");n.classList.remove("hidden");n.onclick=()=>{qi++;showQ()}}
+function result(){const pct=Math.round(score*100/qz.length);const per={};answers.forEach(a=>{per[a.lv]=per[a.lv]||[0,0];per[a.lv][1]++;if(a.ok)per[a.lv][0]++});
+ $("quiz").innerHTML=`<div class="res"><div>Your score</div><div class="big">${score} / ${qz.length} (${pct}%)</div>
+ <table class="lvl">${["B","I","A"].filter(l=>per[l]).map(l=>`<tr><td>${LVN[l]}</td><td>${per[l][0]} / ${per[l][1]}</td><td>${Math.round(per[l][0]*100/per[l][1])}%</td></tr>`).join("")}</table>
+ <div class="ctl"><button class="btn" id="newq">New quiz</button>${wrong.length?`<button class="btn bad" id="rw">Retry only wrong ones (${wrong.length})</button>`:""}</div></div>`;
+ $("newq").onclick=()=>startQuiz();if(wrong.length)$("rw").onclick=()=>startQuiz(wrong.map(w=>CARDS[w.id]? {...CARDS[w.id],id:w.id}:w))}
+// toggles
+function grp(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+let mode="cards";
+function show(){["cards","quiz","list"].forEach(m=>$(m).classList.toggle("hidden",m!==mode));if(mode==="list")renderList();if(mode==="quiz")startQuiz()}
+grp("mode",v=>{mode=v;show()});
+grp("lang",v=>{lang=v;render();if(mode==="list")renderList();if(mode==="quiz")showQ()});
+grp("level",v=>{level=v;onlyAgain=false;build();show()});
+build();
+</script>
+</body>
+</html>

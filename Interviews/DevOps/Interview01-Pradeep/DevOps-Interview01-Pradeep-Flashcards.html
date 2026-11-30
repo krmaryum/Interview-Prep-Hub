@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Interview 01 — Flashcards & Quiz</title>
+<style>
+:root{--bg:#0f1419;--panel:#1a2129;--panel2:#222b35;--text:#e6edf3;--muted:#8b98a5;--acc:#4aa3ff;--ok:#2ea043;--bad:#da3633;--B:#3fb950;--I:#d29922;--A:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:14px 18px 8px;max-width:980px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.4}
+.warn{background:#2d2208;border:1px solid #5a4410;color:#f0c86a;border-radius:8px;padding:6px 10px;font-size:.78rem;margin-top:8px}
+.bar{max-width:980px;margin:10px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid #2c3641}
+.grp button{border:0;background:none;color:var(--muted);padding:7px 11px;cursor:pointer;font-size:.85rem}
+.grp button.on{background:var(--acc);color:#fff}
+main{max-width:980px;margin:auto;padding:14px 18px 40px}
+.card{perspective:1200px;height:330px;cursor:pointer;user-select:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid #2c3641;overflow:auto}
+.back{transform:rotateY(180deg);background:#13261a;border-color:#245c34}
+.lv{position:absolute;top:12px;left:16px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#0b0f13}
+.lv.B{color:var(--B)}.lv.I{color:var(--I)}.lv.A{color:var(--A)}
+.num{position:absolute;top:12px;right:16px;color:var(--muted);font-size:.78rem}
+.en{font-size:1.25rem;line-height:1.45}
+.ru{font-size:1.02rem;color:#a9c7e8;margin-top:10px;line-height:1.45}
+.back .en{font-size:1.1rem}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--muted);font-size:.72rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:var(--acc)}
+.btn.ok{background:#173d22;border-color:#2ea043}.btn.bad{background:#401a1a;border-color:#da3633}
+.stats{text-align:center;color:var(--muted);margin-top:10px;font-size:.85rem}
+.list .item{background:var(--panel);border:1px solid #2c3641;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.list .q{font-weight:600}.list .a{color:#9fe2b0;margin-top:5px}
+.qz .q{background:var(--panel);border:1px solid #2c3641;border-radius:14px;padding:20px 22px;position:relative}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.opt.right{background:#173d22;border-color:var(--ok)}.opt.wrong{background:#401a1a;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{background:var(--panel);border-radius:14px;padding:24px;text-align:center}
+.big{font-size:2.4rem;font-weight:800;margin:6px 0}
+table.lvl{margin:12px auto;border-collapse:collapse}table.lvl td{padding:4px 12px;border-bottom:1px solid #2c3641}
+.hidden{display:none}
+@media(max-width:600px){.card{height:380px}.en{font-size:1.08rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>DevOps Interview 01 — Flashcards</h1>
+  <div class="sub">Prepared by: Muhammad Khalid Khan · Subject: DevOps · Source: Edureka — DevOps Interview Preparation webinar · validated with official docs (30 Nov 2026) · Beginner → Advanced</div>
+  <div class="warn">This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.</div>
+</header>
+<div class="bar">
+  <div class="grp" id="mode"><button data-v="cards" class="on">Flashcards</button><button data-v="quiz">Quiz (MCQ)</button><button data-v="list">All cards</button></div>
+  <div class="grp" id="lang"><button data-v="both" class="on">Both</button><button data-v="en">English</button><button data-v="ru">Roman Urdu</button></div>
+  <div class="grp" id="level"><button data-v="all" class="on">All</button><button data-v="B">Beginner</button><button data-v="I">Intermediate</button><button data-v="A">Advanced</button></div>
+</div>
+<main>
+  <section id="cards">
+    <div class="card" id="card"><div class="inner">
+      <div class="face front"><span class="lv" id="fl"></span><span class="num" id="fn"></span><div class="en" id="fqe"></div><div class="ru" id="fqr"></div><div class="hint">Tap / Space to flip · ← → to move</div></div>
+      <div class="face back"><span class="lv" id="bl"></span><span class="num" id="bn"></span><div class="en" id="bae"></div><div class="ru" id="bar"></div></div>
+    </div></div>
+    <div class="ctl">
+      <button class="btn" id="prev">← Previous</button>
+      <button class="btn bad" id="again">✗ Again</button>
+      <button class="btn ok" id="know">✓ I know it</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="onlyAgain">Only "again" cards</button>
+      <button class="btn" id="restart">Start over</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section id="quiz" class="hidden qz"></section>
+  <section id="list" class="hidden list"></section>
+</main>
+<script>
+const CARDS = [{"lv": "B", "q_en": "Main purpose of DevOps?", "q_ru": "DevOps ka asal maqsad?", "a_en": "Faster software releases with high quality, through collaboration, process and tools.", "a_ru": "Collaboration, process aur tools se high quality ke saath tez releases.", "opts": ["Faster, high-quality releases", "Replacing developers with ops", "Only writing documentation", "Buying more servers"]}, {"lv": "B", "q_en": "Agile vs DevOps in one line?", "q_ru": "Agile vs DevOps ek line mein?", "a_en": "Agile = development methodology (e.g. Scrum); DevOps = end-to-end practice incl. release and ops.", "a_ru": "Agile = development methodology (jaise Scrum); DevOps = release aur ops samet poori practice.", "opts": ["Agile methodology, DevOps end-to-end practice", "Both are the same", "DevOps is a Scrum role", "Agile covers operations, DevOps doesn't"]}, {"lv": "B", "q_en": "Which is NOT a DevOps practice area named in the webinar?", "q_ru": "Webinar ke DevOps practice areas mein kaun sa NAHI hai?", "a_en": "Areas: SCM, CI, continuous testing, CM/IaC, continuous monitoring — not 'manual approvals only'.", "a_ru": "Areas: SCM, CI, continuous testing, CM/IaC, continuous monitoring — 'sirf manual approvals' nahi.", "opts": ["Manual approval only", "Continuous integration", "Configuration management", "Continuous monitoring"]}, {"lv": "B", "q_en": "Four DORA metrics?", "q_ru": "Chaar DORA metrics?", "a_en": "Deployment frequency, lead time for changes, change failure rate, time to restore service.", "a_ru": "Deployment frequency, lead time for changes, change failure rate, time to restore service.", "opts": ["Deploy freq, lead time, change failure rate, restore time", "CPU, RAM, disk, network", "Sprints, stories, points, velocity", "Builds, tests, plugins, agents"]}, {"lv": "B", "q_en": "Artifact repository well integrated with Maven?", "q_ru": "Maven ke saath achi tarah jura artifact repository?", "a_en": "Nexus (also Artifactory).", "a_ru": "Nexus (Artifactory bhi).", "opts": ["Nexus", "Jira", "Nagios", "Selenium"]}, {"lv": "B", "q_en": "Jira is mainly used for…", "q_ru": "Jira zyada tar kis liye?", "a_en": "Issue / defect / task tracking (Atlassian).", "a_ru": "Issue / defect / task tracking (Atlassian).", "opts": ["Issue and task tracking", "Building Java code", "Monitoring servers", "Running containers"]}, {"lv": "B", "q_en": "Git vs SVN?", "q_ru": "Git vs SVN?", "a_en": "Git is distributed (full repo copy on each machine); SVN is centralized (workspace only).", "a_ru": "Git distributed (har machine par poori repo); SVN centralized (sirf workspace).", "opts": ["Git distributed, SVN centralized", "Git centralized, SVN distributed", "Both distributed", "Both centralized"]}, {"lv": "B", "q_en": "What is Continuous Integration?", "q_ru": "Continuous Integration kya hai?", "a_en": "Every commit is integrated, built and tested automatically with fast feedback.", "a_ru": "Har commit khud integrate, build aur test, jaldi feedback ke saath.", "opts": ["Build + test on every commit", "One build every night", "Manual release every quarter", "Monitoring production"]}, {"lv": "B", "q_en": "Auto-release of every passing change to production is…", "q_ru": "Har pass hone wala change khud production par jaye, yeh…", "a_en": "Continuous deployment (continuous delivery = always releasable, prod by approval).", "a_ru": "Continuous deployment (continuous delivery = hamesha release-ready, prod approval se).", "opts": ["Continuous deployment", "Continuous delivery", "Continuous integration", "Nightly build"]}, {"lv": "B", "q_en": "Which tool uses push by default?", "q_ru": "Kaun sa tool default mein push use karta hai?", "a_en": "Ansible (Puppet and Chef agents pull).", "a_ru": "Ansible (Puppet aur Chef agents pull karte hain).", "opts": ["Ansible", "Puppet", "Chef", "Nagios"]}, {"lv": "B", "q_en": "Containers vs VMs — key difference?", "q_ru": "Containers vs VMs — asal farq?", "a_en": "Containers share the host kernel; VMs run a full guest OS with their own kernel.", "a_ru": "Containers host kernel share karte hain; VMs ka apna kernel wala poora guest OS.", "opts": ["Containers share host kernel", "Containers each have their own kernel", "VMs are smaller than containers", "Containers need a hypervisor"]}, {"lv": "B", "q_en": "Infrastructure as Code means…", "q_ru": "Infrastructure as Code ka matlab…", "a_en": "Provisioning and managing environments from versioned code instead of manual work.", "a_ru": "Manual kaam ki bajaye versioned code se environments provision aur manage karna.", "opts": ["Environments created from versioned code", "Writing code on servers by hand", "Buying hardware online", "Documenting servers in Word"]}, {"lv": "I", "q_en": "Undo a commit already pushed to a shared branch?", "q_ru": "Shared branch par push ho chuka commit undo kaise?", "a_en": "git revert <hash> — creates a new commit, doesn't rewrite history.", "a_ru": "git revert <hash> — naya commit banata hai, history nahi badalta.", "opts": ["git revert <hash>", "git reset --hard", "git rm <hash>", "git stash"]}, {"lv": "I", "q_en": "List only the file names changed in a commit?", "q_ru": "Commit mein badli sirf files ke naam?", "a_en": "git diff-tree --no-commit-id --name-only -r <hash>", "a_ru": "git diff-tree --no-commit-id --name-only -r <hash>", "opts": ["git diff-tree --no-commit-id --name-only -r", "git log --all", "git status -s", "git blame"]}, {"lv": "I", "q_en": "Squash the last 4 commits?", "q_ru": "Aakhri 4 commits squash kaise?", "a_en": "git reset --soft HEAD~4, then git commit (or git rebase -i HEAD~4).", "a_ru": "git reset --soft HEAD~4, phir git commit (ya git rebase -i HEAD~4).", "opts": ["git reset --soft HEAD~4 + commit", "git revert HEAD~4", "git merge --squash main", "git push --force-4"]}, {"lv": "I", "q_en": "Find which commit introduced a bug?", "q_ru": "Kis commit ne bug dala, kaise dhoondein?", "a_en": "git bisect (binary search through history).", "a_ru": "git bisect (history mein binary search).", "opts": ["git bisect", "git blame --all", "git cherry-pick", "git fetch"]}, {"lv": "I", "q_en": "Is a nightly build Continuous Integration?", "q_ru": "Kya nightly build CI hai?", "a_en": "No — CI means every commit triggers a build.", "a_ru": "Nahi — CI ka matlab har commit par build.", "opts": ["No", "Yes", "Only on weekends", "Only with Bamboo"]}, {"lv": "I", "q_en": "Current Jenkins names for master and slave?", "q_ru": "Jenkins mein master aur slave ke naye naam?", "a_en": "Controller and agent.", "a_ru": "Controller aur agent.", "opts": ["Controller and agent", "Server and client", "Leader and follower", "Hub and node"]}, {"lv": "I", "q_en": "Jenkins setting to control who accesses which project?", "q_ru": "Kaun kis project tak pohanche, Jenkins setting?", "a_en": "Project-based Matrix Authorization Strategy.", "a_ru": "Project-based Matrix Authorization Strategy.", "opts": ["Project-based Matrix Authorization", "Build Pipeline plugin", "HTML Publisher", "Parameterized Trigger"]}, {"lv": "I", "q_en": "What to back up for a full Jenkins backup?", "q_ru": "Jenkins ke poore backup ke liye kya?", "a_en": "The whole JENKINS_HOME (jobs, config, plugins, secrets, users).", "a_ru": "Poora JENKINS_HOME (jobs, config, plugins, secrets, users).", "opts": ["JENKINS_HOME", "Only /tmp", "The browser cache", "The Git .git folder"]}, {"lv": "I", "q_en": "File that defines a Jenkins pipeline as code?", "q_ru": "Jenkins pipeline ko code mein define karne wali file?", "a_en": "Jenkinsfile.", "a_ru": "Jenkinsfile.", "opts": ["Jenkinsfile", "pom.xml", "Dockerfile", "ansible.cfg"]}, {"lv": "I", "q_en": "Order of Puppet's agent run?", "q_ru": "Puppet agent run ki tarteeb?", "a_en": "Agent sends facts → server compiles catalog → agent applies → reports back.", "a_ru": "Agent facts bhejta → server catalog banata → agent apply → report.", "opts": ["Facts → catalog → apply → report", "Catalog → facts → report → apply", "Report → apply → facts", "Apply → facts → catalog"]}, {"lv": "I", "q_en": "Puppet manifest file extension?", "q_ru": "Puppet manifest file ka extension?", "a_en": ".pp", "a_ru": ".pp", "opts": [".pp", ".rb", ".yml", ".json"]}, {"lv": "I", "q_en": "Chef tool to upload cookbooks from the workstation?", "q_ru": "Workstation se cookbooks upload karne ka Chef tool?", "a_en": "knife (knife cookbook upload).", "a_ru": "knife (knife cookbook upload).", "opts": ["knife", "kitchen", "spoon", "fork"]}, {"lv": "I", "q_en": "How do Chef nodes get configuration?", "q_ru": "Chef nodes configuration kaise lete hain?", "a_en": "chef-client on the node pulls it from the Chef server.", "a_ru": "Node par chef-client Chef server se pull karta hai.", "opts": ["chef-client pulls from server", "Server pushes over SSH only", "Nagios sends it", "Jenkins copies it"]}, {"lv": "I", "q_en": "Default action of Chef 'file' resource?", "q_ru": "Chef 'file' resource ka default action?", "a_en": ":create (package → :install, service → :nothing).", "a_ru": ":create (package → :install, service → :nothing).", "opts": [":create", ":delete", ":nothing", ":start"]}, {"lv": "I", "q_en": "Recipe starts service before installing package — result?", "q_ru": "Recipe package se pehle service start kare — natija?", "a_en": "Fails — Chef runs resources in order; install first.", "a_ru": "Fail — Chef tarteeb se chalata hai; pehle install.", "opts": ["It fails (order matters)", "Same result", "Chef reorders automatically", "Package is skipped"]}, {"lv": "I", "q_en": "Dockerfile instruction to replace MAINTAINER?", "q_ru": "MAINTAINER ki jagah Dockerfile instruction?", "a_en": "LABEL org.opencontainers.image.authors=\"...\"", "a_ru": "LABEL org.opencontainers.image.authors=\"...\"", "opts": ["LABEL", "AUTHOR", "OWNER", "ENV"]}, {"lv": "I", "q_en": "Start a multi-container app (web + db + cache)?", "q_ru": "Multi-container app (web + db + cache) kaise start?", "a_en": "docker compose up -d (Compose v2).", "a_ru": "docker compose up -d (Compose v2).", "opts": ["docker compose up -d", "docker run --all", "docker build -m", "docker swarm init"]}, {"lv": "A", "q_en": "Status of AWS OpsWorks for Chef Automate?", "q_ru": "AWS OpsWorks for Chef Automate ka status?", "a_en": "End of life on 5 May 2024 (Stacks: 26 May 2024).", "a_ru": "5 May 2024 ko end of life (Stacks: 26 May 2024).", "opts": ["End of life (May 2024)", "Default for all AWS accounts", "Renamed to EKS", "Free forever"]}, {"lv": "A", "q_en": "Push vs pull — when is pull better?", "q_ru": "Push vs pull — pull kab behtar?", "a_en": "For running servers that must keep receiving updates / correcting drift.", "a_ru": "Chalte servers ke liye jinhein musalsal updates / drift correction chahiye.", "opts": ["Continuous enforcement on running servers", "One-time provisioning", "Never", "Only on Windows"]}, {"lv": "A", "q_en": "Where does NRPE run?", "q_ru": "NRPE kahan chalta hai?", "a_en": "On the remote host; check_nrpe runs on the Nagios server. (NCPA is the modern agent.)", "a_ru": "Remote host par; check_nrpe Nagios server par. (NCPA naya agent.)", "opts": ["On the remote host", "Only on the Nagios server", "In Jenkins", "In the browser"]}, {"lv": "A", "q_en": "Active vs passive checks in Nagios?", "q_ru": "Nagios mein active vs passive checks?", "a_en": "Active = Nagios initiates on schedule; passive = external app submits results.", "a_ru": "Active = Nagios schedule par shuru; passive = bahar ki app natije bhejti.", "opts": ["Active by Nagios, passive by external app", "Active by external app", "Both run by users", "Passive runs every minute"]}, {"lv": "A", "q_en": "How many past checks does Nagios use for flap detection?", "q_ru": "Flap detection ke liye Nagios kitne pichle checks use karta hai?", "a_en": "The last 21 checks → percent state change vs thresholds.", "a_ru": "Aakhri 21 checks → percent state change vs thresholds.", "opts": ["21", "5", "100", "7"]}, {"lv": "A", "q_en": "Nagios option for how often external commands are checked?", "q_ru": "External commands kitni dafa check hon, Nagios option?", "a_en": "command_check_interval (also right after event handlers run).", "a_ru": "command_check_interval (event handlers ke foran baad bhi).", "opts": ["command_check_interval", "check_period", "flap_threshold", "max_check_attempts"]}, {"lv": "A", "q_en": "Microservices — containers or VMs?", "q_ru": "Microservices — containers ya VMs?", "a_en": "Containers — lightweight, one service each.", "a_ru": "Containers — halke, har ek mein ek service.", "opts": ["Containers", "One VM per service", "Bare metal only", "Mainframe"]}, {"lv": "A", "q_en": "Why still use Chef/Puppet when using Docker?", "q_ru": "Docker ke saath Chef/Puppet kyun?", "a_en": "To provision and prepare hosts (Docker engine, prerequisites) — they work together.", "a_ru": "Hosts provision aur tayyar karne ke liye (Docker engine, zaroori cheezein) — dono saath.", "opts": ["To prepare and manage the hosts", "To build Docker images only", "They are not needed at all", "To replace Jenkins"]}, {"lv": "A", "q_en": "Tool that orchestrates containers across a cluster?", "q_ru": "Cluster par containers orchestrate karne wala tool?", "a_en": "Kubernetes.", "a_ru": "Kubernetes.", "opts": ["Kubernetes", "Nagios", "Maven", "Jira"]}, {"lv": "A", "q_en": "Release to a small % of users first, then increase?", "q_ru": "Pehle thore % users ko release, phir barhana?", "a_en": "Canary deployment (blue-green switches all traffic at once).", "a_ru": "Canary deployment (blue-green saara traffic ek saath switch karta hai).", "opts": ["Canary", "Blue-green", "Big bang", "Nightly build"]}, {"lv": "A", "q_en": "Shift-left security in a pipeline means…", "q_ru": "Pipeline mein shift-left security ka matlab…", "a_en": "Running security checks (SAST, dependency, image, IaC scans) early in every stage.", "a_ru": "Har stage mein jaldi security checks (SAST, dependency, image, IaC scans).", "opts": ["Security checks early in every stage", "Security only after production", "Moving servers to the left rack", "Removing all tests"]}];
+const LVN={B:"Beginner",I:"Intermediate",A:"Advanced"};
+let lang="both", level="all", deck=[], pos=0, marks={}, onlyAgain=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function pool(){return CARDS.map((c,i)=>({...c,id:i})).filter(c=>level==="all"||c.lv===level)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){deck=pool();if(onlyAgain)deck=deck.filter(c=>marks[c.id]==="again");pos=0;render()}
+function txt(en,ru){if(lang==="both"&&en===ru)return [en,""];return [lang!=="ru"?en:"", lang!=="en"?ru:""]}
+function render(){
+  $("card").classList.remove("flip");
+  if(!deck.length){$("fqe").textContent=onlyAgain?"No cards marked \"again\" 🎉":"No cards";$("fqr").textContent="";$("fl").textContent="";$("fn").textContent="";stats();return}
+  const c=deck[pos];const [qe,qr]=txt(c.q_en,c.q_ru);const [ae,ar]=txt(c.a_en,c.a_ru);
+  $("fqe").textContent=qe;$("fqr").textContent=qr;$("bae").textContent=ae;$("bar").textContent=ar;
+  for(const k of ["fl","bl"]){$(k).textContent=LVN[c.lv];$(k).className="lv "+c.lv}
+  $("fn").textContent=$("bn").textContent=(pos+1)+" / "+deck.length;stats()}
+function stats(){const p=pool();const k=p.filter(c=>marks[c.id]==="know").length,a=p.filter(c=>marks[c.id]==="again").length;
+  $("stats").textContent=`✓ Know: ${k}   ✗ Again: ${a}   Not marked: ${p.length-k-a}   (${p.length} cards in this level filter)`}
+function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+function mark(m){if(!deck.length)return;marks[deck[pos].id]=m;move(1)}
+$("card").onclick=()=>$("card").classList.toggle("flip");
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("know").onclick=()=>mark("know");$("again").onclick=()=>mark("again");
+$("shuffle").onclick=()=>{shuffle(deck);pos=0;render()};
+$("onlyAgain").onclick=()=>{onlyAgain=true;build()};
+$("restart").onclick=()=>{onlyAgain=false;marks={};build()};
+document.addEventListener("keydown",e=>{if($("cards").classList.contains("hidden"))return;
+  if(e.code==="Space"){e.preventDefault();$("card").classList.toggle("flip")}
+  if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+// list
+function renderList(){$("list").innerHTML=pool().map((c,i)=>{const [qe,qr]=txt(c.q_en,c.q_ru),[ae,ar]=txt(c.a_en,c.a_ru);
+ return `<div class="item"><span class="lv ${c.lv}" style="position:static">${LVN[c.lv]}</span> <b>${i+1}.</b> <div class="q">${esc(qe)}${qr?`<div class="ru">${esc(qr)}</div>`:""}</div><div class="a">${esc(ae)}${ar?`<div class="ru">${esc(ar)}</div>`:""}</div></div>`}).join("")}
+// quiz
+let qz=[],qi=0,score=0,wrong=[],answers=[];
+function startQuiz(list){qz=shuffle((list||pool()).map(c=>({...c,o:shuffle(c.opts.map((t,i)=>({t,ok:i===0})))})));qi=0;score=0;wrong=[];answers=[];showQ()}
+function showQ(){const s=$("quiz");if(!qz.length){s.innerHTML="<div class='res'>No questions for this level.</div>";return}
+ if(qi>=qz.length)return result();const c=qz[qi];const [qe,qr]=txt(c.q_en,c.q_ru);
+ s.innerHTML=`<div class="q"><span class="lv ${c.lv}">${LVN[c.lv]}</span><span class="num">${qi+1} / ${qz.length} · Score ${score}</span><div style="margin-top:18px" class="en">${esc(qe)}</div>${qr?`<div class="ru">${esc(qr)}</div>`:""}
+ ${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o.t)}</button>`).join("")}
+ <div id="fb" class="stats"></div><div class="ctl"><button class="btn hidden" id="nq">Next question →</button></div></div>`;
+ s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){const c=qz[qi];const bs=$("quiz").querySelectorAll(".opt");bs.forEach(b=>b.disabled=true);
+ const ok=c.o[i].ok;c.o.forEach((o,k)=>{if(o.ok)bs[k].classList.add("right")});if(!ok){bs[i].classList.add("wrong");wrong.push(c)}else score++;
+ answers.push({lv:c.lv,ok});const [ae,ar]=txt(c.a_en,c.a_ru);$("fb").innerHTML=(ok?"✓ Correct. ":"✗ Not quite. ")+esc(ae)+(ar?"<br><span class='ru'>"+esc(ar)+"</span>":"");
+ const n=$("nq");n.classList.remove("hidden");n.onclick=()=>{qi++;showQ()}}
+function result(){const pct=Math.round(score*100/qz.length);const per={};answers.forEach(a=>{per[a.lv]=per[a.lv]||[0,0];per[a.lv][1]++;if(a.ok)per[a.lv][0]++});
+ $("quiz").innerHTML=`<div class="res"><div>Your score</div><div class="big">${score} / ${qz.length} (${pct}%)</div>
+ <table class="lvl">${["B","I","A"].filter(l=>per[l]).map(l=>`<tr><td>${LVN[l]}</td><td>${per[l][0]} / ${per[l][1]}</td><td>${Math.round(per[l][0]*100/per[l][1])}%</td></tr>`).join("")}</table>
+ <div class="ctl"><button class="btn" id="newq">New quiz</button>${wrong.length?`<button class="btn bad" id="rw">Retry only wrong ones (${wrong.length})</button>`:""}</div></div>`;
+ $("newq").onclick=()=>startQuiz();if(wrong.length)$("rw").onclick=()=>startQuiz(wrong.map(w=>CARDS[w.id]? {...CARDS[w.id],id:w.id}:w))}
+// toggles
+function grp(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+let mode="cards";
+function show(){["cards","quiz","list"].forEach(m=>$(m).classList.toggle("hidden",m!==mode));if(mode==="list")renderList();if(mode==="quiz")startQuiz()}
+grp("mode",v=>{mode=v;show()});
+grp("lang",v=>{lang=v;render();if(mode==="list")renderList();if(mode==="quiz")showQ()});
+grp("level",v=>{level=v;onlyAgain=false;build();show()});
+build();
+</script>
+</body>
+</html>
