@@ -9,7 +9,39 @@ Interactive version (flip cards + quiz): [DevOps-Interview01-Pradeep-Flashcards.
 
 ## Beginner
 
-### 1. Main purpose of DevOps?
+### 1. What is a build artifact?
+
+*Build artifact kya hota hai?*
+
+Options: **A.** A Git branch · **B.** A Jira ticket · **C.** A monitoring alert · **D.** Deployable output of a build
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** D. Deployable output of a build
+
+**Answer:** The deployable output of a build — e.g. a JAR/WAR, .exe or Docker image — stored in Nexus/Artifactory/registry.
+
+*Jawab:* Build ka deploy hone wala output — jaise JAR/WAR, .exe ya Docker image — Nexus/Artifactory/registry mein rakha jata hai.
+
+</details>
+
+### 2. Build vs deploy?
+
+*Build vs deploy?*
+
+Options: **A.** Build creates artifact, deploy runs it · **B.** Build installs on production · **C.** Deploy compiles code · **D.** Same thing
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** A. Build creates artifact, deploy runs it
+
+**Answer:** Build = create the artifact from code; deploy = install/run that artifact on an environment.
+
+*Jawab:* Build = code se artifact banana; deploy = woh artifact kisi environment par chalana.
+
+</details>
+
+### 3. Main purpose of DevOps?
 
 *DevOps ka asal maqsad?*
 
@@ -25,7 +57,7 @@ Options: **A.** Buying more servers · **B.** Faster, high-quality releases · *
 
 </details>
 
-### 2. Agile vs DevOps in one line?
+### 4. Agile vs DevOps in one line?
 
 *Agile vs DevOps ek line mein?*
 
@@ -41,23 +73,7 @@ Options: **A.** Agile covers operations, DevOps doesn't · **B.** Agile methodol
 
 </details>
 
-### 3. Which is NOT a DevOps practice area named in the webinar?
-
-*Webinar ke DevOps practice areas mein kaun sa NAHI hai?*
-
-Options: **A.** Configuration management · **B.** Continuous integration · **C.** Continuous monitoring · **D.** Manual approval only
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** D. Manual approval only
-
-**Answer:** Areas: SCM, CI, continuous testing, CM/IaC, continuous monitoring — not 'manual approvals only'.
-
-*Jawab:* Areas: SCM, CI, continuous testing, CM/IaC, continuous monitoring — 'sirf manual approvals' nahi.
-
-</details>
-
-### 4. Four DORA metrics?
+### 5. Four DORA metrics?
 
 *Chaar DORA metrics?*
 
@@ -73,7 +89,7 @@ Options: **A.** Builds, tests, plugins, agents · **B.** CPU, RAM, disk, network
 
 </details>
 
-### 5. Artifact repository well integrated with Maven?
+### 6. Artifact repository well integrated with Maven?
 
 *Maven ke saath achi tarah jura artifact repository?*
 
@@ -86,22 +102,6 @@ Options: **A.** Jira · **B.** Nagios · **C.** Nexus · **D.** Selenium
 **Answer:** Nexus (also Artifactory).
 
 *Jawab:* Nexus (Artifactory bhi).
-
-</details>
-
-### 6. Jira is mainly used for…
-
-*Jira zyada tar kis liye?*
-
-Options: **A.** Building Java code · **B.** Issue and task tracking · **C.** Monitoring servers · **D.** Running containers
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** B. Issue and task tracking
-
-**Answer:** Issue / defect / task tracking (Atlassian).
-
-*Jawab:* Issue / defect / task tracking (Atlassian).
 
 </details>
 
@@ -204,7 +204,23 @@ Options: **A.** Buying hardware online · **B.** Documenting servers in Word · 
 
 ## Intermediate
 
-### 13. Undo a commit already pushed to a shared branch?
+### 13. What does 'build once, deploy many' mean?
+
+*'Build once, deploy many' ka matlab?*
+
+Options: **A.** Build only once a year · **B.** Deploy only to one server · **C.** Rebuild for every environment · **D.** Same artifact promoted to all envs
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** D. Same artifact promoted to all envs
+
+**Answer:** Build one artifact and promote the same one to test, staging and prod — never rebuild per environment.
+
+*Jawab:* Ek artifact banao aur wahi test, staging aur prod mein promote karo — har environment ke liye dobara build nahi.
+
+</details>
+
+### 14. Undo a commit already pushed to a shared branch?
 
 *Shared branch par push ho chuka commit undo kaise?*
 
@@ -220,7 +236,7 @@ Options: **A.** git reset --hard · **B.** git revert <hash> · **C.** git rm <h
 
 </details>
 
-### 14. List only the file names changed in a commit?
+### 15. List only the file names changed in a commit?
 
 *Commit mein badli sirf files ke naam?*
 
@@ -236,7 +252,7 @@ Options: **A.** git blame · **B.** git diff-tree --no-commit-id --name-only -r 
 
 </details>
 
-### 15. Squash the last 4 commits?
+### 16. Squash the last 4 commits?
 
 *Aakhri 4 commits squash kaise?*
 
@@ -249,22 +265,6 @@ Options: **A.** git merge --squash main · **B.** git push --force-4 · **C.** g
 **Answer:** git reset --soft HEAD~4, then git commit (or git rebase -i HEAD~4).
 
 *Jawab:* git reset --soft HEAD~4, phir git commit (ya git rebase -i HEAD~4).
-
-</details>
-
-### 16. Find which commit introduced a bug?
-
-*Kis commit ne bug dala, kaise dhoondein?*
-
-Options: **A.** git bisect · **B.** git blame --all · **C.** git cherry-pick · **D.** git fetch
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** A. git bisect
-
-**Answer:** git bisect (binary search through history).
-
-*Jawab:* git bisect (history mein binary search).
 
 </details>
 

@@ -12,7 +12,7 @@ Free interview preparation notes and flashcards — **English + Roman Urdu**, ar
 | Subject | Set | Questions | Flashcards | Notes |
 |---|---|---|---|---|
 | Ansible | [Combined (2 videos)](Interviews/Ansible/Combined/) | 98 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/Ansible/Combined/Ansible-Combined-Flashcards.html) | [English](Interviews/Ansible/Combined/Ansible-Combined-English.md) · [Roman Urdu](Interviews/Ansible/Combined/Ansible-Combined-RomanUrdu.md) |
-| DevOps | [Interview 01 — Pradeep (Edureka)](Interviews/DevOps/Interview01-Pradeep/) | 59 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-Flashcards.html) | [English](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-English.md) · [Roman Urdu](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-RomanUrdu.md) |
+| DevOps | [Interview 01 — Pradeep (Edureka)](Interviews/DevOps/Interview01-Pradeep/) | 60 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-Flashcards.html) | [English](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-English.md) · [Roman Urdu](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-RomanUrdu.md) |
 
 ## What each set contains
 

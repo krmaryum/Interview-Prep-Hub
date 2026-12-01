@@ -19,9 +19,9 @@
 | **Channel** | Edureka (YouTube webinar) |
 | **Date / length** | Transcript mein nahi bataya gaya |
 | **Original sawal** | 2 intro topics + 54 sawal (audience ke sawal samet) |
-| **Is file mein** | 59 sawal (5 mila diye; 8 current practice se add kiye) |
-| **Har level ke sawal** | Beginner 14 · Intermediate 28 · Advanced 17 |
-| **Validation natija** | Verified 31 · Updated 19 · Wrong in video 1 · Added 8 |
+| **Is file mein** | 60 sawal (5 mila diye; 9 current practice se add kiye) |
+| **Har level ke sawal** | Beginner 15 · Intermediate 28 · Advanced 17 |
+| **Validation natija** | Verified 31 · Updated 19 · Wrong in video 1 · Added 9 |
 | **Main topics** | DevOps basics, DevOps vs Agile, tool stack, Git, CI/CD aur Jenkins, configuration management (Puppet, Chef, Ansible, push vs pull), IaC, Nagios monitoring, containers aur Docker, Docker Compose |
 
 ### Is file ko kaise parhein
@@ -44,57 +44,58 @@
 | 6 | Beginner | Kuch DevOps tools ke naam batayen aur yeh saath kaise kaam karte hain (agar aap tools chun sakte to kaun se?) | Git → Maven → Nexus → Jenkins → Selenium → Puppet/Chef/Ansible or Docker → monitoring | `-` | Verified |
 | 7 | Beginner | DevOps mein Git kya kaam karta hai? | Stores and shares code; every commit can trigger CI build → test → deploy → monitor | `git push origin main` | Verified |
 | 8 | Beginner | Git ki distributed architecture samjhayen. Git SVN se kaise mukhtalif hai? | Git = distributed (full repo copy on each machine); SVN = centralized (workspace only) | `git clone <url>` | Verified |
-| 9 | Beginner | Continuous Integration (CI) kya hai? | Every commit is integrated into mainline, built and tested automatically with fast feedback | `-` | Updated |
-| 10 | Beginner | Continuous Integration, Continuous Delivery aur Continuous Deployment mein kya farq hai? | CI = build+test each commit; Delivery = always releasable (manual approval to prod); Deployment = auto to prod | `-` | Wrong in video |
-| 11 | Beginner | Infrastructure as Code (IaC) se aap kya samajhte hain? | Provision and manage dev/test/prod environments from versioned code, not manual work | `terraform apply / ansible-playbook` | Verified |
-| 12 | Beginner | Push aur pull configuration management mein kya farq hai? | Push = server sends changes (Ansible); Pull = nodes poll the server (Puppet, Chef, SaltStack minions by default) | `-` | Verified |
-| 13 | Beginner | Containers kya hain, aur virtual machines se kaise mukhtalif hain? | App + dependencies packaged; share host kernel; small, fast; VMs have full guest OS | `docker run -d -p 80:80 nginx` | Updated |
-| 14 | Beginner | DORA metrics kya hain? | Deployment frequency, lead time for changes, change failure rate, time to restore (+ rework rate) | `-` | Added - not in video |
-| 15 | Intermediate | Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho? | git revert <hash> creates a new commit that undoes it — safe for shared history | `git revert <commit-hash>` | Verified |
-| 16 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r <hash>; add --no-commit-id --name-only for just file names | `git diff-tree --no-commit-id --name-only -r <hash>` | Verified |
-| 17 | Intermediate | Aakhri N commits ko ek commit mein squash kaise karein? Kya isay wapas kar sakte hain? | git reset --soft HEAD~N then git commit (or git rebase -i); undo via reflog | `git reset --soft HEAD~4 && git commit` | Verified |
-| 18 | Intermediate | Kya do log remote repository par push kiye baghair Git mein mil kar kaam kar sakte hain? | Possible (push/pull between each other's repos, bundles, patches) but pushing to a shared remote is best | `git pull ../colleague-repo main` | Verified |
-| 19 | Intermediate | git bisect kya hai? | Binary search through history to find the commit that introduced a bug | `git bisect start / bad / good` | Verified |
-| 20 | Intermediate | Kya nightly build Continuous Integration ka hissa hai? | No — CI means every commit triggers a build | `-` | Verified |
-| 21 | Intermediate | Jenkins ke kuch aam plugins batayen. | Git, SSH, Pipeline, Email Extension, HTML Publisher, Parameterized Trigger, Docker, AWS, Job DSL | `-` | Updated |
-| 22 | Intermediate | Jenkins ki distributed architecture samjhayen. Iski zaroorat kyun hai? | Controller (master) schedules; agents (slaves) run jobs on different OS/environments | `agent { label 'linux' }` | Updated |
-| 23 | Intermediate | Jenkins ko kaise secure karenge? | Enable security, no anonymous access, LDAP/AD, matrix authorization, restrict JENKINS_HOME, audits | `-` | Updated |
-| 24 | Intermediate | Jenkins mein backup aur files copy kaise karein (ya Jenkins migrate kaise karein)? | Back up JENKINS_HOME (jobs/ folder etc.); copy/clone to another instance | `tar czf jenkins-backup.tgz $JENKINS_HOME` | Updated |
-| 25 | Intermediate | Jenkinsfile (pipeline as code) kya hai? | Text file in the repo defining the pipeline stages (declarative or scripted) | `Jenkinsfile` | Added - not in video |
-| 26 | Intermediate | git merge aur git rebase mein kya farq hai? | merge keeps history + merge commit; rebase rewrites commits onto new base for linear history | `git rebase main` | Added - not in video |
-| 27 | Intermediate | Git ki kaun si branching strategies aam hain? | Trunk-based (short-lived branches, CI-friendly), GitHub Flow, GitFlow (release/hotfix branches) | `git switch -c feature/login` | Added - not in video |
-| 28 | Intermediate | Configuration management ke components (phases) samjhayen. | Identification → change control → status accounting → audit; info stored in CMDB | `-` | Updated |
-| 29 | Intermediate | Asset management aur configuration management mein kya farq hai? | Asset = finance/ownership/licensing/lifecycle cost; Config = operations/ITIL, deploy to retire | `-` | Verified |
-| 30 | Intermediate | Puppet kaise kaam karta hai? | Agent sends facts over SSL → server compiles catalog → agent applies it → reports back | `puppet agent -t` | Updated |
-| 31 | Intermediate | Puppet mein modules aur manifests kya hain? | Manifest = .pp file of Puppet code; module = reusable bundle of manifests, files, templates, facts | `puppet module install puppetlabs-apache` | Verified |
-| 32 | Intermediate | Chef ki architecture samjhayen. | Workstation (knife, cookbooks) → Chef Server (central store) ← Nodes run chef-client and pull | `knife cookbook upload apache` | Updated |
-| 33 | Intermediate | httpd install kar ke index.html default document root mein copy karne ki Chef recipe likhein. | package → service (enable, start) → file with content; recipe ≈ manifest, cookbook ≈ module | `chef-client --local-mode recipe.rb` | Verified |
-| 34 | Intermediate | Chef mein resource ka action na likhein to kya hota hai? Kya package ka default action install hai? | Default action is used — file → :create, package → :install, service → :nothing | `action :create` | Updated |
-| 35 | Intermediate | Kya yeh do Chef recipes ek jaisi hain (pehle package phir service vs pehle service phir package)? | No — Chef applies resources in order; must install the package before starting the service | `-` | Verified |
-| 36 | Intermediate | Ansible push-based hai ya pull-based CM tool, aur kaise kaam karta hai? | Push over SSH, agentless; inventory lists hosts; ansible-pull exists for pull mode | `ansible-playbook -i inventory site.yml` | Updated |
-| 37 | Intermediate | 50 Linux servers SSH se reachable hain aur sab par ek application install karni hai. Kaise? | Put hosts in inventory, write a small playbook, run it once | `ansible-playbook -i hosts.ini apache.yml` | Verified |
-| 38 | Intermediate | Ansible architecture samjhayen. | Automation engine runs playbooks (modules, APIs, plugins) against an inventory; CMDB/cloud integration | `-` | Verified |
-| 39 | Intermediate | Chef/Ansible/Puppet aur Docker mein kya farq hai? | CM tools keep servers/environments consistent; Docker packages apps into containers | `-` | Updated |
-| 40 | Intermediate | Continuous monitoring kyun zaroori hai? | Find problems early, proactively; reduce cost and business/reputation damage | `-` | Verified |
-| 41 | Intermediate | MongoDB image banane ki Dockerfile likhein. | FROM base image → RUN install → EXPOSE 27017 → ENTRYPOINT mongod; MAINTAINER deprecated | `docker build -t my-mongo .` | Updated |
-| 42 | Intermediate | Docker Compose kya hai? | YAML file defining multiple containers (web + db + cache) started with one command | `docker compose up -d` | Updated |
-| 43 | Advanced | Kya Puppet module seedha Puppet agent par deploy ho sakta hai? | Yes — modules hold classes (main class = module name); apply directly, e.g. puppet apply | `puppet apply -e "include apache"` | Verified |
-| 44 | Advanced | Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef? | Both capable; choose by team skills; today Terraform/cloud-native tools usually provision | `-` | Updated |
-| 45 | Advanced | Kaun behtar hai — push ya pull configuration management? | It depends — push for one-time provisioning/on-demand; pull for continuous enforcement | `-` | Verified |
-| 46 | Advanced | Nagios kaise kaam karta hai? | Central server + scheduler runs plugins → plugins check & return results → web UI + alerts | `check_disk / check_load / check_http` | Verified |
-| 47 | Advanced | NRPE (Nagios Remote Plugin Executor) kya hai? | Agent on remote host runs local plugins; Nagios server calls it via check_nrpe over TLS; NCPA is the modern agent | `check_nrpe -H host -c check_load` | Updated |
-| 48 | Advanced | Nagios external commands kab check karta hai? | At intervals set by command_check_interval, and right after event handlers run | `command_check_interval=-1` | Verified |
-| 49 | Advanced | Nagios mein active aur passive checks mein kya farq hai? | Active = Nagios initiates on schedule; Passive = external app submits results (async, behind firewalls) | `-` | Verified |
-| 50 | Advanced | Flapping kya hai, aur Nagios isay kaise pakarta hai? | Frequent state changes; Nagios uses last 21 checks → % state change vs high/low thresholds | `enable_flap_detection=1` | Verified |
-| 51 | Advanced | Kaun behtar hai — Nagios ya Splunk? | Different jobs — Nagios = availability monitoring (complex setup); Splunk = log analytics (easier, paid) | `-` | Updated |
-| 52 | Advanced | Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein? | Containers — lightweight, one service each, no VM per service | `-` | Verified |
-| 53 | Advanced | Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments). | Dockerfile + code in Git → Jenkins builds image → test container → same image to staging/prod | `docker build -t app:1.0 . && docker run app:1.0` | Verified |
-| 54 | Advanced | LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun? | Both work; Docker for lightweight images; CM tools for existing servers and to prepare Docker hosts — best together | `-` | Verified |
-| 55 | Advanced | Kya DevOps microservice architecture ki madad ke liye laya gaya? | Not only — DevOps came from CM/IaC ideas; needed for all architectures, mandatory for microservices | `-` | Verified |
-| 56 | Advanced | Kubernetes kya hai aur Docker ke saath kyun use hota hai? | Container orchestration — scheduling, scaling, self-healing, rolling updates, service discovery | `kubectl apply -f deployment.yaml` | Added - not in video |
-| 57 | Advanced | Prometheus aur Grafana kya hain (modern monitoring / observability)? | Prometheus pulls time-series metrics + alerting; Grafana dashboards; observability = metrics, logs, traces | `rate(http_requests_total[5m])` | Added - not in video |
-| 58 | Advanced | DevSecOps / shift-left security kya hai? | Security built into every pipeline stage — SAST, dependency scan, image scan, IaC scan, secrets | `trivy image app:1.0` | Added - not in video |
-| 59 | Advanced | Blue-green aur canary deployments kya hain? | Blue-green = switch all traffic between two identical envs; canary = send a small % first, then increase | `-` | Added - not in video |
+| 9 | Beginner | DevOps mein "build" kya hai, aur yeh release aur deploy se kaise mukhtalif hai? | Turn source code into a deployable artifact (checkout → deps → compile → test → package → store) | `mvn -B clean package` | Added - not in video |
+| 10 | Beginner | Continuous Integration (CI) kya hai? | Every commit is integrated into mainline, built and tested automatically with fast feedback | `-` | Updated |
+| 11 | Beginner | Continuous Integration, Continuous Delivery aur Continuous Deployment mein kya farq hai? | CI = build+test each commit; Delivery = always releasable (manual approval to prod); Deployment = auto to prod | `-` | Wrong in video |
+| 12 | Beginner | Infrastructure as Code (IaC) se aap kya samajhte hain? | Provision and manage dev/test/prod environments from versioned code, not manual work | `terraform apply / ansible-playbook` | Verified |
+| 13 | Beginner | Push aur pull configuration management mein kya farq hai? | Push = server sends changes (Ansible); Pull = nodes poll the server (Puppet, Chef, SaltStack minions by default) | `-` | Verified |
+| 14 | Beginner | Containers kya hain, aur virtual machines se kaise mukhtalif hain? | App + dependencies packaged; share host kernel; small, fast; VMs have full guest OS | `docker run -d -p 80:80 nginx` | Updated |
+| 15 | Beginner | DORA metrics kya hain? | Deployment frequency, lead time for changes, change failure rate, time to restore (+ rework rate) | `-` | Added - not in video |
+| 16 | Intermediate | Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho? | git revert <hash> creates a new commit that undoes it — safe for shared history | `git revert <commit-hash>` | Verified |
+| 17 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r <hash>; add --no-commit-id --name-only for just file names | `git diff-tree --no-commit-id --name-only -r <hash>` | Verified |
+| 18 | Intermediate | Aakhri N commits ko ek commit mein squash kaise karein? Kya isay wapas kar sakte hain? | git reset --soft HEAD~N then git commit (or git rebase -i); undo via reflog | `git reset --soft HEAD~4 && git commit` | Verified |
+| 19 | Intermediate | Kya do log remote repository par push kiye baghair Git mein mil kar kaam kar sakte hain? | Possible (push/pull between each other's repos, bundles, patches) but pushing to a shared remote is best | `git pull ../colleague-repo main` | Verified |
+| 20 | Intermediate | git bisect kya hai? | Binary search through history to find the commit that introduced a bug | `git bisect start / bad / good` | Verified |
+| 21 | Intermediate | Kya nightly build Continuous Integration ka hissa hai? | No — CI means every commit triggers a build | `-` | Verified |
+| 22 | Intermediate | Jenkins ke kuch aam plugins batayen. | Git, SSH, Pipeline, Email Extension, HTML Publisher, Parameterized Trigger, Docker, AWS, Job DSL | `-` | Updated |
+| 23 | Intermediate | Jenkins ki distributed architecture samjhayen. Iski zaroorat kyun hai? | Controller (master) schedules; agents (slaves) run jobs on different OS/environments | `agent { label 'linux' }` | Updated |
+| 24 | Intermediate | Jenkins ko kaise secure karenge? | Enable security, no anonymous access, LDAP/AD, matrix authorization, restrict JENKINS_HOME, audits | `-` | Updated |
+| 25 | Intermediate | Jenkins mein backup aur files copy kaise karein (ya Jenkins migrate kaise karein)? | Back up JENKINS_HOME (jobs/ folder etc.); copy/clone to another instance | `tar czf jenkins-backup.tgz $JENKINS_HOME` | Updated |
+| 26 | Intermediate | Jenkinsfile (pipeline as code) kya hai? | Text file in the repo defining the pipeline stages (declarative or scripted) | `Jenkinsfile` | Added - not in video |
+| 27 | Intermediate | git merge aur git rebase mein kya farq hai? | merge keeps history + merge commit; rebase rewrites commits onto new base for linear history | `git rebase main` | Added - not in video |
+| 28 | Intermediate | Git ki kaun si branching strategies aam hain? | Trunk-based (short-lived branches, CI-friendly), GitHub Flow, GitFlow (release/hotfix branches) | `git switch -c feature/login` | Added - not in video |
+| 29 | Intermediate | Configuration management ke components (phases) samjhayen. | Identification → change control → status accounting → audit; info stored in CMDB | `-` | Updated |
+| 30 | Intermediate | Asset management aur configuration management mein kya farq hai? | Asset = finance/ownership/licensing/lifecycle cost; Config = operations/ITIL, deploy to retire | `-` | Verified |
+| 31 | Intermediate | Puppet kaise kaam karta hai? | Agent sends facts over SSL → server compiles catalog → agent applies it → reports back | `puppet agent -t` | Updated |
+| 32 | Intermediate | Puppet mein modules aur manifests kya hain? | Manifest = .pp file of Puppet code; module = reusable bundle of manifests, files, templates, facts | `puppet module install puppetlabs-apache` | Verified |
+| 33 | Intermediate | Chef ki architecture samjhayen. | Workstation (knife, cookbooks) → Chef Server (central store) ← Nodes run chef-client and pull | `knife cookbook upload apache` | Updated |
+| 34 | Intermediate | httpd install kar ke index.html default document root mein copy karne ki Chef recipe likhein. | package → service (enable, start) → file with content; recipe ≈ manifest, cookbook ≈ module | `chef-client --local-mode recipe.rb` | Verified |
+| 35 | Intermediate | Chef mein resource ka action na likhein to kya hota hai? Kya package ka default action install hai? | Default action is used — file → :create, package → :install, service → :nothing | `action :create` | Updated |
+| 36 | Intermediate | Kya yeh do Chef recipes ek jaisi hain (pehle package phir service vs pehle service phir package)? | No — Chef applies resources in order; must install the package before starting the service | `-` | Verified |
+| 37 | Intermediate | Ansible push-based hai ya pull-based CM tool, aur kaise kaam karta hai? | Push over SSH, agentless; inventory lists hosts; ansible-pull exists for pull mode | `ansible-playbook -i inventory site.yml` | Updated |
+| 38 | Intermediate | 50 Linux servers SSH se reachable hain aur sab par ek application install karni hai. Kaise? | Put hosts in inventory, write a small playbook, run it once | `ansible-playbook -i hosts.ini apache.yml` | Verified |
+| 39 | Intermediate | Ansible architecture samjhayen. | Automation engine runs playbooks (modules, APIs, plugins) against an inventory; CMDB/cloud integration | `-` | Verified |
+| 40 | Intermediate | Chef/Ansible/Puppet aur Docker mein kya farq hai? | CM tools keep servers/environments consistent; Docker packages apps into containers | `-` | Updated |
+| 41 | Intermediate | Continuous monitoring kyun zaroori hai? | Find problems early, proactively; reduce cost and business/reputation damage | `-` | Verified |
+| 42 | Intermediate | MongoDB image banane ki Dockerfile likhein. | FROM base image → RUN install → EXPOSE 27017 → ENTRYPOINT mongod; MAINTAINER deprecated | `docker build -t my-mongo .` | Updated |
+| 43 | Intermediate | Docker Compose kya hai? | YAML file defining multiple containers (web + db + cache) started with one command | `docker compose up -d` | Updated |
+| 44 | Advanced | Kya Puppet module seedha Puppet agent par deploy ho sakta hai? | Yes — modules hold classes (main class = module name); apply directly, e.g. puppet apply | `puppet apply -e "include apache"` | Verified |
+| 45 | Advanced | Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef? | Both capable; choose by team skills; today Terraform/cloud-native tools usually provision | `-` | Updated |
+| 46 | Advanced | Kaun behtar hai — push ya pull configuration management? | It depends — push for one-time provisioning/on-demand; pull for continuous enforcement | `-` | Verified |
+| 47 | Advanced | Nagios kaise kaam karta hai? | Central server + scheduler runs plugins → plugins check & return results → web UI + alerts | `check_disk / check_load / check_http` | Verified |
+| 48 | Advanced | NRPE (Nagios Remote Plugin Executor) kya hai? | Agent on remote host runs local plugins; Nagios server calls it via check_nrpe over TLS; NCPA is the modern agent | `check_nrpe -H host -c check_load` | Updated |
+| 49 | Advanced | Nagios external commands kab check karta hai? | At intervals set by command_check_interval, and right after event handlers run | `command_check_interval=-1` | Verified |
+| 50 | Advanced | Nagios mein active aur passive checks mein kya farq hai? | Active = Nagios initiates on schedule; Passive = external app submits results (async, behind firewalls) | `-` | Verified |
+| 51 | Advanced | Flapping kya hai, aur Nagios isay kaise pakarta hai? | Frequent state changes; Nagios uses last 21 checks → % state change vs high/low thresholds | `enable_flap_detection=1` | Verified |
+| 52 | Advanced | Kaun behtar hai — Nagios ya Splunk? | Different jobs — Nagios = availability monitoring (complex setup); Splunk = log analytics (easier, paid) | `-` | Updated |
+| 53 | Advanced | Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein? | Containers — lightweight, one service each, no VM per service | `-` | Verified |
+| 54 | Advanced | Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments). | Dockerfile + code in Git → Jenkins builds image → test container → same image to staging/prod | `docker build -t app:1.0 . && docker run app:1.0` | Verified |
+| 55 | Advanced | LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun? | Both work; Docker for lightweight images; CM tools for existing servers and to prepare Docker hosts — best together | `-` | Verified |
+| 56 | Advanced | Kya DevOps microservice architecture ki madad ke liye laya gaya? | Not only — DevOps came from CM/IaC ideas; needed for all architectures, mandatory for microservices | `-` | Verified |
+| 57 | Advanced | Kubernetes kya hai aur Docker ke saath kyun use hota hai? | Container orchestration — scheduling, scaling, self-healing, rolling updates, service discovery | `kubectl apply -f deployment.yaml` | Added - not in video |
+| 58 | Advanced | Prometheus aur Grafana kya hain (modern monitoring / observability)? | Prometheus pulls time-series metrics + alerting; Grafana dashboards; observability = metrics, logs, traces | `rate(http_requests_total[5m])` | Added - not in video |
+| 59 | Advanced | DevSecOps / shift-left security kya hai? | Security built into every pipeline stage — SAST, dependency scan, image scan, IaC scan, secrets | `trivy image app:1.0` | Added - not in video |
+| 60 | Advanced | Blue-green aur canary deployments kya hain? | Blue-green = switch all traffic between two identical envs; canary = send a small % first, then increase | `-` | Added - not in video |
 
 ## Hissa 1 — Beginner
 
@@ -212,7 +213,60 @@ Planning ke baad developers coding shuru karte hain. Git **code ko repository me
 
 Git mein ek remote/central ("origin") repository hoti hai, magar har collaborator poori repo clone kar ke local kaam aur commit karta hai, phir push karta hai — is liye repository ki **kai copies** hoti hain. "Distributed" ka yahi matlab hai.
 
-### Q9. [Beginner] Continuous Integration (CI) kya hai?
+### Q9. [Beginner] DevOps mein "build" kya hai, aur yeh release aur deploy se kaise mukhtalif hai?
+
+*Source: Added (not in video — asked in chat) · Status: **[Added - not in video]***
+
+**Build** ka matlab hai **source code ko aisi cheez mein badalna jo chal sake ya deploy ho sake** — jaise JAR/WAR file, `.exe`, ya Docker image. Is output ko **artifact** kehte hain.
+
+**Build ke steps:**
+
+| Step | Kya hota hai | Misaal |
+|---|---|---|
+| 1. Checkout | Git se latest code lena | `git clone` / `git pull` |
+| 2. Dependencies | Zaroori libraries download | Maven `pom.xml`, npm `package.json` |
+| 3. Compile | Code ko machine/bytecode shakal mein badalna | `.java` → `.class` |
+| 4. Unit tests | Tez automated tests chalana | JUnit, pytest |
+| 5. Package | Sab ko ek artifact mein band karna | `app.jar`, `app.war`, Docker image |
+| 6. Store | Artifact ko repository mein rakhna | Nexus, Artifactory, Docker Hub / ECR |
+
+**Aam build tools:**
+
+| Language | Tool | Command |
+|---|---|---|
+| Java | Maven, Gradle (Ant = purana) | `mvn clean package`, `gradle build` |
+| JavaScript | npm, yarn | `npm run build` |
+| Python | build / pip | `python -m build` |
+| .NET | dotnet / MSBuild | `dotnet build` |
+| Containers | Docker | `docker build -t app:1.0 .` |
+
+**Pipeline mein jagah:** Code (Git) → **Build** → Test → Artifact store → Deploy (test/staging) → Deploy (prod) → Monitor. CI server (Jenkins, GitHub Actions, GitLab CI) har commit par build khud chalata hai — yahi Continuous Integration hai.
+
+**Build vs release vs deploy:**
+
+| Term | Matlab |
+|---|---|
+| **Build** | Code se artifact banana (jaise `app-1.4.jar`) |
+| **Release** | Kisi khaas build ko version de kar release ke liye approve karna (jaise v1.4) |
+| **Deploy** | Us artifact ko kisi server ya environment par install/chalana |
+
+**Acha build:** automated (har commit par), tez (behtar hai ~10 minute se kam), repeatable (ek code → ek jaisa artifact), versioned (build number, taa ke rollback asaan ho), aur **"build once, deploy many"** — wahi artifact test, staging aur production mein jaye; har environment ke liye dobara build na karein.
+
+**Aam agle sawal:** *Build fail ho gaya — kya karenge?* Logs parhein, woh commit dhoondein jis ne toda, theek ya revert karein; toota build theek karna team ki pehli tarjeeh hai. *`mvn clean install` vs `mvn clean package`?* `package` `target/` mein JAR banata hai; `install` use local `~/.m2` repository mein bhi copy karta hai.
+
+```groovy
+// Jenkinsfile — build stage
+stage('Build') {
+  steps {
+    sh 'mvn -B clean package'
+    archiveArtifacts artifacts: 'target/*.jar'
+  }
+}
+```
+
+> **Interview tip:** "Build once, deploy many" zaroor kahein — interviewer ko pasand aata hai ke wahi artifact har environment mein promote hota hai.
+
+### Q10. [Beginner] Continuous Integration (CI) kya hai?
 
 *Source: Video Q13 · Status: **[Updated]***
 
@@ -224,7 +278,7 @@ CI ka matlab hai **har commit/change foran integrate, compile, build aur test** 
 
 > **Correction:** speaker ne kaha kitaab "Continuous Integration by Jess Humble" hai. Mashhoor kitaab ***Continuous Delivery*** hai, likhne wale **Jez Humble aur David Farley** (2010). (*Continuous Integration* naam ki alag kitaab Paul Duvall ki hai.)
 
-### Q10. [Beginner] Continuous Integration, Continuous Delivery aur Continuous Deployment mein kya farq hai?
+### Q11. [Beginner] Continuous Integration, Continuous Delivery aur Continuous Deployment mein kya farq hai?
 
 *Source: Video Q20 (audience question) · Status: **[Wrong in video]***
 
@@ -238,7 +292,7 @@ CI ka matlab hai **har commit/change foran integrate, compile, build aur test** 
 
 > **Correction:** webinar mein "continuous deployment" ko *test* environment par deploy karna kaha gaya, aur Netflix wale flow (khud production par) ko "continuous delivery" kaha. Standard definitions ke mutabiq ulta hai: **production par khud release = continuous deployment**; **hamesha release-ready, production approval se = continuous delivery**.
 
-### Q11. [Beginner] Infrastructure as Code (IaC) se aap kya samajhte hain?
+### Q12. [Beginner] Infrastructure as Code (IaC) se aap kya samajhte hain?
 
 *Source: Video Q23 · Status: **[Verified]***
 
@@ -248,7 +302,7 @@ Webinar ki definition: IaC **IT operations (build, deploy, manage) ki automation
 
 Speaker ke mutabiq DevOps khud configuration management aur IaC ke usoolon se nikla. Tools: Terraform, CloudFormation (provisioning); Ansible, Puppet, Chef (configuration).
 
-### Q12. [Beginner] Push aur pull configuration management mein kya farq hai?
+### Q13. [Beginner] Push aur pull configuration management mein kya farq hai?
 
 *Source: Video Q24 · Status: **[Verified]***
 
@@ -261,7 +315,7 @@ Central server saare nodes ki desired configuration rakhta hai (node A, B, C mei
 
 > **Note:** SaltStack ko aksar pull kaha jata hai, magar asal mein yeh zyada tar **push** se kaam karta hai (master message bus par minions ko commands bhejta hai), pull mode optional hai. Ansible bhi `ansible-pull` se pull kar sakta hai.
 
-### Q13. [Beginner] Containers kya hain, aur virtual machines se kaise mukhtalif hain?
+### Q14. [Beginner] Containers kya hain, aur virtual machines se kaise mukhtalif hain?
 
 *Source: Video Q47 · Status: **[Updated]***
 
@@ -280,7 +334,7 @@ Central server saare nodes ki desired configuration rakhta hai (node A, B, C mei
 
 > **Correction:** speaker ne kaha har container ka "apna Linux kernel" hota hai aur yeh "bootloader" se hota hai. Yeh ghalat hai: containers **host ka kernel share** karte hain aur kernel features (**namespaces aur cgroups**) se alag rakhe jate hain. Sirf VMs ka apna kernel hota hai.
 
-### Q14. [Beginner] DORA metrics kya hain?
+### Q15. [Beginner] DORA metrics kya hain?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -298,7 +352,7 @@ Naye DORA reports **rework rate** (masle theek karne ke ghair-mansooba deploymen
 
 ## Hissa 2 — Intermediate
 
-### Q15. [Intermediate] Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho?
+### Q16. [Intermediate] Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho?
 
 *Source: Video Q7 · Status: **[Verified]***
 
@@ -312,7 +366,7 @@ git revert 3f2a9c1
 git push origin main
 ```
 
-### Q16. [Intermediate] Kisi khaas commit mein badli hui files ki list kaise nikalein?
+### Q17. [Intermediate] Kisi khaas commit mein badli hui files ki list kaise nikalein?
 
 *Source: Video Q8 · Status: **[Verified]***
 
@@ -323,7 +377,7 @@ git diff-tree -r 3f2a9c1
 git diff-tree --no-commit-id --name-only -r 3f2a9c1
 ```
 
-### Q17. [Intermediate] Aakhri N commits ko ek commit mein squash kaise karein? Kya isay wapas kar sakte hain?
+### Q18. [Intermediate] Aakhri N commits ko ek commit mein squash kaise karein? Kya isay wapas kar sakte hain?
 
 *Source: Video Q9, Q11 (audience question) · Status: **[Verified]***
 
@@ -349,13 +403,13 @@ git commit --edit -m "$(git log --format=%B --reverse HEAD..HEAD@{1})"
 git rebase -i HEAD~4
 ```
 
-### Q18. [Intermediate] Kya do log remote repository par push kiye baghair Git mein mil kar kaam kar sakte hain?
+### Q19. [Intermediate] Kya do log remote repository par push kiye baghair Git mein mil kar kaam kar sakte hain?
 
 *Source: Video Q10 (audience question) · Status: **[Verified]***
 
 Changes share karne ke liye **kahin na kahin** push ya pull karna parta hai. Central origin ke baghair aap seedha **saathi ki repository** (doosre remote ke tor par add kar ke) se push/pull kar sakte hain, ya `git bundle` / patch files de sakte hain. Mumkin hai magar mushkil aur garbar wala — **sab se behtar shared remote repository par push karna hai**.
 
-### Q19. [Intermediate] git bisect kya hai?
+### Q20. [Intermediate] git bisect kya hai?
 
 *Source: Video Q18 (audience question) · Status: **[Verified]***
 
@@ -372,13 +426,13 @@ git bisect good   # or: git bisect bad
 git bisect reset
 ```
 
-### Q20. [Intermediate] Kya nightly build Continuous Integration ka hissa hai?
+### Q21. [Intermediate] Kya nightly build Continuous Integration ka hissa hai?
 
 *Source: Video Q19 (audience question) · Status: **[Verified]***
 
 **Nahi.** Continuous integration ka matlab hai **har commit par build** (aur tests). Jez Humble ke kaam mein saaf likha hai ke nightly builds CI nahi hain. Taqreeban saari organizations inhi usoolon par chalti hain, aur speaker bhi mutafiq hain: jawab **nahi** hai.
 
-### Q21. [Intermediate] Jenkins ke kuch aam plugins batayen.
+### Q22. [Intermediate] Jenkins ke kuch aam plugins batayen.
 
 *Source: Video Q14 · Status: **[Updated]***
 
@@ -399,7 +453,7 @@ Plugins ke baghair Jenkins sirf khali shell hai — asal kaam ke liye plugins ch
 
 > **Update:** aaj standard **Pipeline** (`Jenkinsfile`, "pipeline as code") hai, saath **Pipeline / Blue Ocean / Pipeline Stage View**, purane *Build Pipeline* plugin ki jagah. "Slave" ko ab **agent** aur "master" ko **controller** kehte hain. Jenkins ko khud configure karne ke liye **JCasC** (Configuration as Code) use hota hai.
 
-### Q22. [Intermediate] Jenkins ki distributed architecture samjhayen. Iski zaroorat kyun hai?
+### Q23. [Intermediate] Jenkins ki distributed architecture samjhayen. Iski zaroorat kyun hai?
 
 *Source: Video Q15 · Status: **[Updated]***
 
@@ -409,7 +463,7 @@ Jenkins mein ek **controller (master)** hota hai jis mein saari job configuratio
 
 > **Update:** Jenkins ne **master → controller** aur **slave → agent** naam badal diye. Agents aksar zaroorat par bante hain (Docker ya Kubernetes agents).
 
-### Q23. [Intermediate] Jenkins ko kaise secure karenge?
+### Q24. [Intermediate] Jenkins ko kaise secure karenge?
 
 *Source: Video Q16 · Status: **[Updated]***
 
@@ -426,7 +480,7 @@ Naye izafe: Jenkins aur plugins **update** rakhein, secrets **Credentials** stor
 
 > **Correction:** transcript mein "project metrics" asal mein **Project-based Matrix Authorization Strategy** hai.
 
-### Q24. [Intermediate] Jenkins mein backup aur files copy kaise karein (ya Jenkins migrate kaise karein)?
+### Q25. [Intermediate] Jenkins mein backup aur files copy kaise karein (ya Jenkins migrate kaise karein)?
 
 *Source: Video Q17 · Status: **[Updated]***
 
@@ -434,7 +488,7 @@ Saari jobs `JENKINS_HOME` ke andar **`jobs` folder** mein hoti hain. Jobs ka bac
 
 > **Update:** poore backup ke liye saara **`JENKINS_HOME`** copy karein (config files, `jobs/`, `plugins/`, `secrets/`, `users/`), ya ThinBackup jaisa backup plugin, aur configuration ko code mein rakhein (JCasC + Job DSL / Jenkinsfiles Git mein).
 
-### Q25. [Intermediate] Jenkinsfile (pipeline as code) kya hai?
+### Q26. [Intermediate] Jenkinsfile (pipeline as code) kya hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -452,7 +506,7 @@ pipeline {
 }
 ```
 
-### Q26. [Intermediate] git merge aur git rebase mein kya farq hai?
+### Q27. [Intermediate] git merge aur git rebase mein kya farq hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -462,7 +516,7 @@ pipeline {
 | Poori asal history rakhta hai | **Saaf, seedhi (linear)** history banata hai |
 | Shared branches par mehfooz | **History dobara likhta** hai — jo commits doosre pull kar chuke hon unhein rebase na karein |
 
-### Q27. [Intermediate] Git ki kaun si branching strategies aam hain?
+### Q28. [Intermediate] Git ki kaun si branching strategies aam hain?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -472,7 +526,7 @@ pipeline {
 | **GitHub Flow** | `main` se branch → pull request → review + CI → merge → deploy |
 | **GitFlow** | `develop`, `feature/*`, `release/*`, `hotfix/*` branches; mukarrar releases ke liye, bhari |
 
-### Q28. [Intermediate] Configuration management ke components (phases) samjhayen.
+### Q29. [Intermediate] Configuration management ke components (phases) samjhayen.
 
 *Source: Video Q21 · Status: **[Updated]***
 
@@ -489,7 +543,7 @@ Yeh theory hai; asal tools thora mukhtalif kaam karte hain.
 
 > **Correction:** "CMDD" → **CMDB**; "Puppet and Split" → **Puppet and Chef**.
 
-### Q29. [Intermediate] Asset management aur configuration management mein kya farq hai?
+### Q30. [Intermediate] Asset management aur configuration management mein kya farq hai?
 
 *Source: Video Q22 · Status: **[Verified]***
 
@@ -498,7 +552,7 @@ Yeh theory hai; asal tools thora mukhtalif kaam karte hain.
 | **Paise aur logistics** ke baare mein — qeemat, malikana, kharidari/lease, licensing, maintenance | **Operations** (ITIL-based) — items kaise configure hain aur aapas mein kaise jure hain, troubleshooting ke liye |
 | Finance ka nazariya | Deployment aur operations ka nazariya; deploy se retirement tak |
 
-### Q30. [Intermediate] Puppet kaise kaam karta hai?
+### Q31. [Intermediate] Puppet kaise kaam karta hai?
 
 *Source: Video Q25 · Status: **[Updated]***
 
@@ -512,7 +566,7 @@ Puppet mein ek **server (master)** hota hai — saare nodes ki configuration ka 
 
 > **Update:** Puppet ab master / slave ki jagah **server / agent** kehta hai. Agents schedule par catalog pull karte hain (default har 30 minute).
 
-### Q31. [Intermediate] Puppet mein modules aur manifests kya hain?
+### Q32. [Intermediate] Puppet mein modules aur manifests kya hain?
 
 *Source: Video Q26 · Status: **[Verified]***
 
@@ -531,7 +585,7 @@ node 'host2' {
 }
 ```
 
-### Q32. [Intermediate] Chef ki architecture samjhayen.
+### Q33. [Intermediate] Chef ki architecture samjhayen.
 
 *Source: Video Q27 · Status: **[Updated]***
 
@@ -548,7 +602,7 @@ node 'host2' {
 
 > **Correction:** speaker ne kaha "Chef server nodes par information push karta hai". Default mein yeh **pull** hai: **node par chef-client** server se configuration **pull** karta hai. Saath "Chef inspect" → **InSpec / ChefSpec**; "kitchen" → **Test Kitchen**.
 
-### Q33. [Intermediate] httpd install kar ke index.html default document root mein copy karne ki Chef recipe likhein.
+### Q34. [Intermediate] httpd install kar ke index.html default document root mein copy karne ki Chef recipe likhein.
 
 *Source: Video Q28 · Status: **[Verified]***
 
@@ -570,7 +624,7 @@ file '/var/www/html/index.html' do
 end
 ```
 
-### Q34. [Intermediate] Chef mein resource ka action na likhein to kya hota hai? Kya package ka default action install hai?
+### Q35. [Intermediate] Chef mein resource ka action na likhein to kya hota hai? Kya package ka default action install hai?
 
 *Source: Video Q29, Q38 (audience question) · Status: **[Updated]***
 
@@ -591,7 +645,7 @@ file 'C:\Users\Administrator\chef-repo\settings.ini' do
 end
 ```
 
-### Q35. [Intermediate] Kya yeh do Chef recipes ek jaisi hain (pehle package phir service vs pehle service phir package)?
+### Q36. [Intermediate] Kya yeh do Chef recipes ek jaisi hain (pehle package phir service vs pehle service phir package)?
 
 *Source: Video Q30 · Status: **[Verified]***
 
@@ -611,7 +665,7 @@ end
 package 'httpd'
 ```
 
-### Q36. [Intermediate] Ansible push-based hai ya pull-based CM tool, aur kaise kaam karta hai?
+### Q37. [Intermediate] Ansible push-based hai ya pull-based CM tool, aur kaise kaam karta hai?
 
 *Source: Video Q31, Q34 (audience question) · Status: **[Updated]***
 
@@ -623,7 +677,7 @@ Mashhoor interview point: managed nodes par **koi Ansible agent nahi** — sirf 
 
 > **Update:** Ansible built-in **`ansible-pull`** command se pull mode bhi support karta hai (har node Git repo pull kar ke playbook khud chalata hai). Sahi jawab: "**default push; ansible-pull se pull bhi mumkin**."
 
-### Q37. [Intermediate] 50 Linux servers SSH se reachable hain aur sab par ek application install karni hai. Kaise?
+### Q38. [Intermediate] 50 Linux servers SSH se reachable hain aur sab par ek application install karni hai. Kaise?
 
 *Source: Video Q32 · Status: **[Verified]***
 
@@ -639,7 +693,7 @@ Mashhoor interview point: managed nodes par **koi Ansible agent nahi** — sirf 
         state: present
 ```
 
-### Q38. [Intermediate] Ansible architecture samjhayen.
+### Q39. [Intermediate] Ansible architecture samjhayen.
 
 *Source: Video Q33 · Status: **[Verified]***
 
@@ -648,7 +702,7 @@ Mashhoor interview point: managed nodes par **koi Ansible agent nahi** — sirf 
 - **Ansible automation engine** — inventory ke khilaf playbook chalata hai (jaise UAT group par "Apache install").
 - **CMDB** — hosts ki configuration maloomat ke liye jora ja sakta hai.
 
-### Q39. [Intermediate] Chef/Ansible/Puppet aur Docker mein kya farq hai?
+### Q40. [Intermediate] Chef/Ansible/Puppet aur Docker mein kya farq hai?
 
 *Source: Video Q35 · Status: **[Updated]***
 
@@ -662,13 +716,13 @@ Mashhoor interview point: managed nodes par **koi Ansible agent nahi** — sirf 
 
 > **Correction:** speaker ne kaha Docker "virtualization ke liye" hai. Zyada durust: Docker **containerization** hai (OS-level, host kernel share), VMs jaisi hardware virtualization nahi.
 
-### Q40. [Intermediate] Continuous monitoring kyun zaroori hai?
+### Q41. [Intermediate] Continuous monitoring kyun zaroori hai?
 
 *Source: Video Q40 · Status: **[Verified]***
 
 Continuous monitoring deploy hue software ke **masail aur kamzoriyon ko waqt par pakarne** deti hai. Yeh **kharcha kam** karti hai kyun ke masle incident se pehle mil jate hain, is se pehle ke maali ya reputation ka nuqsan ho — yeh **proactive** hai, reactive nahi. Is mein continuous auditing, monitoring aur transaction inspection shamil hain.
 
-### Q41. [Intermediate] MongoDB image banane ki Dockerfile likhein.
+### Q42. [Intermediate] MongoDB image banane ki Dockerfile likhein.
 
 *Source: Video Q49 · Status: **[Updated]***
 
@@ -701,7 +755,7 @@ ENTRYPOINT ["/usr/bin/mongod", "--bind_ip_all", "--port", "27017"]
 # docker run -d -p 27017:27017 my-mongo
 ```
 
-### Q42. [Intermediate] Docker Compose kya hai?
+### Q43. [Intermediate] Docker Compose kya hai?
 
 *Source: Video Q51 · Status: **[Updated]***
 
@@ -729,13 +783,13 @@ services:
 
 ## Hissa 3 — Advanced
 
-### Q43. [Advanced] Kya Puppet module seedha Puppet agent par deploy ho sakta hai?
+### Q44. [Advanced] Kya Puppet module seedha Puppet agent par deploy ho sakta hai?
 
 *Source: Video Q36 (audience question) · Status: **[Verified]***
 
 **Haan.** Har module mein class honi chahiye; main (default) class ka naam module jaisa hota hai. Aap woh module/class seedha agent par laga sakte hain — jaise node ko assign karein, ya `puppet apply` se locally chalayen.
 
-### Q44. [Advanced] Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef?
+### Q45. [Advanced] Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef?
 
 *Source: Video Q37 (audience question) · Status: **[Updated]***
 
@@ -743,13 +797,13 @@ Dono barabar taqatwar hain; team ke tajurbe aur dilchaspi par munhasir (licensin
 
 > **Update:** **AWS OpsWorks for Chef Automate ka end of life 5 May 2024** aur **OpsWorks Stacks ka 26 May 2024** ko ho gaya — is liye yeh wajah ab nahi rahi. Aaj cloud provisioning aam taur par **Terraform / OpenTofu, CloudFormation ya Pulumi** se hoti hai, aur Puppet/Chef/Ansible baad mein servers configure karte hain.
 
-### Q45. [Advanced] Kaun behtar hai — push ya pull configuration management?
+### Q46. [Advanced] Kaun behtar hai — push ya pull configuration management?
 
 *Source: Video Q39 (audience question) · Status: **[Verified]***
 
 **Halaat par munhasir hai.** **Push** **ek dafa ya zaroorat par** kaam ke liye munasib hai, jaise servers provision karna. **Pull** un servers ke liye munasib hai jo pehle se environment mein chal rahe hon aur unhein **musalsal updates** milte rehne chahiyen (agents check-in kar ke drift theek karte hain).
 
-### Q46. [Advanced] Nagios kaise kaam karta hai?
+### Q47. [Advanced] Nagios kaise kaam karta hai?
 
 *Source: Video Q41 · Status: **[Verified]***
 
@@ -766,7 +820,7 @@ Remote hosts ke liye extra agent chahiye — NRPE dekhein.
 
 Agar Nagios par kaam nahi kiya, speaker ka mashwara mukhtasar jawab: "Nagios server sahi plugins ke saath install karein; plugins CPU, memory waghera web UI ko report karte hain; remote hosts ke liye remote plugin executor install karein."
 
-### Q47. [Advanced] NRPE (Nagios Remote Plugin Executor) kya hai?
+### Q48. [Advanced] NRPE (Nagios Remote Plugin Executor) kya hai?
 
 *Source: Video Q42 · Status: **[Updated]***
 
@@ -776,7 +830,7 @@ Agar Nagios par kaam nahi kiya, speaker ka mashwara mukhtasar jawab: "Nagios ser
 >
 > **Update:** **NRPE deprecated** hai (4.0.1 ke baad naye features nahi); Nagios naye systems ke liye **NCPA** (Nagios Cross-Platform Agent) ka mashwara deta hai.
 
-### Q48. [Advanced] Nagios external commands kab check karta hai?
+### Q49. [Advanced] Nagios external commands kab check karta hai?
 
 *Source: Video Q43 · Status: **[Verified]***
 
@@ -785,7 +839,7 @@ Nagios external commands check karta hai:
 1. **Baqaida waqfon par** jo main configuration file (`nagios.cfg`) mein **`command_check_interval`** option se set hon.
 2. **Event handlers chalne ke foran baad** — taa ke agar event handler Nagios ko commands bheje to foran amal ho.
 
-### Q49. [Advanced] Nagios mein active aur passive checks mein kya farq hai?
+### Q50. [Advanced] Nagios mein active aur passive checks mein kya farq hai?
 
 *Source: Video Q44 · Status: **[Verified]***
 
@@ -795,7 +849,7 @@ Nagios external commands check karta hai:
 | **Baqaida schedule** par | Schedule se bandhe nahi — jab kuch ho tab bheje jate hain |
 | Aam checks | **Asynchronous** services ke liye jinhein poll karna mushkil ho, aur **firewall ke peeche** hosts jahan Nagios na pohanch sake |
 
-### Q50. [Advanced] Flapping kya hai, aur Nagios isay kaise pakarta hai?
+### Q51. [Advanced] Flapping kya hai, aur Nagios isay kaise pakarta hai?
 
 *Source: Video Q45 · Status: **[Verified]***
 
@@ -810,7 +864,7 @@ Nagios external commands check karta hai:
 
 Flapping ke dauran Nagios uski notifications rok deta hai.
 
-### Q51. [Advanced] Kaun behtar hai — Nagios ya Splunk?
+### Q52. [Advanced] Kaun behtar hai — Nagios ya Splunk?
 
 *Source: Video Q46 (audience question) · Status: **[Updated]***
 
@@ -818,13 +872,13 @@ Speaker ki raye: Nagios bohot use hota hai aur support zyada hai, magar **instal
 
 > **Note:** dono alag masle hal karte hain — **Nagios** check karta hai hosts/services chal rahe hain ya nahi (availability monitoring); **Splunk** **logs/machine data** jama aur search karta hai (paid). Naye stacks mein aksar **Prometheus + Grafana**, Zabbix, Datadog ya ELK/OpenSearch stack hota hai.
 
-### Q52. [Advanced] Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein?
+### Q53. [Advanced] Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein?
 
 *Source: Video Q48 · Status: **[Verified]***
 
 **Containers.** VMs ke saath har microservice ke liye alag VM chahiye hoti — bohot CPU aur kai GB memory. Containers **halke** hain: har ek sirf apni ek service apni dependencies ke saath chalata hai, shared hardware par — laptop par bhi har microservice ka container chal sakta hai.
 
-### Q53. [Advanced] Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments).
+### Q54. [Advanced] Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments).
 
 *Source: Video Q50 · Status: **[Verified]***
 
@@ -835,7 +889,7 @@ Speaker ki raye: Nagios bohot use hota hai aur support zyada hai, magar **instal
 
 Kyun ke har jagah source ek hi hai, environment **yaksan** rehta hai — "meri machine par to chalta hai" wale masle khatam. Images **Docker Hub** ya private registry se aati / wahan push hoti hain.
 
-### Q54. [Advanced] LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun?
+### Q55. [Advanced] LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun?
 
 *Source: Video Q52, Q53 (audience questions) · Status: **[Verified]***
 
@@ -848,13 +902,13 @@ Kyun ke har jagah source ek hi hai, environment **yaksan** rehta hai — "meri m
 
 **Docker ke saath CM tools kyun?** Container ko khud kam CM chahiye, magar **host machines** provision aur tayyar karni parti hain — Docker engine, Git jaisi zaroori cheezein, users, security settings. Yeh Chef/Puppet/Ansible karte hain. Enterprise level par **dono mil kar behtareen natija** dete hain — har ek ka apna kaam hai.
 
-### Q55. [Advanced] Kya DevOps microservice architecture ki madad ke liye laya gaya?
+### Q56. [Advanced] Kya DevOps microservice architecture ki madad ke liye laya gaya?
 
 *Source: Video Q54 (audience question) · Status: **[Verified]***
 
 **Sirf us ke liye nahi.** DevOps configuration management aur Infrastructure as Code ke khayalat ke saath aaya. Yeh **har architecture** (purani service-oriented architectures samet) ke liye agility aur release quality ke liye zaroori hai. Magar **microservices ke liye taqreeban lazmi** hai — DevOps practices ke baghair bohot si alag alag deploy hone wali services nahi chal saktin.
 
-### Q56. [Advanced] Kubernetes kya hai aur Docker ke saath kyun use hota hai?
+### Q57. [Advanced] Kubernetes kya hai aur Docker ke saath kyun use hota hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -876,7 +930,7 @@ spec:
           ports: [{containerPort: 80}]
 ```
 
-### Q57. [Advanced] Prometheus aur Grafana kya hain (modern monitoring / observability)?
+### Q58. [Advanced] Prometheus aur Grafana kya hain (modern monitoring / observability)?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -884,13 +938,13 @@ spec:
 - **Grafana** — Prometheus aur bohot se data sources ke liye **dashboards aur visualisation**.
 - **Observability** = **metrics + logs + traces** (jaise Prometheus, Loki/ELK, Jaeger/Tempo, OpenTelemetry). Yeh webinar ke Nagios jaise checks ka naya roop hai.
 
-### Q58. [Advanced] DevSecOps / shift-left security kya hai?
+### Q59. [Advanced] DevSecOps / shift-left security kya hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
 **DevSecOps** DevOps pipeline ke **har marhale mein security** shamil karta hai, sirf aakhir mein check karne ki bajaye ("**shift left**" = pehle test). Aam pipeline checks: **SAST** (code scanning, jaise SonarQube), **dependency/SCA** scanning, **container image scanning** (jaise Trivy), **IaC scanning** (jaise Checkov), **secret scanning**, aur chalti apps par **DAST**. Secrets vault mein (HashiCorp Vault, AWS Secrets Manager), code mein nahi.
 
-### Q59. [Advanced] Blue-green aur canary deployments kya hain?
+### Q60. [Advanced] Blue-green aur canary deployments kya hain?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
