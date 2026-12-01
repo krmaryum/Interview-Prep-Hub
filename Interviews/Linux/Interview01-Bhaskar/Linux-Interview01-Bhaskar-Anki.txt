@@ -1,0 +1,43 @@
+#separator:tab
+#html:true
+#columns:Front	Back	Tags
+Who created the Linux kernel?<br><i>Linux kernel kis ne banaya?</i>	Linus Torvalds (1991), as a computer science student.<br><i>Linus Torvalds (1991), computer science ke student hote hue.</i>	Linux Linux::Beginner
+What does GNU stand for?<br><i>GNU ka matlab kya hai?</i>	GNU&#x27;s Not Unix — a recursive acronym; project started by Richard Stallman in 1983.<br><i>GNU&#x27;s Not Unix — recursive acronym; Richard Stallman ne 1983 mein shuru kiya.</i>	Linux Linux::Beginner
+Role of the kernel?<br><i>Kernel ka kaam?</i>	Core of the OS — mediator between applications and hardware.<br><i>OS ka core — applications aur hardware ke darmiyan mediator.</i>	Linux Linux::Beginner
+What is a shell?<br><i>Shell kya hai?</i>	A command-language interpreter — the user interface to the OS.<br><i>Command-language interpreter — OS ka user interface.</i>	Linux Linux::Beginner
+Bash stands for…<br><i>Bash ka matlab…</i>	Bourne-Again SHell (written by Brian Fox for GNU).<br><i>Bourne-Again SHell (Brian Fox ne GNU ke liye likha).</i>	Linux Linux::Beginner
+File that lists available shells?<br><i>Mojood shells ki list kis file mein?</i>	/etc/shells (check default with echo $SHELL).<br><i>/etc/shells (default `echo $SHELL` se).</i>	Linux Linux::Beginner
+Three basic components of Linux?<br><i>Linux ke teen bunyadi components?</i>	Kernel, system libraries, system utilities.<br><i>Kernel, system libraries, system utilities.</i>	Linux Linux::Beginner
+Numeric values of r, w, x?<br><i>r, w, x ki numeric values?</i>	r = 4, w = 2, x = 1.<br><i>r = 4, w = 2, x = 1.</i>	Linux Linux::Beginner
+Files whose names start with a dot are…<br><i>Dot se shuru hone wali files…</i>	Hidden files (often config files); see them with ls -a.<br><i>Hidden files (aksar config files); `ls -a` se nazar aati hain.</i>	Linux Linux::Beginner
+Maximum file name length on ext4?<br><i>ext4 par file ke naam ki zyada se zyada lambai?</i>	255 bytes (path up to 4096).<br><i>255 bytes (path 4096 tak).</i>	Linux Linux::Beginner
+Prompt symbol for root?<br><i>Root ka prompt nishan?</i>	# (normal users get $).<br><i># (aam users ka $).</i>	Linux Linux::Beginner
+How do you recognise a daemon in ps -ef?<br><i>ps -ef mein daemon kaise pehchanein?</i>	TTY shows ? (no controlling terminal); name often ends in d.<br><i>TTY mein ? (koi terminal nahi); naam aksar d par khatam.</i>	Linux Linux::Intermediate
+Default boot loader on modern Linux?<br><i>Naye Linux ka default boot loader?</i>	GRUB 2 (GRand Unified Bootloader); LILO is obsolete.<br><i>GRUB 2 (GRand Unified Bootloader); LILO purana.</i>	Linux Linux::Intermediate
+Show memory in human-readable form?<br><i>Memory asaan parhne wali shakal mein?</i>	free -h (or free -m / free -g).<br><i>free -h (ya free -m / free -g).</i>	Linux Linux::Intermediate
+vmstat 2 6 means…<br><i>vmstat 2 6 ka matlab…</i>	Report every 2 seconds, 6 times, then stop.<br><i>Har 2 second report, 6 dafa, phir band.</i>	Linux Linux::Intermediate
+Live CPU usage every second, 3 times?<br><i>Har second live CPU usage, 3 dafa?</i>	sar -u 1 3 (needs the sysstat package).<br><i>sar -u 1 3 (sysstat package chahiye).</i>	Linux Linux::Intermediate
+Red Hat swap recommendation for 2–8 GB RAM?<br><i>2–8 GB RAM ke liye Red Hat swap recommendation?</i>	Equal to the amount of RAM (2× is only for ≤2 GB).<br><i>RAM ke barabar (2× sirf ≤2 GB ke liye).</i>	Linux Linux::Intermediate
+Name of the first partition on the first SATA/SCSI disk?<br><i>Pehli SATA/SCSI disk ki pehli partition ka naam?</i>	/dev/sda1 (old IDE: /dev/hda1).<br><i>/dev/sda1 (purani IDE: /dev/hda1).</i>	Linux Linux::Intermediate
+Linux name for COM1 (first serial port)?<br><i>COM1 (pehle serial port) ka Linux naam?</i>	/dev/ttyS0 (printer port: /dev/lp0).<br><i>/dev/ttyS0 (printer port: /dev/lp0).</i>	Linux Linux::Intermediate
+chmod 700 gives…<br><i>chmod 700 kya deta hai?</i>	rwx for owner, nothing for group and others.<br><i>Owner ko rwx, group aur others ko kuch nahi.</i>	Linux Linux::Intermediate
+chmod modes — which is correct?<br><i>chmod modes — kaun sa sahi hai?</i>	Symbolic = letters (u+x); absolute = numbers (755).<br><i>Symbolic = huroof (u+x); absolute = numbers (755).</i>	Linux Linux::Intermediate
+Which link can point to a directory and cross file systems?<br><i>Kaun sa link directory ki taraf aur file systems ke paar ja sakta hai?</i>	Symbolic (soft) link — ln -s.<br><i>Symbolic (soft) link — ln -s.</i>	Linux Linux::Intermediate
+A hard link shares what with the original file?<br><i>Hard link original file ke saath kya share karta hai?</i>	The same inode (and data).<br><i>Wahi inode (aur data).</i>	Linux Linux::Intermediate
+Append output to a file without overwriting?<br><i>File ko overwrite kiye baghair output jorna?</i>	&gt;&gt; (&gt; overwrites).<br><i>&gt;&gt; (&gt; overwrite karta hai).</i>	Linux Linux::Intermediate
+Passing one command&#x27;s output as another&#x27;s input is…<br><i>Ek command ka output doosri ka input banana…</i>	A pipe (|) — redirection is for files.<br><i>Pipe (|) — redirection files ke liye hai.</i>	Linux Linux::Intermediate
+grep option to show line numbers?<br><i>Line numbers dikhane ka grep option?</i>	-n (-c counts, -i ignores case).<br><i>-n (-c ginti, -i case ignore).</i>	Linux Linux::Intermediate
+Force-kill a process with PID 1234?<br><i>PID 1234 wale process ko zabardasti band?</i>	kill -9 1234 (SIGKILL).<br><i>kill -9 1234 (SIGKILL).</i>	Linux Linux::Intermediate
+Run the next command only if the previous one succeeded?<br><i>Agli command sirf tab chale jab pichli kamyab ho?</i>	&amp;&amp; (; always runs, || runs on failure).<br><i>&amp;&amp; (; hamesha, || fail hone par).</i>	Linux Linux::Intermediate
+Process state Z in ps aux means…<br><i>ps aux mein state Z ka matlab…</i>	Zombie (defunct) — finished, not yet reaped by parent.<br><i>Zombie (defunct) — khatam, parent ne abhi nahi uthaya.</i>	Linux Linux::Intermediate
+Total size of /boot?<br><i>/boot ka kul size?</i>	du -sh /boot (du = disk usage).<br><i>du -sh /boot (du = disk usage).</i>	Linux Linux::Intermediate
+What does an inode NOT store?<br><i>Inode mein kya NAHI hota?</i>	The file name (names are in directory entries).<br><i>File ka naam (naam directory entries mein).</i>	Linux Linux::Intermediate
+Correct order to shrink an ext4 LV?<br><i>ext4 LV shrink karne ki sahi tarteeb?</i>	umount → e2fsck -f → resize2fs → lvreduce → mount.<br><i>umount → e2fsck -f → resize2fs → lvreduce → mount.</i>	Linux Linux::Advanced
+Can an XFS file system be shrunk?<br><i>Kya XFS file system shrink ho sakta hai?</i>	No — only grown (xfs_growfs); back up, recreate, restore.<br><i>Nahi — sirf barhaya ja sakta hai (xfs_growfs); backup, dobara bana kar restore.</i>	Linux Linux::Advanced
+What does nohup do?<br><i>nohup kya karta hai?</i>	Makes the process ignore SIGHUP so it keeps running after logout (add &amp; for background).<br><i>Process SIGHUP nazarandaz kare taa ke logout ke baad bhi chale (background ke liye &amp;).</i>	Linux Linux::Advanced
+Daemon that records system events to /var/log?<br><i>System events /var/log mein likhne wala daemon?</i>	rsyslogd/syslogd (plus systemd-journald → journalctl).<br><i>rsyslogd/syslogd (saath systemd-journald → journalctl).</i>	Linux Linux::Advanced
+Nice value range and highest priority?<br><i>Nice value ki range aur sab se zyada priority?</i>	−20 to 19; −20 is the highest priority (default 0).<br><i>−20 se 19; −20 sab se zyada priority (default 0).</i>	Linux Linux::Advanced
+Change priority of an already-running process?<br><i>Chalte process ki priority badalna?</i>	renice -n &lt;value&gt; -p &lt;PID&gt;.<br><i>renice -n &lt;value&gt; -p &lt;PID&gt;.</i>	Linux Linux::Advanced
+Where are password hashes stored?<br><i>Password hashes kahan hote hain?</i>	/etc/shadow (root only); /etc/passwd shows x.<br><i>/etc/shadow (sirf root); /etc/passwd mein x.</i>	Linux Linux::Advanced
+Command that enables shadow passwords?<br><i>Shadow passwords enable karne wali command?</i>	pwconv (pwunconv reverses it).<br><i>pwconv (pwunconv ulta karti hai).</i>	Linux Linux::Advanced
+First process started by the kernel on modern Linux?<br><i>Naye Linux par kernel ka chalaya pehla process?</i>	systemd (PID 1).<br><i>systemd (PID 1).</i>	Linux Linux::Advanced

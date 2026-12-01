@@ -13,6 +13,7 @@ Free interview preparation notes and flashcards — **English + Roman Urdu**, ar
 |---|---|---|---|---|
 | Ansible | [Combined (2 videos)](Interviews/Ansible/Combined/) | 98 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/Ansible/Combined/Ansible-Combined-Flashcards.html) | [English](Interviews/Ansible/Combined/Ansible-Combined-English.md) · [Roman Urdu](Interviews/Ansible/Combined/Ansible-Combined-RomanUrdu.md) |
 | DevOps | [Interview 01 — Pradeep (Edureka)](Interviews/DevOps/Interview01-Pradeep/) | 60 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-Flashcards.html) | [English](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-English.md) · [Roman Urdu](Interviews/DevOps/Interview01-Pradeep/DevOps-Interview01-Pradeep-RomanUrdu.md) |
+| Linux | [Interview 01 — Bhaskar Reddy (Edureka)](Interviews/Linux/Interview01-Bhaskar/) | 51 | [Open](https://krmaryum.github.io/Interview-Prep-Hub/Interviews/Linux/Interview01-Bhaskar/Linux-Interview01-Bhaskar-Flashcards.html) | [English](Interviews/Linux/Interview01-Bhaskar/Linux-Interview01-Bhaskar-English.md) · [Roman Urdu](Interviews/Linux/Interview01-Bhaskar/Linux-Interview01-Bhaskar-RomanUrdu.md) |
 
 ## What each set contains
 
