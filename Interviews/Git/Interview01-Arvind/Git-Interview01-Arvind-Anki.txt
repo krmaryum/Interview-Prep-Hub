@@ -1,0 +1,43 @@
+#separator:tab
+#html:true
+#columns:Front	Back	Tags
+Git is a…<br><i>Git kya hai?</i>	Distributed version control system — every clone has the full history.<br><i>Distributed version control system — har clone mein poori history.</i>	Git Git::Beginner
+Which command sends your local commits to the remote?<br><i>Local commits remote par kaun si command bhejti hai?</i>	git push (pull brings changes in).<br><i>git push (pull changes andar laata hai).</i>	Git Git::Beginner
+Git vs SVN — which allows offline commits?<br><i>Git vs SVN — offline commit kaun karne deta hai?</i>	Git (SVN commits need the central server).<br><i>Git (SVN commit ko central server chahiye).</i>	Git Git::Beginner
+Git vs GitHub?<br><i>Git vs GitHub?</i>	Git = the VCS tool; GitHub = hosting service with web UI, PRs, access control.<br><i>Git = VCS tool; GitHub = web UI, PRs, access control wali hosting service.</i>	Git Git::Beginner
+Git is mainly written in…<br><i>Git zyada tar kis language mein likha hai?</i>	C — fast, low runtime overhead.<br><i>C — tez, kam runtime overhead.</i>	Git Git::Beginner
+A bare repository has…<br><i>Bare repository mein kya hota hai?</i>	Only version-control data, no working files — used on servers.<br><i>Sirf version-control data, working files nahi — servers par use.</i>	Git Git::Beginner
+Command to add files to the staging area?<br><i>Files staging area mein daalne ki command?</i>	git add &lt;file&gt;<br><i>git add &lt;file&gt;</i>	Git Git::Beginner
+Fix the message of the last commit?<br><i>Aakhri commit ka message theek karna?</i>	git commit --amend<br><i>git commit --amend</i>	Git Git::Beginner
+Last step after editing conflict files?<br><i>Conflict files edit karne ke baad aakhri qadam?</i>	git add the files, then git commit.<br><i>Files git add, phir git commit.</i>	Git Git::Beginner
+Safely undo a commit already pushed to main?<br><i>main par push ho chuka commit mehfooz tareeqe se undo?</i>	git revert &lt;commit-id&gt; — adds an undo commit.<br><i>git revert &lt;commit-id&gt; — undo commit jorta hai.</i>	Git Git::Beginner
+git pull equals…<br><i>git pull barabar…</i>	git fetch + git merge.<br><i>git fetch + git merge.</i>	Git Git::Beginner
+Tool to migrate SVN to Git with a two-way mirror?<br><i>SVN se Git do-tarfa mirror ke saath migrate karne ka tool?</i>	SubGit (also git svn).<br><i>SubGit (git svn bhi).</i>	Git Git::Beginner
+How to authenticate Git to GitHub today?<br><i>Aaj Git ko GitHub par authenticate kaise?</i>	SSH key or personal access token — passwords not accepted since Aug 2021.<br><i>SSH key ya personal access token — Aug 2021 se password nahi.</i>	Git Git::Beginner
+Save half-done work to switch branches without committing?<br><i>Adhoora kaam commit kiye baghair branch badalne ke liye mehfooz?</i>	git stash (bring back with stash apply/pop).<br><i>git stash (wapas stash apply/pop se).</i>	Git Git::Intermediate
+stash apply vs stash pop?<br><i>stash apply vs stash pop?</i>	apply keeps the stash entry; pop applies and removes it.<br><i>apply stash entry rakhta hai; pop laga kar hata deta hai.</i>	Git Git::Intermediate
+Command whose output shows mode, type, SHA-1 and name of each item?<br><i>Kis command ka output har item ka mode, type, SHA-1 aur naam dikhata hai?</i>	git ls-tree (history is git log).<br><i>git ls-tree (history git log hai).</i>	Git Git::Intermediate
+git status vs git diff?<br><i>git status vs git diff?</i>	status = which files changed/staged; diff = the actual line changes.<br><i>status = kaun si files badlin/staged; diff = asal line changes.</i>	Git Git::Intermediate
+git remote vs git clone?<br><i>git remote vs git clone?</i>	remote names a URL in config; clone copies a whole repo.<br><i>remote config mein URL ko naam deta hai; clone poori repo copy karta hai.</i>	Git Git::Intermediate
+Show only file names changed in a commit?<br><i>Commit mein badli sirf file names?</i>	git diff-tree --no-commit-id --name-only -r &lt;hash&gt;<br><i>git diff-tree --no-commit-id --name-only -r &lt;hash&gt;</i>	Git Git::Intermediate
+Set the name used in your commits?<br><i>Commits mein aap ka naam kaise set?</i>	git config --global user.name &quot;Name&quot;<br><i>git config --global user.name &quot;Name&quot;</i>	Git Git::Intermediate
+Length of a SHA-1 commit ID?<br><i>SHA-1 commit ID ki lambai?</i>	40 hex characters (SHA-256: 64).<br><i>40 hex characters (SHA-256: 64).</i>	Git Git::Intermediate
+In release branching, what goes into the release branch?<br><i>Release branching mein release branch mein kya jata hai?</i>	Only bug fixes, docs and release tasks — no new features.<br><i>Sirf bug fixes, docs aur release kaam — naye features nahi.</i>	Git Git::Intermediate
+In the forking workflow, who pushes to the official repo?<br><i>Forking workflow mein official repo par kaun push karta hai?</i>	Only the project maintainer; others send pull requests.<br><i>Sirf project maintainer; baqi pull requests bhejte hain.</i>	Git Git::Intermediate
+List branches NOT yet merged?<br><i>Abhi merge na hui branches ki list?</i>	git branch --no-merged<br><i>git branch --no-merged</i>	Git Git::Intermediate
+Hook that runs right before a commit?<br><i>Commit se theek pehle chalne wala hook?</i>	pre-commit (in .git/hooks).<br><i>pre-commit (.git/hooks mein).</i>	Git Git::Intermediate
+Stop tracking a committed file but keep it on disk?<br><i>Commit hui file ki tracking band magar disk par rakhein?</i>	git rm --cached &lt;file&gt; (+ .gitignore).<br><i>git rm --cached &lt;file&gt; (+ .gitignore).</i>	Git Git::Intermediate
+In GitFlow, hotfix branches are based on…<br><i>GitFlow mein hotfix branches kis se banti hain?</i>	master/main (merged back to main and develop).<br><i>master/main (wapas main aur develop mein merge).</i>	Git Git::Intermediate
+What does HEAD point to?<br><i>HEAD kis taraf ishara karta hai?</i>	The last commit of the currently checked-out branch.<br><i>Abhi checkout branch ka aakhri commit.</i>	Git Git::Intermediate
+Fork vs clone?<br><i>Fork vs clone?</i>	Fork = server-side copy on GitHub; clone = local copy of a repo.<br><i>Fork = GitHub par server-side copy; clone = repo ki local copy.</i>	Git Git::Intermediate
+HEAD^2 refers to…<br><i>HEAD^2 kis ka hawala hai?</i>	The second parent of a merge commit (HEAD~2 = two commits back).<br><i>Merge commit ka doosra parent (HEAD~2 = do commits peeche).</i>	Git Git::Intermediate
+Which rewrites history into a straight line?<br><i>Kaun history ko seedhi line mein dobara likhta hai?</i>	git rebase (merge keeps history with a merge commit).<br><i>git rebase (merge merge commit ke saath history rakhta hai).</i>	Git Git::Intermediate
+Which reset mode discards working-tree changes?<br><i>Kaun sa reset mode working-tree changes khatam karta hai?</i>	--hard (--soft keeps staged, --mixed keeps unstaged).<br><i>--hard (--soft staged rakhta, --mixed unstaged rakhta).</i>	Git Git::Intermediate
+Modern command to create and switch to a new branch?<br><i>Nayi branch bana kar switch karne ki nayi command?</i>	git switch -c &lt;name&gt; (old: git checkout -b).<br><i>git switch -c &lt;name&gt; (purani: git checkout -b).</i>	Git Git::Intermediate
+Squash the last 3 commits (new message)?<br><i>Aakhri 3 commits squash (naya message)?</i>	git reset --soft HEAD~3 then git commit (or rebase -i).<br><i>git reset --soft HEAD~3 phir git commit (ya rebase -i).</i>	Git Git::Advanced
+Find the commit that introduced a bug by binary search?<br><i>Binary search se bug dalne wala commit dhoondna?</i>	git bisect (mark good and bad commits).<br><i>git bisect (good aur bad commits mark karein).</i>	Git Git::Advanced
+Apply one specific commit from another branch?<br><i>Doosri branch ka ek khaas commit lagana?</i>	git cherry-pick &lt;hash&gt;.<br><i>git cherry-pick &lt;hash&gt;.</i>	Git Git::Advanced
+Log of every local move of HEAD and branch tips?<br><i>HEAD aur branch tips ki har local harkat ka log?</i>	git reflog — used to recover lost commits/branches.<br><i>git reflog — khoye commits/branches wapas lane ke liye.</i>	Git Git::Advanced
+Recreate a deleted branch from reflog SHA a1b2c3d?<br><i>Reflog SHA a1b2c3d se delete hui branch dobara?</i>	git checkout -b preprod a1b2c3d<br><i>git checkout -b preprod a1b2c3d</i>	Git Git::Advanced
+Prune old reflog entries?<br><i>Purani reflog entries saaf karna?</i>	git reflog expire.<br><i>git reflog expire.</i>	Git Git::Advanced
+Safer alternative to git push --force?<br><i>git push --force ka mehfooz mutabadil?</i>	git push --force-with-lease (fails if remote changed).<br><i>git push --force-with-lease (remote badla ho to fail).</i>	Git Git::Advanced

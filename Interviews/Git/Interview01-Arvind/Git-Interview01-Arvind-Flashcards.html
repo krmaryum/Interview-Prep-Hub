@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Interview 01 — Flashcards & Quiz</title>
+<style>
+:root{--bg:#0f1419;--panel:#1a2129;--panel2:#222b35;--text:#e6edf3;--muted:#8b98a5;--acc:#4aa3ff;--ok:#2ea043;--bad:#da3633;--B:#3fb950;--I:#d29922;--A:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:14px 18px 8px;max-width:980px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.4}
+.warn{background:#2d2208;border:1px solid #5a4410;color:#f0c86a;border-radius:8px;padding:6px 10px;font-size:.78rem;margin-top:8px}
+.bar{max-width:980px;margin:10px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid #2c3641}
+.grp button{border:0;background:none;color:var(--muted);padding:7px 11px;cursor:pointer;font-size:.85rem}
+.grp button.on{background:var(--acc);color:#fff}
+main{max-width:980px;margin:auto;padding:14px 18px 40px}
+.card{perspective:1200px;height:330px;cursor:pointer;user-select:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid #2c3641;overflow:auto}
+.back{transform:rotateY(180deg);background:#13261a;border-color:#245c34}
+.lv{position:absolute;top:12px;left:16px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#0b0f13}
+.lv.B{color:var(--B)}.lv.I{color:var(--I)}.lv.A{color:var(--A)}
+.num{position:absolute;top:12px;right:16px;color:var(--muted);font-size:.78rem}
+.en{font-size:1.25rem;line-height:1.45}
+.ru{font-size:1.02rem;color:#a9c7e8;margin-top:10px;line-height:1.45}
+.back .en{font-size:1.1rem}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--muted);font-size:.72rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:var(--acc)}
+.btn.ok{background:#173d22;border-color:#2ea043}.btn.bad{background:#401a1a;border-color:#da3633}
+.stats{text-align:center;color:var(--muted);margin-top:10px;font-size:.85rem}
+.list .item{background:var(--panel);border:1px solid #2c3641;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.list .q{font-weight:600}.list .a{color:#9fe2b0;margin-top:5px}
+.qz .q{background:var(--panel);border:1px solid #2c3641;border-radius:14px;padding:20px 22px;position:relative}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.opt.right{background:#173d22;border-color:var(--ok)}.opt.wrong{background:#401a1a;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{background:var(--panel);border-radius:14px;padding:24px;text-align:center}
+.big{font-size:2.4rem;font-weight:800;margin:6px 0}
+table.lvl{margin:12px auto;border-collapse:collapse}table.lvl td{padding:4px 12px;border-bottom:1px solid #2c3641}
+.hidden{display:none}
+@media(max-width:600px){.card{height:380px}.en{font-size:1.08rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Git Interview 01 — Flashcards</h1>
+  <div class="sub">Prepared by: Muhammad Khalid Khan · Subject: Git · Source: Edureka — Git Interview Questions (beginner, intermediate, advanced) · validated with official docs (30 Nov 2026) · Beginner → Advanced</div>
+  <div class="warn">This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.</div>
+</header>
+<div class="bar">
+  <div class="grp" id="mode"><button data-v="cards" class="on">Flashcards</button><button data-v="quiz">Quiz (MCQ)</button><button data-v="list">All cards</button></div>
+  <div class="grp" id="lang"><button data-v="both" class="on">Both</button><button data-v="en">English</button><button data-v="ru">Roman Urdu</button></div>
+  <div class="grp" id="level"><button data-v="all" class="on">All</button><button data-v="B">Beginner</button><button data-v="I">Intermediate</button><button data-v="A">Advanced</button></div>
+</div>
+<main>
+  <section id="cards">
+    <div class="card" id="card"><div class="inner">
+      <div class="face front"><span class="lv" id="fl"></span><span class="num" id="fn"></span><div class="en" id="fqe"></div><div class="ru" id="fqr"></div><div class="hint">Tap / Space to flip · ← → to move</div></div>
+      <div class="face back"><span class="lv" id="bl"></span><span class="num" id="bn"></span><div class="en" id="bae"></div><div class="ru" id="bar"></div></div>
+    </div></div>
+    <div class="ctl">
+      <button class="btn" id="prev">← Previous</button>
+      <button class="btn bad" id="again">✗ Again</button>
+      <button class="btn ok" id="know">✓ I know it</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="onlyAgain">Only "again" cards</button>
+      <button class="btn" id="restart">Start over</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section id="quiz" class="hidden qz"></section>
+  <section id="list" class="hidden list"></section>
+</main>
+<script>
+const CARDS = [{"lv": "B", "q_en": "Git is a…", "q_ru": "Git kya hai?", "a_en": "Distributed version control system — every clone has the full history.", "a_ru": "Distributed version control system — har clone mein poori history.", "opts": ["Distributed version control system", "Centralized version control system", "Hosting website", "Build tool"]}, {"lv": "B", "q_en": "Which command sends your local commits to the remote?", "q_ru": "Local commits remote par kaun si command bhejti hai?", "a_en": "git push (pull brings changes in).", "a_ru": "git push (pull changes andar laata hai).", "opts": ["git push", "git pull", "git fetch", "git commit"]}, {"lv": "B", "q_en": "Git vs SVN — which allows offline commits?", "q_ru": "Git vs SVN — offline commit kaun karne deta hai?", "a_en": "Git (SVN commits need the central server).", "a_ru": "Git (SVN commit ko central server chahiye).", "opts": ["Git", "SVN", "Both", "Neither"]}, {"lv": "B", "q_en": "Git vs GitHub?", "q_ru": "Git vs GitHub?", "a_en": "Git = the VCS tool; GitHub = hosting service with web UI, PRs, access control.", "a_ru": "Git = VCS tool; GitHub = web UI, PRs, access control wali hosting service.", "opts": ["Git is the tool, GitHub hosts repos", "Same thing", "GitHub is a Git command", "Git is a website"]}, {"lv": "B", "q_en": "Git is mainly written in…", "q_ru": "Git zyada tar kis language mein likha hai?", "a_en": "C — fast, low runtime overhead.", "a_ru": "C — tez, kam runtime overhead.", "opts": ["C", "Java", "Python", "Go"]}, {"lv": "B", "q_en": "A bare repository has…", "q_ru": "Bare repository mein kya hota hai?", "a_en": "Only version-control data, no working files — used on servers.", "a_ru": "Sirf version-control data, working files nahi — servers par use.", "opts": ["No working tree, only Git data", "Only working files", "No history", "Only .gitignore"]}, {"lv": "B", "q_en": "Command to add files to the staging area?", "q_ru": "Files staging area mein daalne ki command?", "a_en": "git add <file>", "a_ru": "git add <file>", "opts": ["git add", "git stage-in", "git commit", "git push"]}, {"lv": "B", "q_en": "Fix the message of the last commit?", "q_ru": "Aakhri commit ka message theek karna?", "a_en": "git commit --amend", "a_ru": "git commit --amend", "opts": ["git commit --amend", "git revert HEAD", "git reset --hard", "git fix"]}, {"lv": "B", "q_en": "Last step after editing conflict files?", "q_ru": "Conflict files edit karne ke baad aakhri qadam?", "a_en": "git add the files, then git commit.", "a_ru": "Files git add, phir git commit.", "opts": ["git add then git commit", "git push --force", "git clone again", "git stash drop"]}, {"lv": "B", "q_en": "Safely undo a commit already pushed to main?", "q_ru": "main par push ho chuka commit mehfooz tareeqe se undo?", "a_en": "git revert <commit-id> — adds an undo commit.", "a_ru": "git revert <commit-id> — undo commit jorta hai.", "opts": ["git revert <id>", "git reset --hard <id> + force push", "git rm <id>", "git amend"]}, {"lv": "B", "q_en": "git pull equals…", "q_ru": "git pull barabar…", "a_en": "git fetch + git merge.", "a_ru": "git fetch + git merge.", "opts": ["fetch + merge", "push + merge", "clone + fetch", "add + commit"]}, {"lv": "B", "q_en": "Tool to migrate SVN to Git with a two-way mirror?", "q_ru": "SVN se Git do-tarfa mirror ke saath migrate karne ka tool?", "a_en": "SubGit (also git svn).", "a_ru": "SubGit (git svn bhi).", "opts": ["SubGit", "git instaweb", "GitFlow", "Jenkins"]}, {"lv": "B", "q_en": "How to authenticate Git to GitHub today?", "q_ru": "Aaj Git ko GitHub par authenticate kaise?", "a_en": "SSH key or personal access token — passwords not accepted since Aug 2021.", "a_ru": "SSH key ya personal access token — Aug 2021 se password nahi.", "opts": ["SSH key or token", "Account password", "Email only", "No authentication"]}, {"lv": "I", "q_en": "Save half-done work to switch branches without committing?", "q_ru": "Adhoora kaam commit kiye baghair branch badalne ke liye mehfooz?", "a_en": "git stash (bring back with stash apply/pop).", "a_ru": "git stash (wapas stash apply/pop se).", "opts": ["git stash", "git commit --amend", "git reset --hard", "git branch -d"]}, {"lv": "I", "q_en": "stash apply vs stash pop?", "q_ru": "stash apply vs stash pop?", "a_en": "apply keeps the stash entry; pop applies and removes it.", "a_ru": "apply stash entry rakhta hai; pop laga kar hata deta hai.", "opts": ["apply keeps it, pop removes it", "Same", "apply deletes the stash", "pop only lists stashes"]}, {"lv": "I", "q_en": "Command whose output shows mode, type, SHA-1 and name of each item?", "q_ru": "Kis command ka output har item ka mode, type, SHA-1 aur naam dikhata hai?", "a_en": "git ls-tree (history is git log).", "a_ru": "git ls-tree (history git log hai).", "opts": ["git ls-tree", "git log", "git status", "git reflog"]}, {"lv": "I", "q_en": "git status vs git diff?", "q_ru": "git status vs git diff?", "a_en": "status = which files changed/staged; diff = the actual line changes.", "a_ru": "status = kaun si files badlin/staged; diff = asal line changes.", "opts": ["status lists files, diff shows lines", "Identical", "diff lists branches", "status shows commits"]}, {"lv": "I", "q_en": "git remote vs git clone?", "q_ru": "git remote vs git clone?", "a_en": "remote names a URL in config; clone copies a whole repo.", "a_ru": "remote config mein URL ko naam deta hai; clone poori repo copy karta hai.", "opts": ["remote = named URL, clone = copy repo", "Same", "remote copies a repo", "clone deletes remotes"]}, {"lv": "I", "q_en": "Show only file names changed in a commit?", "q_ru": "Commit mein badli sirf file names?", "a_en": "git diff-tree --no-commit-id --name-only -r <hash>", "a_ru": "git diff-tree --no-commit-id --name-only -r <hash>", "opts": ["git diff-tree --no-commit-id --name-only -r", "git ls-files", "git branch -r", "git log --all"]}, {"lv": "I", "q_en": "Set the name used in your commits?", "q_ru": "Commits mein aap ka naam kaise set?", "a_en": "git config --global user.name \"Name\"", "a_ru": "git config --global user.name \"Name\"", "opts": ["git config --global user.name", "git user --set", "git commit --name", "git init --user"]}, {"lv": "I", "q_en": "Length of a SHA-1 commit ID?", "q_ru": "SHA-1 commit ID ki lambai?", "a_en": "40 hex characters (SHA-256: 64).", "a_ru": "40 hex characters (SHA-256: 64).", "opts": ["40", "32", "64", "16"]}, {"lv": "I", "q_en": "In release branching, what goes into the release branch?", "q_ru": "Release branching mein release branch mein kya jata hai?", "a_en": "Only bug fixes, docs and release tasks — no new features.", "a_ru": "Sirf bug fixes, docs aur release kaam — naye features nahi.", "opts": ["Only fixes and release tasks", "New features", "Experiments", "Nothing"]}, {"lv": "I", "q_en": "In the forking workflow, who pushes to the official repo?", "q_ru": "Forking workflow mein official repo par kaun push karta hai?", "a_en": "Only the project maintainer; others send pull requests.", "a_ru": "Sirf project maintainer; baqi pull requests bhejte hain.", "opts": ["Only the maintainer", "Every developer", "CI server only", "Nobody"]}, {"lv": "I", "q_en": "List branches NOT yet merged?", "q_ru": "Abhi merge na hui branches ki list?", "a_en": "git branch --no-merged", "a_ru": "git branch --no-merged", "opts": ["git branch --no-merged", "git branch --merged", "git log --unmerged", "git status -b"]}, {"lv": "I", "q_en": "Hook that runs right before a commit?", "q_ru": "Commit se theek pehle chalne wala hook?", "a_en": "pre-commit (in .git/hooks).", "a_ru": "pre-commit (.git/hooks mein).", "opts": ["pre-commit", "post-commit", "pre-receive", "post-merge"]}, {"lv": "I", "q_en": "Stop tracking a committed file but keep it on disk?", "q_ru": "Commit hui file ki tracking band magar disk par rakhein?", "a_en": "git rm --cached <file> (+ .gitignore).", "a_ru": "git rm --cached <file> (+ .gitignore).", "opts": ["git rm --cached", "git rm", "git reset --hard", "git clean -f"]}, {"lv": "I", "q_en": "In GitFlow, hotfix branches are based on…", "q_ru": "GitFlow mein hotfix branches kis se banti hain?", "a_en": "master/main (merged back to main and develop).", "a_ru": "master/main (wapas main aur develop mein merge).", "opts": ["master/main", "develop", "feature", "release only"]}, {"lv": "I", "q_en": "What does HEAD point to?", "q_ru": "HEAD kis taraf ishara karta hai?", "a_en": "The last commit of the currently checked-out branch.", "a_ru": "Abhi checkout branch ka aakhri commit.", "opts": ["Last commit of current branch", "First commit ever", "The remote server", "The staging area"]}, {"lv": "I", "q_en": "Fork vs clone?", "q_ru": "Fork vs clone?", "a_en": "Fork = server-side copy on GitHub; clone = local copy of a repo.", "a_ru": "Fork = GitHub par server-side copy; clone = repo ki local copy.", "opts": ["Fork on server, clone local", "Same", "Fork is local", "Clone is a branch"]}, {"lv": "I", "q_en": "HEAD^2 refers to…", "q_ru": "HEAD^2 kis ka hawala hai?", "a_en": "The second parent of a merge commit (HEAD~2 = two commits back).", "a_ru": "Merge commit ka doosra parent (HEAD~2 = do commits peeche).", "opts": ["Second parent of a merge", "Two commits back", "Second branch", "Second tag"]}, {"lv": "I", "q_en": "Which rewrites history into a straight line?", "q_ru": "Kaun history ko seedhi line mein dobara likhta hai?", "a_en": "git rebase (merge keeps history with a merge commit).", "a_ru": "git rebase (merge merge commit ke saath history rakhta hai).", "opts": ["git rebase", "git merge", "git revert", "git tag"]}, {"lv": "I", "q_en": "Which reset mode discards working-tree changes?", "q_ru": "Kaun sa reset mode working-tree changes khatam karta hai?", "a_en": "--hard (--soft keeps staged, --mixed keeps unstaged).", "a_ru": "--hard (--soft staged rakhta, --mixed unstaged rakhta).", "opts": ["--hard", "--soft", "--mixed", "--keep-all"]}, {"lv": "I", "q_en": "Modern command to create and switch to a new branch?", "q_ru": "Nayi branch bana kar switch karne ki nayi command?", "a_en": "git switch -c <name> (old: git checkout -b).", "a_ru": "git switch -c <name> (purani: git checkout -b).", "opts": ["git switch -c", "git restore -b", "git branch --go", "git move"]}, {"lv": "A", "q_en": "Squash the last 3 commits (new message)?", "q_ru": "Aakhri 3 commits squash (naya message)?", "a_en": "git reset --soft HEAD~3 then git commit (or rebase -i).", "a_ru": "git reset --soft HEAD~3 phir git commit (ya rebase -i).", "opts": ["git reset --soft HEAD~3 + commit", "git revert HEAD~3", "git merge --squash HEAD", "git stash 3"]}, {"lv": "A", "q_en": "Find the commit that introduced a bug by binary search?", "q_ru": "Binary search se bug dalne wala commit dhoondna?", "a_en": "git bisect (mark good and bad commits).", "a_ru": "git bisect (good aur bad commits mark karein).", "opts": ["git bisect", "git blame", "git reflog", "git cherry-pick"]}, {"lv": "A", "q_en": "Apply one specific commit from another branch?", "q_ru": "Doosri branch ka ek khaas commit lagana?", "a_en": "git cherry-pick <hash>.", "a_ru": "git cherry-pick <hash>.", "opts": ["git cherry-pick", "git rebase", "git merge", "git fetch"]}, {"lv": "A", "q_en": "Log of every local move of HEAD and branch tips?", "q_ru": "HEAD aur branch tips ki har local harkat ka log?", "a_en": "git reflog — used to recover lost commits/branches.", "a_ru": "git reflog — khoye commits/branches wapas lane ke liye.", "opts": ["git reflog", "git log --remote", "git history", "git status -v"]}, {"lv": "A", "q_en": "Recreate a deleted branch from reflog SHA a1b2c3d?", "q_ru": "Reflog SHA a1b2c3d se delete hui branch dobara?", "a_en": "git checkout -b preprod a1b2c3d", "a_ru": "git checkout -b preprod a1b2c3d", "opts": ["git checkout -b preprod a1b2c3d", "git revert a1b2c3d", "git stash apply a1b2c3d", "git clone a1b2c3d"]}, {"lv": "A", "q_en": "Prune old reflog entries?", "q_ru": "Purani reflog entries saaf karna?", "a_en": "git reflog expire.", "a_ru": "git reflog expire.", "opts": ["git reflog expire", "git reflog show", "git reflog exists", "git gc --reflog-only"]}, {"lv": "A", "q_en": "Safer alternative to git push --force?", "q_ru": "git push --force ka mehfooz mutabadil?", "a_en": "git push --force-with-lease (fails if remote changed).", "a_ru": "git push --force-with-lease (remote badla ho to fail).", "opts": ["--force-with-lease", "--force-all", "--no-verify", "--set-upstream"]}];
+const LVN={B:"Beginner",I:"Intermediate",A:"Advanced"};
+let lang="both", level="all", deck=[], pos=0, marks={}, onlyAgain=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function pool(){return CARDS.map((c,i)=>({...c,id:i})).filter(c=>level==="all"||c.lv===level)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){deck=pool();if(onlyAgain)deck=deck.filter(c=>marks[c.id]==="again");pos=0;render()}
+function txt(en,ru){if(lang==="both"&&en===ru)return [en,""];return [lang!=="ru"?en:"", lang!=="en"?ru:""]}
+function render(){
+  $("card").classList.remove("flip");
+  if(!deck.length){$("fqe").textContent=onlyAgain?"No cards marked \"again\" 🎉":"No cards";$("fqr").textContent="";$("fl").textContent="";$("fn").textContent="";stats();return}
+  const c=deck[pos];const [qe,qr]=txt(c.q_en,c.q_ru);const [ae,ar]=txt(c.a_en,c.a_ru);
+  $("fqe").textContent=qe;$("fqr").textContent=qr;$("bae").textContent=ae;$("bar").textContent=ar;
+  for(const k of ["fl","bl"]){$(k).textContent=LVN[c.lv];$(k).className="lv "+c.lv}
+  $("fn").textContent=$("bn").textContent=(pos+1)+" / "+deck.length;stats()}
+function stats(){const p=pool();const k=p.filter(c=>marks[c.id]==="know").length,a=p.filter(c=>marks[c.id]==="again").length;
+  $("stats").textContent=`✓ Know: ${k}   ✗ Again: ${a}   Not marked: ${p.length-k-a}   (${p.length} cards in this level filter)`}
+function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+function mark(m){if(!deck.length)return;marks[deck[pos].id]=m;move(1)}
+$("card").onclick=()=>$("card").classList.toggle("flip");
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("know").onclick=()=>mark("know");$("again").onclick=()=>mark("again");
+$("shuffle").onclick=()=>{shuffle(deck);pos=0;render()};
+$("onlyAgain").onclick=()=>{onlyAgain=true;build()};
+$("restart").onclick=()=>{onlyAgain=false;marks={};build()};
+document.addEventListener("keydown",e=>{if($("cards").classList.contains("hidden"))return;
+  if(e.code==="Space"){e.preventDefault();$("card").classList.toggle("flip")}
+  if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+// list
+function renderList(){$("list").innerHTML=pool().map((c,i)=>{const [qe,qr]=txt(c.q_en,c.q_ru),[ae,ar]=txt(c.a_en,c.a_ru);
+ return `<div class="item"><span class="lv ${c.lv}" style="position:static">${LVN[c.lv]}</span> <b>${i+1}.</b> <div class="q">${esc(qe)}${qr?`<div class="ru">${esc(qr)}</div>`:""}</div><div class="a">${esc(ae)}${ar?`<div class="ru">${esc(ar)}</div>`:""}</div></div>`}).join("")}
+// quiz
+let qz=[],qi=0,score=0,wrong=[],answers=[];
+function startQuiz(list){qz=shuffle((list||pool()).map(c=>({...c,o:shuffle(c.opts.map((t,i)=>({t,ok:i===0})))})));qi=0;score=0;wrong=[];answers=[];showQ()}
+function showQ(){const s=$("quiz");if(!qz.length){s.innerHTML="<div class='res'>No questions for this level.</div>";return}
+ if(qi>=qz.length)return result();const c=qz[qi];const [qe,qr]=txt(c.q_en,c.q_ru);
+ s.innerHTML=`<div class="q"><span class="lv ${c.lv}">${LVN[c.lv]}</span><span class="num">${qi+1} / ${qz.length} · Score ${score}</span><div style="margin-top:18px" class="en">${esc(qe)}</div>${qr?`<div class="ru">${esc(qr)}</div>`:""}
+ ${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o.t)}</button>`).join("")}
+ <div id="fb" class="stats"></div><div class="ctl"><button class="btn hidden" id="nq">Next question →</button></div></div>`;
+ s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){const c=qz[qi];const bs=$("quiz").querySelectorAll(".opt");bs.forEach(b=>b.disabled=true);
+ const ok=c.o[i].ok;c.o.forEach((o,k)=>{if(o.ok)bs[k].classList.add("right")});if(!ok){bs[i].classList.add("wrong");wrong.push(c)}else score++;
+ answers.push({lv:c.lv,ok});const [ae,ar]=txt(c.a_en,c.a_ru);$("fb").innerHTML=(ok?"✓ Correct. ":"✗ Not quite. ")+esc(ae)+(ar?"<br><span class='ru'>"+esc(ar)+"</span>":"");
+ const n=$("nq");n.classList.remove("hidden");n.onclick=()=>{qi++;showQ()}}
+function result(){const pct=Math.round(score*100/qz.length);const per={};answers.forEach(a=>{per[a.lv]=per[a.lv]||[0,0];per[a.lv][1]++;if(a.ok)per[a.lv][0]++});
+ $("quiz").innerHTML=`<div class="res"><div>Your score</div><div class="big">${score} / ${qz.length} (${pct}%)</div>
+ <table class="lvl">${["B","I","A"].filter(l=>per[l]).map(l=>`<tr><td>${LVN[l]}</td><td>${per[l][0]} / ${per[l][1]}</td><td>${Math.round(per[l][0]*100/per[l][1])}%</td></tr>`).join("")}</table>
+ <div class="ctl"><button class="btn" id="newq">New quiz</button>${wrong.length?`<button class="btn bad" id="rw">Retry only wrong ones (${wrong.length})</button>`:""}</div></div>`;
+ $("newq").onclick=()=>startQuiz();if(wrong.length)$("rw").onclick=()=>startQuiz(wrong.map(w=>CARDS[w.id]? {...CARDS[w.id],id:w.id}:w))}
+// toggles
+function grp(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+let mode="cards";
+function show(){["cards","quiz","list"].forEach(m=>$(m).classList.toggle("hidden",m!==mode));if(mode==="list")renderList();if(mode==="quiz")startQuiz()}
+grp("mode",v=>{mode=v;show()});
+grp("lang",v=>{lang=v;render();if(mode==="list")renderList();if(mode==="quiz")showQ()});
+grp("level",v=>{level=v;onlyAgain=false;build();show()});
+build();
+</script>
+</body>
+</html>
