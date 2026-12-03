@@ -1,6 +1,6 @@
 # DevOps Interview 01 — Flashcards (40)
 
-**Prepared by:** Muhammad Khalid Khan · **Subject:** DevOps · Beginner → Intermediate → Advanced · Checked 30 Nov 2026
+**Prepared by:** Muhammad Khalid Khan · **Subject:** DevOps · Beginner → Intermediate → Advanced · Checked 2 Dec 2026
 
 > **Disclaimer:** This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.
 
@@ -224,15 +224,15 @@ Options: **A.** Build only once a year · **B.** Deploy only to one server · **
 
 *Shared branch par push ho chuka commit undo kaise?*
 
-Options: **A.** git reset --hard · **B.** git revert <hash> · **C.** git rm <hash> · **D.** git stash
+Options: **A.** git reset --hard · **B.** git revert &lt;hash&gt; · **C.** git rm &lt;hash&gt; · **D.** git stash
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
-**Correct option:** B. git revert <hash>
+**Correct option:** B. git revert &lt;hash&gt;
 
-**Answer:** git revert <hash> — creates a new commit, doesn't rewrite history.
+**Answer:** git revert &lt;hash&gt; — creates a new commit, doesn't rewrite history.
 
-*Jawab:* git revert <hash> — naya commit banata hai, history nahi badalta.
+*Jawab:* git revert &lt;hash&gt; — naya commit banata hai, history nahi badalta.
 
 </details>
 
@@ -246,9 +246,9 @@ Options: **A.** git blame · **B.** git diff-tree --no-commit-id --name-only -r 
 
 **Correct option:** B. git diff-tree --no-commit-id --name-only -r
 
-**Answer:** git diff-tree --no-commit-id --name-only -r <hash>
+**Answer:** git diff-tree --no-commit-id --name-only -r &lt;hash&gt;
 
-*Jawab:* git diff-tree --no-commit-id --name-only -r <hash>
+*Jawab:* git diff-tree --no-commit-id --name-only -r &lt;hash&gt;
 
 </details>
 
@@ -364,39 +364,7 @@ Options: **A.** Apply → facts → catalog · **B.** Catalog → facts → repo
 
 </details>
 
-### 23. Puppet manifest file extension?
-
-*Puppet manifest file ka extension?*
-
-Options: **A.** .json · **B.** .pp · **C.** .rb · **D.** .yml
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** B. .pp
-
-**Answer:** .pp
-
-*Jawab:* .pp
-
-</details>
-
-### 24. Chef tool to upload cookbooks from the workstation?
-
-*Workstation se cookbooks upload karne ka Chef tool?*
-
-Options: **A.** fork · **B.** kitchen · **C.** knife · **D.** spoon
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** C. knife
-
-**Answer:** knife (knife cookbook upload).
-
-*Jawab:* knife (knife cookbook upload).
-
-</details>
-
-### 25. How do Chef nodes get configuration?
+### 23. How do Chef nodes get configuration?
 
 *Chef nodes configuration kaise lete hain?*
 
@@ -412,23 +380,7 @@ Options: **A.** Jenkins copies it · **B.** Nagios sends it · **C.** Server pus
 
 </details>
 
-### 26. Default action of Chef 'file' resource?
-
-*Chef 'file' resource ka default action?*
-
-Options: **A.** :create · **B.** :delete · **C.** :nothing · **D.** :start
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** A. :create
-
-**Answer:** :create (package → :install, service → :nothing).
-
-*Jawab:* :create (package → :install, service → :nothing).
-
-</details>
-
-### 27. Recipe starts service before installing package — result?
+### 24. Recipe starts service before installing package — result?
 
 *Recipe package se pehle service start kare — natija?*
 
@@ -444,7 +396,7 @@ Options: **A.** Chef reorders automatically · **B.** It fails (order matters) �
 
 </details>
 
-### 28. Dockerfile instruction to replace MAINTAINER?
+### 25. Dockerfile instruction to replace MAINTAINER?
 
 *MAINTAINER ki jagah Dockerfile instruction?*
 
@@ -460,7 +412,7 @@ Options: **A.** AUTHOR · **B.** ENV · **C.** LABEL · **D.** OWNER
 
 </details>
 
-### 29. Start a multi-container app (web + db + cache)?
+### 26. Start a multi-container app (web + db + cache)?
 
 *Multi-container app (web + db + cache) kaise start?*
 
@@ -476,26 +428,58 @@ Options: **A.** docker build -m · **B.** docker compose up -d · **C.** docker 
 
 </details>
 
+### 27. Terraform command that shows changes before applying them?
 
-## Advanced
+*Apply se pehle changes dikhane wali Terraform command?*
 
-### 30. Status of AWS OpsWorks for Chef Automate?
-
-*AWS OpsWorks for Chef Automate ka status?*
-
-Options: **A.** Default for all AWS accounts · **B.** End of life (May 2024) · **C.** Free forever · **D.** Renamed to EKS
+Options: **A.** terraform destroy · **B.** terraform init · **C.** terraform plan · **D.** terraform show-all
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
-**Correct option:** B. End of life (May 2024)
+**Correct option:** C. terraform plan
 
-**Answer:** End of life on 5 May 2024 (Stacks: 26 May 2024).
+**Answer:** terraform plan (then terraform apply).
 
-*Jawab:* 5 May 2024 ko end of life (Stacks: 26 May 2024).
+*Jawab:* terraform plan (phir terraform apply).
 
 </details>
 
-### 31. Push vs pull — when is pull better?
+### 28. Kubernetes object that keeps N replicas running and does rolling updates?
+
+*Kaun sa Kubernetes object N replicas chalata aur rolling updates karta hai?*
+
+Options: **A.** ConfigMap · **B.** Deployment · **C.** Namespace · **D.** Service
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** B. Deployment
+
+**Answer:** Deployment.
+
+*Jawab:* Deployment.
+
+</details>
+
+### 29. Dockerfile: fixed program vs default arguments?
+
+*Dockerfile: pakka program vs default arguments?*
+
+Options: **A.** CMD program, ENTRYPOINT args · **B.** ENTRYPOINT program, CMD default args · **C.** RUN sets the program · **D.** They are identical
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** B. ENTRYPOINT program, CMD default args
+
+**Answer:** ENTRYPOINT = fixed program; CMD = default args you can override.
+
+*Jawab:* ENTRYPOINT = pakka program; CMD = default args jo badal sakte hain.
+
+</details>
+
+
+## Advanced
+
+### 30. Push vs pull — when is pull better?
 
 *Push vs pull — pull kab behtar?*
 
@@ -511,7 +495,7 @@ Options: **A.** Continuous enforcement on running servers · **B.** Never · **C
 
 </details>
 
-### 32. Where does NRPE run?
+### 31. Where does NRPE run?
 
 *NRPE kahan chalta hai?*
 
@@ -527,7 +511,7 @@ Options: **A.** In Jenkins · **B.** In the browser · **C.** On the remote host
 
 </details>
 
-### 33. Active vs passive checks in Nagios?
+### 32. Active vs passive checks in Nagios?
 
 *Nagios mein active vs passive checks?*
 
@@ -543,39 +527,7 @@ Options: **A.** Active by Nagios, passive by external app · **B.** Active by ex
 
 </details>
 
-### 34. How many past checks does Nagios use for flap detection?
-
-*Flap detection ke liye Nagios kitne pichle checks use karta hai?*
-
-Options: **A.** 100 · **B.** 21 · **C.** 5 · **D.** 7
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** B. 21
-
-**Answer:** The last 21 checks → percent state change vs thresholds.
-
-*Jawab:* Aakhri 21 checks → percent state change vs thresholds.
-
-</details>
-
-### 35. Nagios option for how often external commands are checked?
-
-*External commands kitni dafa check hon, Nagios option?*
-
-Options: **A.** check_period · **B.** command_check_interval · **C.** flap_threshold · **D.** max_check_attempts
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** B. command_check_interval
-
-**Answer:** command_check_interval (also right after event handlers run).
-
-*Jawab:* command_check_interval (event handlers ke foran baad bhi).
-
-</details>
-
-### 36. Microservices — containers or VMs?
+### 33. Microservices — containers or VMs?
 
 *Microservices — containers ya VMs?*
 
@@ -591,7 +543,7 @@ Options: **A.** Bare metal only · **B.** Containers · **C.** Mainframe · **D.
 
 </details>
 
-### 37. Why still use Chef/Puppet when using Docker?
+### 34. Why still use Chef/Puppet when using Docker?
 
 *Docker ke saath Chef/Puppet kyun?*
 
@@ -607,7 +559,7 @@ Options: **A.** They are not needed at all · **B.** To build Docker images only
 
 </details>
 
-### 38. Tool that orchestrates containers across a cluster?
+### 35. Tool that orchestrates containers across a cluster?
 
 *Cluster par containers orchestrate karne wala tool?*
 
@@ -623,7 +575,7 @@ Options: **A.** Jira · **B.** Kubernetes · **C.** Maven · **D.** Nagios
 
 </details>
 
-### 39. Release to a small % of users first, then increase?
+### 36. Release to a small % of users first, then increase?
 
 *Pehle thore % users ko release, phir barhana?*
 
@@ -639,7 +591,7 @@ Options: **A.** Big bang · **B.** Blue-green · **C.** Canary · **D.** Nightly
 
 </details>
 
-### 40. Shift-left security in a pipeline means…
+### 37. Shift-left security in a pipeline means…
 
 *Pipeline mein shift-left security ka matlab…*
 
@@ -652,5 +604,53 @@ Options: **A.** Moving servers to the left rack · **B.** Removing all tests · 
 **Answer:** Running security checks (SAST, dependency, image, IaC scans) early in every stage.
 
 *Jawab:* Har stage mein jaldi security checks (SAST, dependency, image, IaC scans).
+
+</details>
+
+### 38. In GitOps, how does the change reach the cluster?
+
+*GitOps mein change cluster tak kaise pohanchta hai?*
+
+Options: **A.** Agent in cluster pulls from Git · **B.** CI pushes with kubectl · **C.** Developers SSH into nodes · **D.** Email approval
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** A. Agent in cluster pulls from Git
+
+**Answer:** An agent in the cluster (Argo CD/Flux) pulls from Git and reconciles.
+
+*Jawab:* Cluster ke andar agent (Argo CD/Flux) Git se pull kar ke reconcile karta hai.
+
+</details>
+
+### 39. SLO 99.9% over 30 days — error budget?
+
+*30 din mein SLO 99.9% — error budget?*
+
+Options: **A.** About 4 hours · **B.** About 43 minutes · **C.** About 7 hours · **D.** Zero
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** B. About 43 minutes
+
+**Answer:** 0.1% ≈ 43 minutes of failure.
+
+*Jawab:* 0.1% ≈ 43 minute nakami.
+
+</details>
+
+### 40. Production breaks right after a deploy — first step?
+
+*Deploy ke foran baad production toot gaya — pehla qadam?*
+
+Options: **A.** Debug live in production · **B.** Rebuild the cluster · **C.** Roll back first · **D.** Wait for the next release
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** C. Roll back first
+
+**Answer:** Restore service: roll back to the previous version, then investigate.
+
+*Jawab:* Service bahal: pichle version par rollback, phir tehqeeq.
 
 </details>

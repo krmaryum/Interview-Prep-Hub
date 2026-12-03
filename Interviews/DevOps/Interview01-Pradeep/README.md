@@ -1,8 +1,8 @@
 # DevOps Interview 01
 
 **Prepared by:** Muhammad Khalid Khan
-**Source:** Edureka — DevOps Interview Preparation webinar — Pradeep (Edureka; ~15 years in IT) · validated 30 Nov 2026
-**60 questions** · Beginner 15 · Intermediate 28 · Advanced 17
+**Source:** Edureka — DevOps Interview Preparation webinar — Pradeep (Edureka; ~15 years in IT) · validated 2 Dec 2026
+**71 questions** · Beginner 15 · Intermediate 35 · Advanced 21
 
 > This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.
 

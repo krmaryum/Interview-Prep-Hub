@@ -20,10 +20,10 @@
 | **Channel** | Edureka (YouTube) |
 | **Date / length** | Not stated in the transcripts |
 | **Original questions** | Video 1 ≈ 30 + Video 2 ≈ 50 questions |
-| **In this file** | 51 questions (duplicates merged; 4 added from current practice) |
-| **Questions per level** | Beginner 18 · Intermediate 21 · Advanced 12 |
-| **Validation result** | Verified 18 · Updated 23 · Wrong in video 6 · Added 4 |
-| **Main topics** | CI need & benefits, Jenkins vs Hudson/Bamboo, install & service, freestyle jobs, plugins, notifications, controller/agent, security, pipelines (scripted vs declarative), Jenkinsfile, post/parameters, Git, triggers & cron, env vars, JENKINS_HOME backup, Job DSL, multibranch, cloud, Kubernetes, Blue Ocean, CD |
+| **In this file** | 60 questions (duplicates merged; 13 added from current practice) |
+| **Questions per level** | Beginner 18 · Intermediate 27 · Advanced 15 |
+| **Validation result** | Verified 18 · Updated 23 · Wrong in video 6 · Added 13 |
+| **Main topics** | CI need & benefits, Jenkins vs Hudson/Bamboo, install & service, freestyle jobs, plugins, notifications, controller/agent, security, pipelines (scripted vs declarative), Jenkinsfile, post/parameters, Git, triggers & cron, env vars, JENKINS_HOME backup, Job DSL, multibranch, cloud, Kubernetes, Blue Ocean, CD; added: GitHub webhooks, options/when/stash, upstream/downstream, troubleshooting, CLI/REST API, Jenkins vs GitHub Actions/GitLab CI, end-to-end Jenkinsfile with SonarQube + Docker + K8s, Docker in pipelines, scaling & HA |
 | **Video mapping** | Links matched to the transcript files in the order they were shared |
 
 ### How to read this file
@@ -77,18 +77,27 @@
 | 37 | Intermediate | In a pipeline the first job succeeded but the second failed. What do you do? | Fix the cause, then "Restart from Stage" (declarative pipelines) instead of re-running everything | `-` | Updated |
 | 38 | Intermediate | How can you use a third-party tool in Jenkins? | Install the tool → install its plugin → configure in Manage Jenkins (Tools/System) → use it in jobs/pipelines | `-` | Verified |
 | 39 | Intermediate | How do you manage credentials and secrets in Jenkins? | Credentials store (username/password, secret text, SSH key, file), scoped by folder; withCredentials / credentials() in pipelines; masked in logs | `withCredentials([string(credentialsId: 'api-token', variable: 'TOKEN')]) { ... }` | Added - not in video |
-| 40 | Advanced | Demo: create a pipeline that pulls code from Git, builds it with Maven and produces a JAR. | New Item → Pipeline → script with Preparation (git) → Build (mvn package, tests) → Results (archive JAR, junit) | `-` | Updated |
-| 41 | Advanced | What is "pipeline as code"? What is a multibranch pipeline and an organization folder? | Pipeline defined in a Jenkinsfile in the repo; multibranch auto-discovers branches/PRs with a Jenkinsfile; organization folders discover all repos | `-` | Verified |
-| 42 | Advanced | What is the Jenkins Job DSL? | Job DSL plugin — Groovy DSL to describe jobs as code + plugin that creates/updates them | `pipelineJob('app') { definition { cpsScm { ... } } }` | Verified |
-| 43 | Advanced | How do you deploy a custom build of a core plugin? | Stop Jenkins → copy custom .hpi/.jpi to $JENKINS_HOME/plugins → delete expanded directory → (old - create .pinned) → start; or upload via Plugins → Advanced | `cp my-plugin.hpi $JENKINS_HOME/plugins/` | Updated |
-| 44 | Advanced | Do you know cloud computing? How does Jenkins fit into a cloud environment? | On-demand compute/storage over the internet; Jenkins automates CI/CD to the cloud; plugins for AWS (EC2, ECS), Azure, GCP; cloud agents | `-` | Verified |
-| 45 | Advanced | What is Kubernetes, and can it be used with Jenkins? | Container orchestration; Jenkins deploys to K8s (kubectl/Helm/Argo CD) and runs dynamic agents as pods (Kubernetes plugin) | `kubectl apply -f deploy.yaml` | Updated |
-| 46 | Advanced | What is Blue Ocean in Jenkins? | Redesigned pipeline UI (visual editor, clear stage view); deprecated July 2026 — use Pipeline Graph View / Stage View | `-` | Updated |
-| 47 | Advanced | What is continuous testing? | Automated tests run in every stage of the delivery pipeline for fast feedback on business risk | `-` | Verified |
-| 48 | Advanced | What is the difference between continuous delivery and continuous deployment? | Delivery = always releasable, manual approval to production; deployment = every passing change goes to production automatically | `-` | Verified |
-| 49 | Advanced | What is Jenkins Configuration as Code (JCasC)? | Define the whole controller configuration (security, agents, tools, credentials refs) in YAML kept in Git | `CASC_JENKINS_CONFIG=/var/jenkins_home/casc.yaml` | Added - not in video |
-| 50 | Advanced | What are Jenkins shared libraries? | Reusable Groovy pipeline code in a separate Git repo (vars/, src/), loaded with @Library | `@Library('my-shared-lib') _` | Added - not in video |
-| 51 | Advanced | How do you run stages in parallel and add a manual approval step? | parallel { } block inside a stage; input step / input directive to pause for approval before prod | `input message: 'Deploy to prod?'` | Added - not in video |
+| 40 | Intermediate | How do you set up a GitHub webhook so every push triggers Jenkins? What if builds don't trigger? | GitHub repo → Settings → Webhooks → https://&lt;jenkins&gt;/github-webhook/ ; job → "GitHub hook trigger for GITScm polling"; check Recent Deliveries, URL, reachability | `https://jenkins.example.com/github-webhook/` | Added - not in video |
+| 41 | Intermediate | What do the options and when directives do? How do stash/unstash and archiveArtifacts differ? | options = timeout, retry, buildDiscarder, disableConcurrentBuilds, timestamps; when = run a stage only if (branch, env, expression); stash = pass files between stages in one run; archiveArtifacts = keep files after the build | `options { timeout(time: 30, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '10')) }` | Added - not in video |
+| 42 | Intermediate | How do you trigger one job from another and pass parameters (upstream/downstream)? | build job: 'deploy-app', parameters: [string(name: 'VERSION', value: ...)], wait: true/false; or 'Build after other projects are built' trigger | `build job: 'deploy-app', parameters: [string(name: 'VERSION', value: env.BUILD_NUMBER)]` | Added - not in video |
+| 43 | Intermediate | Troubleshooting: Jenkins is slow, the disk is full, an agent is offline, or a build is stuck. What do you check? | Slow → controller executors, heap/CPU, too many plugins/builds; disk → buildDiscarder, cleanWs, old workspaces/artifacts; agent offline → node log, Java version, network/secret; stuck → thread dump, timeout | `df -h /var/lib/jenkins` | Added - not in video |
+| 44 | Intermediate | How do you use the Jenkins CLI and REST API to trigger builds from scripts? | API token (not password); POST /job/&lt;name&gt;/build or /buildWithParameters; /api/json for status; jenkins-cli.jar -webSocket build &lt;job&gt; | `curl -X POST -u user:API_TOKEN https://jenkins.example.com/job/app/buildWithParameters?VERSION=1.4.2` | Added - not in video |
+| 45 | Intermediate | Jenkins vs GitHub Actions vs GitLab CI — why would you still choose Jenkins? | Jenkins = self-hosted, any SCM, 1,800+ plugins, full control, on-prem/air-gapped; but you maintain it. Actions/GitLab CI = built into the Git platform, YAML, hosted runners, less upkeep | `-` | Added - not in video |
+| 46 | Advanced | Demo: create a pipeline that pulls code from Git, builds it with Maven and produces a JAR. | New Item → Pipeline → script with Preparation (git) → Build (mvn package, tests) → Results (archive JAR, junit) | `-` | Updated |
+| 47 | Advanced | What is "pipeline as code"? What is a multibranch pipeline and an organization folder? | Pipeline defined in a Jenkinsfile in the repo; multibranch auto-discovers branches/PRs with a Jenkinsfile; organization folders discover all repos | `-` | Verified |
+| 48 | Advanced | What is the Jenkins Job DSL? | Job DSL plugin — Groovy DSL to describe jobs as code + plugin that creates/updates them | `pipelineJob('app') { definition { cpsScm { ... } } }` | Verified |
+| 49 | Advanced | How do you deploy a custom build of a core plugin? | Stop Jenkins → copy custom .hpi/.jpi to $JENKINS_HOME/plugins → delete expanded directory → (old - create .pinned) → start; or upload via Plugins → Advanced | `cp my-plugin.hpi $JENKINS_HOME/plugins/` | Updated |
+| 50 | Advanced | Do you know cloud computing? How does Jenkins fit into a cloud environment? | On-demand compute/storage over the internet; Jenkins automates CI/CD to the cloud; plugins for AWS (EC2, ECS), Azure, GCP; cloud agents | `-` | Verified |
+| 51 | Advanced | What is Kubernetes, and can it be used with Jenkins? | Container orchestration; Jenkins deploys to K8s (kubectl/Helm/Argo CD) and runs dynamic agents as pods (Kubernetes plugin) | `kubectl apply -f deploy.yaml` | Updated |
+| 52 | Advanced | What is Blue Ocean in Jenkins? | Redesigned pipeline UI (visual editor, clear stage view); deprecated July 2026 — use Pipeline Graph View / Stage View | `-` | Updated |
+| 53 | Advanced | What is continuous testing? | Automated tests run in every stage of the delivery pipeline for fast feedback on business risk | `-` | Verified |
+| 54 | Advanced | What is the difference between continuous delivery and continuous deployment? | Delivery = always releasable, manual approval to production; deployment = every passing change goes to production automatically | `-` | Verified |
+| 55 | Advanced | What is Jenkins Configuration as Code (JCasC)? | Define the whole controller configuration (security, agents, tools, credentials refs) in YAML kept in Git | `CASC_JENKINS_CONFIG=/var/jenkins_home/casc.yaml` | Added - not in video |
+| 56 | Advanced | What are Jenkins shared libraries? | Reusable Groovy pipeline code in a separate Git repo (vars/, src/), loaded with @Library | `@Library('my-shared-lib') _` | Added - not in video |
+| 57 | Advanced | How do you run stages in parallel and add a manual approval step? | parallel { } block inside a stage; input step / input directive to pause for approval before prod | `input message: 'Deploy to prod?'` | Added - not in video |
+| 58 | Advanced | Scenario: write an end-to-end Jenkinsfile — Git → Maven → SonarQube quality gate → Docker build & push → deploy to Kubernetes. | checkout → mvn verify (tests) → withSonarQubeEnv + waitForQualityGate → docker build/push with credentials → kubectl/helm deploy (or update GitOps repo) → post notify & cleanup | `waitForQualityGate abortPipeline: true` | Added - not in video |
+| 59 | Advanced | How do you use Docker in Jenkins pipelines (Docker agents, building images, Docker-in-Docker)? | agent { docker { image ... } } or dockerfile — clean, reproducible tools per build; build images with docker build or Kaniko/Buildah; host socket vs DinD trade-offs | `agent { docker { image 'maven:3-eclipse-temurin-21' } }` | Added - not in video |
+| 60 | Advanced | How do you scale Jenkins, and what happens if the controller goes down (high availability)? | Scale out with agents (labels, cloud/K8s ephemeral agents), 0 executors on controller, split into several controllers per team; open-source Jenkins has no active-active HA → backups, JCasC, fast rebuild, durable pipelines | `-` | Added - not in video |
 
 ## Part 1 — Beginner
 
@@ -668,10 +677,120 @@ pipeline {
 }
 ```
 
+### Q40. [Intermediate] How do you set up a GitHub webhook so every push triggers Jenkins? What if builds don't trigger?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+**Setup:**
+
+1. In Jenkins, make sure the **GitHub plugin** is installed (and Jenkins URL is set in Manage Jenkins → System).
+2. In the job, tick **"GitHub hook trigger for GITScm polling"** (pipeline: `triggers { githubPush() }`). Multibranch pipelines use the GitHub Branch Source plugin and react to webhooks automatically.
+3. In GitHub → repo → **Settings → Webhooks → Add webhook** → Payload URL **`https://<jenkins>/github-webhook/`** (trailing slash), content type `application/json`, event **push** (and pull requests if needed).
+
+**If builds don't trigger — check:**
+
+- GitHub → webhook → **Recent Deliveries**: response code (200 = OK; 403/404 = wrong URL or CSRF/auth; timeout = Jenkins not reachable from the internet — use a reverse proxy or a relay such as smee.io for local Jenkins).
+- The **branch and repo URL** in the job match the push.
+- The trigger option is enabled, and the job ran **once manually** so Jenkins knows the repo.
+
+### Q41. [Intermediate] What do the options and when directives do? How do stash/unstash and archiveArtifacts differ?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+**`options`** — pipeline (or stage) settings:
+
+| Option | Use |
+|---|---|
+| `timeout(time: 30, unit: 'MINUTES')` | Abort stuck builds |
+| `retry(3)` | Retry on failure |
+| `buildDiscarder(logRotator(numToKeepStr: '10'))` | Keep only recent builds → saves disk |
+| `disableConcurrentBuilds()` | One run at a time (good for deploy jobs) |
+| `timestamps()`, `skipDefaultCheckout()` | Timestamps in logs; skip automatic checkout |
+
+**`when`** — run a stage **only if** a condition is true: `branch 'main'`, `environment name: 'DEPLOY', value: 'true'`, `expression { … }`, `changeRequest()` (PRs), combined with `allOf`/`anyOf`/`not`.
+
+| `stash` / `unstash` | `archiveArtifacts` |
+|---|---|
+| Pass files **between stages/agents in the same run** | **Keep files after the build** on the build page |
+| Deleted when the run ends | Downloadable later; Copy Artifact plugin can reuse them |
+| Small files only | Final outputs (JAR, reports) — big binaries belong in Nexus/Artifactory |
+
+```groovy
+pipeline {
+  agent any
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+    buildDiscarder(logRotator(numToKeepStr: '10'))
+    disableConcurrentBuilds()
+  }
+  stages {
+    stage('Build') {
+      steps {
+        sh 'mvn -B package'
+        stash name: 'jar', includes: 'target/*.jar'
+        archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+      }
+    }
+    stage('Deploy') {
+      when { branch 'main' }
+      steps { unstash 'jar'; sh './deploy.sh' }
+    }
+  }
+}
+```
+
+### Q42. [Intermediate] How do you trigger one job from another and pass parameters (upstream/downstream)?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+- **Upstream** job = the one that runs first; **downstream** job = the one it triggers.
+- In a pipeline use the **`build`** step: `build job: 'deploy-app', parameters: [string(name: 'VERSION', value: "${env.BUILD_NUMBER}")]`.
+  - `wait: true` (default) — wait for the downstream result and fail if it fails; `wait: false` — fire and forget; `propagate: false` — don't fail the upstream.
+- The downstream job must be **parameterized** with the same parameter names.
+- Freestyle: **"Build after other projects are built"** trigger, or the Parameterized Trigger plugin.
+- Share files with **archiveArtifacts + Copy Artifact**, or better, push artifacts to a repository.
+
+### Q43. [Intermediate] Troubleshooting: Jenkins is slow, the disk is full, an agent is offline, or a build is stuck. What do you check?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+| Problem | Check / fix |
+|---|---|
+| **Jenkins slow** | Builds running **on the controller** (set executors to 0); Java heap/CPU (Manage Jenkins → System Information, monitoring plugin); too many old builds or heavy plugins; Poll SCM on many jobs (use webhooks) |
+| **Disk full** | `df -h` / `du -sh $JENKINS_HOME/jobs/*`; add **`buildDiscarder`**, **`cleanWs()`** after builds, delete old workspaces and artifacts, move big artifacts to Nexus/Artifactory |
+| **Agent offline** | Node page → **agent log**; agent **Java version** must match the controller (21/25); network/firewall, SSH key or inbound secret; disk space on the agent |
+| **Build stuck** | Waiting for an executor/label? An `input` step? Hung process → **thread dump**, then abort; prevent with **`timeout`** |
+| **After upgrade** | Plugin errors in **Manage Jenkins → System Log**; update plugins together, keep a backup of `JENKINS_HOME` |
+
+### Q44. [Intermediate] How do you use the Jenkins CLI and REST API to trigger builds from scripts?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+- Create an **API token** (user → Security → API Token) — use it instead of the password.
+- **REST API:** add `/api/json` to almost any page for data (e.g. `/job/app/lastBuild/api/json` → result, number, duration). Trigger with **POST** `/job/<name>/build` or `/buildWithParameters?KEY=value`.
+- **CLI:** download `jenkins-cli.jar` from `https://<jenkins>/jnlpJars/jenkins-cli.jar` and run `java -jar jenkins-cli.jar -s https://<jenkins>/ -webSocket -auth user:TOKEN build app -p VERSION=1.4.2 -s` (`-s` waits for the result). Other commands: `list-jobs`, `install-plugin`, `safe-restart`.
+- Python users often use the `python-jenkins` library.
+
+### Q45. [Intermediate] Jenkins vs GitHub Actions vs GitLab CI — why would you still choose Jenkins?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+| | **Jenkins** | **GitHub Actions** | **GitLab CI/CD** |
+|---|---|---|---|
+| Hosting | Self-hosted (you run it) | Built into GitHub; hosted or self-hosted runners | Built into GitLab; SaaS or self-managed |
+| Config | Jenkinsfile (Groovy) | YAML in `.github/workflows` | `.gitlab-ci.yml` |
+| Extend | 1,800+ plugins, shared libraries | Marketplace actions | Templates, components |
+| Upkeep | **You** patch controller, plugins, agents | Low | Low (SaaS) |
+
+**Choose Jenkins when:** you need **on-prem / air-gapped** or strict data control, **many SCMs** (Git, SVN, Perforce, Bitbucket), complex or long-running pipelines, special hardware agents, or the company already has big Jenkins investments (shared libraries, hundreds of jobs).
+**Choose Actions/GitLab CI when:** the code already lives there and you want **less maintenance** and quick setup.
+
+Good interview answer: "The tool matters less than the practice — I'd pick based on where the code lives, security rules and who maintains it."
+
 
 ## Part 3 — Advanced
 
-### Q40. [Advanced] Demo: create a pipeline that pulls code from Git, builds it with Maven and produces a JAR.
+### Q46. [Advanced] Demo: create a pipeline that pulls code from Git, builds it with Maven and produces a JAR.
 
 *Source: Video 1 Q30 · Status: **[Updated]***
 
@@ -705,7 +824,7 @@ node {
 }
 ```
 
-### Q41. [Advanced] What is "pipeline as code"? What is a multibranch pipeline and an organization folder?
+### Q47. [Advanced] What is "pipeline as code"? What is a multibranch pipeline and an organization folder?
 
 *Source: Video 2 Q44, Q47 · Status: **[Verified]***
 
@@ -716,7 +835,7 @@ Requirements: the project contains a **`Jenkinsfile`** in the repository root, a
 - **Multibranch Pipeline** — Jenkins **automatically discovers branches** (and pull requests) that contain a Jenkinsfile, and creates/runs a pipeline per branch; each branch can have a different Jenkinsfile.
 - **Organization Folder** — scans a **GitHub organization or Bitbucket team/project** to discover all repositories and creates multibranch pipelines for them automatically.
 
-### Q42. [Advanced] What is the Jenkins Job DSL?
+### Q48. [Advanced] What is the Jenkins Job DSL?
 
 *Source: Video 2 Q43 · Status: **[Verified]***
 
@@ -740,7 +859,7 @@ pipelineJob('my-app') {
 }
 ```
 
-### Q43. [Advanced] How do you deploy a custom build of a core plugin?
+### Q49. [Advanced] How do you deploy a custom build of a core plugin?
 
 *Source: Video 2 Q20 · Status: **[Updated]***
 
@@ -754,7 +873,7 @@ pipelineJob('my-app') {
 
 > **Update:** "pinning" was needed for old Jenkins 1.x bundled plugins; modern Jenkins doesn't bundle/overwrite plugins that way, so the `.pinned` file is no longer required. The simplest way now: **Manage Jenkins → Plugins → Advanced → Deploy plugin** (upload the `.hpi`), then restart. "penned" in the transcript → **pinned**.
 
-### Q44. [Advanced] Do you know cloud computing? How does Jenkins fit into a cloud environment?
+### Q50. [Advanced] Do you know cloud computing? How does Jenkins fit into a cloud environment?
 
 *Source: Video 2 Q25 · Status: **[Verified]***
 
@@ -762,7 +881,7 @@ pipelineJob('my-app') {
 
 **Example — AWS:** cloud services use the **CI/CD model** to push work to customers and get constant feedback. **Jenkins automates the CI/CD pipeline**: builds, tests and deploys to the cloud. Many plugins exist for AWS services such as **Amazon EC2** (on-demand build agents) and **ECS**, plus Azure and Google Cloud.
 
-### Q45. [Advanced] What is Kubernetes, and can it be used with Jenkins?
+### Q51. [Advanced] What is Kubernetes, and can it be used with Jenkins?
 
 *Source: Video 2 Q26 · Status: **[Updated]***
 
@@ -776,7 +895,7 @@ pipelineJob('my-app') {
 
 > **Update:** the video mentions the "Kubernetes deploy plugin" (Kubernetes Continuous Deploy) — that plugin is no longer maintained; use `kubectl`/Helm steps or GitOps instead.
 
-### Q46. [Advanced] What is Blue Ocean in Jenkins?
+### Q52. [Advanced] What is Blue Ocean in Jenkins?
 
 *Source: Video 2 Q46 · Status: **[Updated]***
 
@@ -784,13 +903,13 @@ pipelineJob('my-app') {
 
 > **Update:** the video says Blue Ocean is "in the alpha stage" — that is very outdated. Blue Ocean stopped receiving new features years ago, and the Jenkins docs say it has been **deprecated since July 2026** (no further security fixes or functionality updates). Use the **Pipeline Graph View** plugin (actively maintained) or **Pipeline: Stage View** instead.
 
-### Q47. [Advanced] What is continuous testing?
+### Q53. [Advanced] What is continuous testing?
 
 *Source: Video 2 Q48 · Status: **[Verified]***
 
 **Continuous testing** means **automated tests are executed as part of the software delivery pipeline**, to get **feedback on business risks as early as possible**. It evolves and extends test automation to handle the complexity and pace of modern development. "Continuous" means without disruption: in a DevOps process a change moves continuously from **development → testing → deployment** — code is continuously developed, delivered, tested and deployed.
 
-### Q48. [Advanced] What is the difference between continuous delivery and continuous deployment?
+### Q54. [Advanced] What is the difference between continuous delivery and continuous deployment?
 
 *Source: Video 2 Q50 · Status: **[Verified]***
 
@@ -801,7 +920,7 @@ pipelineJob('my-app') {
 | Not every change has to be deployed | Every change is deployed |
 | — | Release quality depends completely on the **quality of the test suite** |
 
-### Q49. [Advanced] What is Jenkins Configuration as Code (JCasC)?
+### Q55. [Advanced] What is Jenkins Configuration as Code (JCasC)?
 
 *Source: Added (not in videos) · Status: **[Added - not in video]***
 
@@ -820,7 +939,7 @@ jenkins:
   authorizationStrategy: loggedInUsersCanDoAnything   # use matrix/role-based in production
 ```
 
-### Q50. [Advanced] What are Jenkins shared libraries?
+### Q56. [Advanced] What are Jenkins shared libraries?
 
 *Source: Added (not in videos) · Status: **[Added - not in video]***
 
@@ -840,7 +959,7 @@ def call() {
 buildJavaApp()
 ```
 
-### Q51. [Advanced] How do you run stages in parallel and add a manual approval step?
+### Q57. [Advanced] How do you run stages in parallel and add a manual approval step?
 
 *Source: Added (not in videos) · Status: **[Added - not in video]***
 
@@ -865,6 +984,92 @@ pipeline {
 }
 ```
 
+### Q58. [Advanced] Scenario: write an end-to-end Jenkinsfile — Git → Maven → SonarQube quality gate → Docker build & push → deploy to Kubernetes.
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+This is the most common practical question. Walk through it stage by stage:
+
+1. **Checkout** — `checkout scm` (Multibranch) from Git.
+2. **Build & test** — `mvn -B verify`; publish JUnit results.
+3. **Code quality** — `withSonarQubeEnv('sonar') { sh 'mvn sonar:sonar' }`, then **`waitForQualityGate abortPipeline: true`** inside a `timeout`. SonarQube must have a **webhook** to `https://<jenkins>/sonarqube-webhook/`.
+4. **Image** — `docker build` tagged with the commit/build number, log in with **credentials**, `docker push`.
+5. **Deploy** — only on `main`: `kubectl set image` / `helm upgrade --install`, or (GitOps) commit the new tag to the deploy repo and let Argo CD sync.
+6. **post** — notify on failure, `cleanWs()`.
+
+```groovy
+pipeline {
+  agent any
+  environment { IMAGE = "myrepo/app:${env.BUILD_NUMBER}" }
+  options { timeout(time: 45, unit: 'MINUTES'); buildDiscarder(logRotator(numToKeepStr: '20')) }
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Build & Test') {
+      steps { sh 'mvn -B verify' }
+      post { always { junit '**/target/surefire-reports/*.xml' } }
+    }
+    stage('SonarQube') {
+      steps { withSonarQubeEnv('sonar') { sh 'mvn -B sonar:sonar' } }
+    }
+    stage('Quality Gate') {
+      steps { timeout(time: 10, unit: 'MINUTES') { waitForQualityGate abortPipeline: true } }
+    }
+    stage('Docker Build & Push') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh 'docker build -t $IMAGE . && echo $P | docker login -u $U --password-stdin && docker push $IMAGE'
+        }
+      }
+    }
+    stage('Deploy to K8s') {
+      when { branch 'main' }
+      steps {
+        withKubeConfig([credentialsId: 'kubeconfig']) {
+          sh 'kubectl set image deployment/app app=$IMAGE && kubectl rollout status deployment/app'
+        }
+      }
+    }
+  }
+  post {
+    failure { mail to: 'team@example.com', subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}", body: env.BUILD_URL }
+    cleanup { cleanWs() }
+  }
+}
+```
+
+### Q59. [Advanced] How do you use Docker in Jenkins pipelines (Docker agents, building images, Docker-in-Docker)?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+**1. Run the build inside a container (Docker agent)** — needs the **Docker Pipeline** plugin and Docker on the agent:
+`agent { docker { image 'maven:3-eclipse-temurin-21'; args '-v $HOME/.m2:/root/.m2' } }` — every build gets the **same, clean toolchain**; no need to install Maven/JDK on agents. `agent { dockerfile true }` builds the image from the repo's Dockerfile.
+
+**2. Build and push images** — `sh 'docker build …'` + `docker push`, or the `docker.build()` / `docker.withRegistry()` helpers.
+
+**3. Where does `docker build` run?**
+
+| Way | Notes |
+|---|---|
+| Mount the host **Docker socket** (`/var/run/docker.sock`) | Simple and fast, but the job effectively gets **root on the host** |
+| **Docker-in-Docker (DinD)** | Isolated daemon, but needs `--privileged` |
+| **Kaniko / Buildah / BuildKit rootless** | Build images **without a Docker daemon** — preferred on Kubernetes agents |
+
+### Q60. [Advanced] How do you scale Jenkins, and what happens if the controller goes down (high availability)?
+
+*Source: Added (not in videos) · Status: **[Added - not in video]***
+
+**Scaling:**
+
+- **Scale out with agents**, not a bigger controller: static agents with **labels**, plus **ephemeral cloud agents** (Kubernetes plugin pods, EC2 plugin) created per build and destroyed after.
+- Keep **0 executors** on the controller; use webhooks instead of polling; limit build history.
+- Very large organisations split into **several controllers** (per team or business unit) instead of one giant one.
+
+**High availability:**
+
+- Open-source Jenkins has **one controller and no built-in active-active HA**. If it goes down, **no new builds start**; running builds on agents may continue and **durable pipelines resume** after restart.
+- Plan for **fast recovery**: regular `JENKINS_HOME` backups/snapshots, **JCasC** + Job DSL/Jenkinsfiles in Git, plugins list pinned → rebuild a controller in minutes (e.g. on Kubernetes with a persistent volume, restarted automatically).
+- Commercial **CloudBees CI** offers more HA options.
+
 
 ## Important sayings
 
@@ -887,6 +1092,7 @@ pipeline {
 | Platforms | CentOS/RHEL (dnf/yum), Docker, Kubernetes, AWS (EC2, ECS), Azure, Tomcat | Install, cloud, K8s |
 | Case studies | Amazon (deploy every 11.6 s, 2011 figure), Adobe | CI benefits |
 | Docs | jenkins.io — Pipeline syntax, Managing nodes, Java support policy, Servlet containers, Blue Ocean | Validation |
+| Added tools | GitHub Actions, GitLab CI, SonarQube, Docker Pipeline plugin, Kaniko, Buildah, Kubernetes CLI plugin, Argo CD, CloudBees CI, smee.io | Added questions (not in videos) |
 
 ## Validation table
 
@@ -909,6 +1115,8 @@ Checked against official documentation on 2 Dec 2026.
 | 13 | Bamboo is a commercial CI tool (Server) | Bamboo Server reached end of support Feb 2024; only Bamboo Data Center is sold | <https://www.atlassian.com/migration/assess/journey-to-cloud> | 2 Dec 2026 |
 | 14 | Travis CI is a free CI tool | Travis CI is no longer generally free for private or most open-source use (paid plans) | <https://www.travis-ci.com/pricing/> | 2 Dec 2026 |
 | 15 | Manage Plugins / Configure System / Manage Nodes | Menus renamed: Manage Jenkins → Plugins, System, Nodes (and Clouds), Tools, Security | <https://www.jenkins.io/doc/book/managing/> | 2 Dec 2026 |
+| 16 | (not mentioned) SonarQube quality gate | waitForQualityGate needs a SonarQube webhook to &lt;jenkins&gt;/sonarqube-webhook/ (trailing slash mandatory) | <https://www.jenkins.io/doc/pipeline/steps/sonar/> | 2 Dec 2026 |
+| 17 | (not mentioned) pipeline options | options: timeout, retry, buildDiscarder, disableConcurrentBuilds, timestamps, skipDefaultCheckout | <https://www.jenkins.io/doc/book/pipeline/syntax/#options> | 2 Dec 2026 |
 
 ## Key Takeaways
 
@@ -926,6 +1134,8 @@ Checked against official documentation on 2 Dec 2026.
 12. Advanced: **Job DSL**, multibranch & org folders, **shared libraries**, `parallel` + `input` approval, Kubernetes dynamic agents.
 13. **Blue Ocean is deprecated** (July 2026) — use Pipeline Graph View / Stage View.
 14. **Continuous delivery** = always releasable, manual push to prod; **continuous deployment** = every green change goes to prod automatically.
+15. Webhook URL `https://<jenkins>/github-webhook/`; pipeline hygiene: `options` (timeout, buildDiscarder, disableConcurrentBuilds), `when { branch 'main' }`, `stash` vs `archiveArtifacts`.
+16. End-to-end: checkout → `mvn verify` → SonarQube + `waitForQualityGate` → Docker build/push → K8s deploy (or GitOps) → `post` notify/cleanup. Scale with agents; no built-in HA → backups + JCasC.
 
 ## Corrections table
 

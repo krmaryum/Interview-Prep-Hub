@@ -173,7 +173,7 @@ Options: **A.** 1024 · **B.** 128 · **C.** 255 · **D.** 4096
 
 *Root ka prompt nishan?*
 
-Options: **A.** # · **B.** $ · **C.** % · **D.** >
+Options: **A.** # · **B.** $ · **C.** % · **D.** &gt;
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
@@ -384,15 +384,15 @@ Options: **A.** Nothing · **B.** Only permissions · **C.** Only the name · **
 
 *File ko overwrite kiye baghair output jorna?*
 
-Options: **A.** < · **B.** > · **C.** >> · **D.** |
+Options: **A.** &gt; · **B.** &gt;&gt; · **C.** &lt; · **D.** |
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
-**Correct option:** C. >>
+**Correct option:** B. &gt;&gt;
 
-**Answer:** >> (> overwrites).
+**Answer:** &gt;&gt; (&gt; overwrites).
 
-*Jawab:* >> (> overwrite karta hai).
+*Jawab:* &gt;&gt; (&gt; overwrite karta hai).
 
 </details>
 
@@ -400,7 +400,7 @@ Options: **A.** < · **B.** > · **C.** >> · **D.** |
 
 *Ek command ka output doosri ka input banana…*
 
-Options: **A.** A pipe (|) · **B.** A soft link · **C.** Command chaining (;) · **D.** Redirection (>)
+Options: **A.** A pipe (|) · **B.** A soft link · **C.** Command chaining (;) · **D.** Redirection (&gt;)
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
@@ -601,9 +601,9 @@ Options: **A.** kill · **B.** nice · **C.** renice · **D.** top -p
 
 **Correct option:** C. renice
 
-**Answer:** renice -n <value> -p <PID>.
+**Answer:** renice -n &lt;value&gt; -p &lt;PID&gt;.
 
-*Jawab:* renice -n <value> -p <PID>.
+*Jawab:* renice -n &lt;value&gt; -p &lt;PID&gt;.
 
 </details>
 

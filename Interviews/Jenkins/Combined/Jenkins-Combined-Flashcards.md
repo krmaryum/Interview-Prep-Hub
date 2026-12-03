@@ -73,23 +73,7 @@ Options: **A.** Any Java version · **B.** Java 11 · **C.** Java 21 or 25 · **
 
 </details>
 
-### 5. Default Jenkins web port?
-
-*Jenkins ka default web port?*
-
-Options: **A.** 22 · **B.** 80 · **C.** 8080 · **D.** 9090
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** C. 8080
-
-**Answer:** 8080
-
-*Jawab:* 8080
-
-</details>
-
-### 6. Preferred way to run Jenkins today?
+### 5. Preferred way to run Jenkins today?
 
 *Aaj Jenkins chalane ka pasandeeda tareeqa?*
 
@@ -105,23 +89,7 @@ Options: **A.** Inside a web browser · **B.** Only on Windows · **C.** Standal
 
 </details>
 
-### 7. Restart Jenkins on a Linux server?
-
-*Linux server par Jenkins restart kaise?*
-
-Options: **A.** git restart jenkins · **B.** jenkins --reboot · **C.** mvn restart · **D.** systemctl restart jenkins
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** D. systemctl restart jenkins
-
-**Answer:** sudo systemctl restart jenkins (or /safeRestart in the browser).
-
-*Jawab:* sudo systemctl restart jenkins (ya browser mein /safeRestart).
-
-</details>
-
-### 8. Where is the initial admin password?
+### 6. Where is the initial admin password?
 
 *Pehla admin password kahan hota hai?*
 
@@ -137,23 +105,7 @@ Options: **A.** /etc/passwd · **B.** jenkins.war · **C.** secrets/initialAdmin
 
 </details>
 
-### 9. Two components Jenkins mainly integrates?
-
-*Jenkins zyada tar kin do components ko jorta hai?*
-
-Options: **A.** CPU and RAM · **B.** DNS and DHCP · **C.** Email and chat · **D.** SCM and build tools
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** D. SCM and build tools
-
-**Answer:** Version control (Git, SVN…) and build tools (Maven, Ant, Gradle).
-
-*Jawab:* Version control (Git, SVN…) aur build tools (Maven, Ant, Gradle).
-
-</details>
-
-### 10. Simplest job type configured fully in the UI?
+### 7. Simplest job type configured fully in the UI?
 
 *Sab se saada job type jo poora UI mein configure hota hai?*
 
@@ -169,23 +121,7 @@ Options: **A.** Freestyle project · **B.** Multibranch pipeline · **C.** Organ
 
 </details>
 
-### 11. Maven is…
-
-*Maven kya hai?*
-
-Options: **A.** A Jenkins agent · **B.** A container runtime · **C.** A version control system · **D.** Java build tool (pom.xml)
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** D. Java build tool (pom.xml)
-
-**Answer:** A build automation / dependency tool for Java (pom.xml).
-
-*Jawab:* Java ka build automation / dependency tool (pom.xml).
-
-</details>
-
-### 12. Jenkins pipelines are written in…
+### 8. Jenkins pipelines are written in…
 
 *Jenkins pipelines kis mein likhi jati hain?*
 
@@ -201,26 +137,10 @@ Options: **A.** Bash only · **B.** Groovy · **C.** XML · **D.** YAML only
 
 </details>
 
-### 13. Bamboo is made by…
-
-*Bamboo kis ne banaya?*
-
-Options: **A.** Atlassian · **B.** CloudBees · **C.** JetBrains · **D.** Oracle
-
-<details><summary><b>Show answer / Jawab dekhein</b></summary>
-
-**Correct option:** A. Atlassian
-
-**Answer:** Atlassian — commercial; Server edition ended Feb 2024 (Data Center remains).
-
-*Jawab:* Atlassian — commercial; Server edition Feb 2024 mein khatam (Data Center baqi).
-
-</details>
-
 
 ## Intermediate
 
-### 14. Plugins are packaged as…
+### 9. Plugins are packaged as…
 
 *Plugins kis shakal mein package hote hain?*
 
@@ -236,7 +156,7 @@ Options: **A.** .exe · **B.** .hpi / .jpi · **C.** .rpm · **D.** .zip only
 
 </details>
 
-### 15. Modern name for master/slave?
+### 10. Modern name for master/slave?
 
 *Master/slave ka naya naam?*
 
@@ -252,7 +172,7 @@ Options: **A.** Controller / agent · **B.** Leader / follower · **C.** Primary
 
 </details>
 
-### 16. Can controller and agents run different OSes?
+### 11. Can controller and agents run different OSes?
 
 *Kya controller aur agents ke OS alag ho sakte hain?*
 
@@ -268,7 +188,7 @@ Options: **A.** No, must be identical · **B.** Only Linux agents · **C.** Only
 
 </details>
 
-### 17. Replacement for JNLP/Java Web Start agents?
+### 12. Replacement for JNLP/Java Web Start agents?
 
 *JNLP/Java Web Start agents ka mutabadil?*
 
@@ -284,7 +204,7 @@ Options: **A.** FTP upload · **B.** Flash plugin · **C.** Inbound agent.jar / 
 
 </details>
 
-### 18. Recommended executors on the controller (built-in node)?
+### 13. Recommended executors on the controller (built-in node)?
 
 *Controller (built-in node) par recommended executors?*
 
@@ -300,7 +220,7 @@ Options: **A.** 0 · **B.** 10 · **C.** Equal to CPU × 4 · **D.** Unlimited
 
 </details>
 
-### 19. Authorisation with per-user and per-job permissions?
+### 14. Authorisation with per-user and per-job permissions?
 
 *Har user aur har job ki permissions wali authorisation?*
 
@@ -316,7 +236,7 @@ Options: **A.** Anyone can do anything · **B.** Legacy mode · **C.** Logged-in
 
 </details>
 
-### 20. Top block of a declarative pipeline?
+### 15. Top block of a declarative pipeline?
 
 *Declarative pipeline ka upar wala block?*
 
@@ -332,7 +252,7 @@ Options: **A.** build { } · **B.** job { } · **C.** node { } · **D.** pipelin
 
 </details>
 
-### 21. Scripted vs declarative — which is Groovy-based?
+### 16. Scripted vs declarative — which is Groovy-based?
 
 *Scripted vs declarative — kaun Groovy-based hai?*
 
@@ -348,7 +268,7 @@ Options: **A.** Both · **B.** Neither · **C.** Only declarative · **D.** Only
 
 </details>
 
-### 22. Main benefit of a Jenkinsfile in Git?
+### 17. Main benefit of a Jenkinsfile in Git?
 
 *Git mein Jenkinsfile ka bara fayda?*
 
@@ -364,7 +284,7 @@ Options: **A.** Faster CPU · **B.** Free plugins · **C.** No need for agents �
 
 </details>
 
-### 23. Where may the parameters directive appear?
+### 18. Where may the parameters directive appear?
 
 *parameters directive kahan aa sakta hai?*
 
@@ -380,7 +300,7 @@ Options: **A.** Inside agent · **B.** Inside any stage · **C.** Inside post ·
 
 </details>
 
-### 24. post condition that runs last, after all others?
+### 19. post condition that runs last, after all others?
 
 *Kaun si post condition sab ke baad aakhir mein chalti hai?*
 
@@ -396,7 +316,7 @@ Options: **A.** always · **B.** changed · **C.** cleanup · **D.** success
 
 </details>
 
-### 25. Cron for every Monday at 11:59 PM?
+### 20. Cron for every Monday at 11:59 PM?
 
 *Har Monday raat 11:59 ka cron?*
 
@@ -412,7 +332,7 @@ Options: **A.** 23 59 * * 1 · **B.** 59 11 * * 0 · **C.** 59 11 * * 1 · **D.*
 
 </details>
 
-### 26. What does H mean in Jenkins cron?
+### 21. What does H mean in Jenkins cron?
 
 *Jenkins cron mein H ka matlab?*
 
@@ -428,7 +348,7 @@ Options: **A.** Halt · **B.** Hashed spread value · **C.** Holiday · **D.** H
 
 </details>
 
-### 27. Best trigger to build on every push?
+### 22. Best trigger to build on every push?
 
 *Har push par build ka behtareen trigger?*
 
@@ -444,7 +364,7 @@ Options: **A.** Build periodically every minute · **B.** Email trigger · **C.*
 
 </details>
 
-### 28. Environment variable with the build's sequence number?
+### 23. Environment variable with the build's sequence number?
 
 *Build ka number batane wala environment variable?*
 
@@ -460,7 +380,7 @@ Options: **A.** BUILD_NUMBER · **B.** GIT_URL · **C.** JOB_URL · **D.** NODE_
 
 </details>
 
-### 29. What does git config do in a job?
+### 24. What does git config do in a job?
 
 *Job mein git config kya karta hai?*
 
@@ -476,7 +396,7 @@ Options: **A.** Clones the repo · **B.** Deletes the workspace · **C.** Pushes
 
 </details>
 
-### 30. What should you back up to save Jenkins?
+### 25. What should you back up to save Jenkins?
 
 *Jenkins bachane ke liye kya backup karein?*
 
@@ -492,7 +412,7 @@ Options: **A.** /tmp · **B.** Browser cache · **C.** JENKINS_HOME · **D.** On
 
 </details>
 
-### 31. Second stage failed after first passed — fastest fix?
+### 26. Second stage failed after first passed — fastest fix?
 
 *Pehla stage pass, doosra fail — sab se tez hal?*
 
@@ -508,7 +428,7 @@ Options: **A.** Delete JENKINS_HOME · **B.** Rebuild all jobs · **C.** Reinsta
 
 </details>
 
-### 32. Where should secrets live?
+### 27. Where should secrets live?
 
 *Secrets kahan rakhein?*
 
@@ -524,10 +444,58 @@ Options: **A.** Credentials store · **B.** In console output · **C.** In the j
 
 </details>
 
+### 28. Payload URL for a GitHub webhook to Jenkins?
+
+*Jenkins ke liye GitHub webhook ka payload URL?*
+
+Options: **A.** /api/json · **B.** /build-now · **C.** /git/notify · **D.** /github-webhook/
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** D. /github-webhook/
+
+**Answer:** https://&lt;jenkins&gt;/github-webhook/ (trailing slash).
+
+*Jawab:* https://&lt;jenkins&gt;/github-webhook/ (aakhir mein slash).
+
+</details>
+
+### 29. Option that keeps only recent builds to save disk?
+
+*Disk bachane ke liye sirf haal ki builds rakhne wala option?*
+
+Options: **A.** buildDiscarder · **B.** retry · **C.** skipDefaultCheckout · **D.** timeout
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** A. buildDiscarder
+
+**Answer:** buildDiscarder(logRotator(numToKeepStr: '10')).
+
+*Jawab:* buildDiscarder(logRotator(numToKeepStr: '10')).
+
+</details>
+
+### 30. Pass files between stages of the same run?
+
+*Ek hi run ke stages mein files bhejna?*
+
+Options: **A.** archiveArtifacts · **B.** cleanWs · **C.** git push · **D.** stash / unstash
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** D. stash / unstash
+
+**Answer:** stash / unstash (archiveArtifacts keeps files after the build).
+
+*Jawab:* stash / unstash (archiveArtifacts build ke baad files rakhta hai).
+
+</details>
+
 
 ## Advanced
 
-### 33. Job type that auto-discovers branches with a Jenkinsfile?
+### 31. Job type that auto-discovers branches with a Jenkinsfile?
 
 *Kaun sa job type Jenkinsfile wali branches khud dhoondta hai?*
 
@@ -543,7 +511,7 @@ Options: **A.** External job · **B.** Freestyle · **C.** Maven project · **D.
 
 </details>
 
-### 34. Job DSL is…
+### 32. Job DSL is…
 
 *Job DSL kya hai?*
 
@@ -559,7 +527,7 @@ Options: **A.** A Docker image · **B.** A YAML CI file · **C.** A test framewo
 
 </details>
 
-### 35. Deploy a custom plugin build today?
+### 33. Deploy a custom plugin build today?
 
 *Aaj custom plugin build deploy kaise?*
 
@@ -575,7 +543,7 @@ Options: **A.** Copy to /tmp · **B.** Edit jenkins.war · **C.** Plugins → Ad
 
 </details>
 
-### 36. Plugin for dynamic build agents as pods?
+### 34. Plugin for dynamic build agents as pods?
 
 *Pods ki shakal mein dynamic agents ka plugin?*
 
@@ -591,7 +559,7 @@ Options: **A.** Green Balls · **B.** Join plugin · **C.** Kubernetes plugin ·
 
 </details>
 
-### 37. Status of Blue Ocean now?
+### 35. Status of Blue Ocean now?
 
 *Blue Ocean ka ab kya haal hai?*
 
@@ -607,7 +575,7 @@ Options: **A.** Default UI · **B.** Deprecated · **C.** In alpha · **D.** Req
 
 </details>
 
-### 38. Continuous delivery vs continuous deployment?
+### 36. Continuous delivery vs continuous deployment?
 
 *Continuous delivery vs continuous deployment?*
 
@@ -623,7 +591,7 @@ Options: **A.** Delivery manual to prod, deployment automatic · **B.** Delivery
 
 </details>
 
-### 39. Define whole controller config as YAML in Git?
+### 37. Define whole controller config as YAML in Git?
 
 *Poori controller config Git mein YAML se?*
 
@@ -639,7 +607,7 @@ Options: **A.** Blue Ocean · **B.** JCasC · **C.** Job DSL · **D.** ThinBacku
 
 </details>
 
-### 40. Pause a pipeline for human approval?
+### 38. Pause a pipeline for human approval?
 
 *Insani approval ke liye pipeline rokna?*
 
@@ -652,5 +620,37 @@ Options: **A.** input · **B.** parallel · **C.** sleep · **D.** stash
 **Answer:** input step (wrap in timeout).
 
 *Jawab:* input step (timeout ke andar).
+
+</details>
+
+### 39. Step that fails the pipeline if SonarQube quality gate fails?
+
+*SonarQube quality gate fail ho to pipeline fail karne wala step?*
+
+Options: **A.** input · **B.** junit · **C.** milestone · **D.** waitForQualityGate
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** D. waitForQualityGate
+
+**Answer:** waitForQualityGate abortPipeline: true (needs a SonarQube webhook).
+
+*Jawab:* waitForQualityGate abortPipeline: true (SonarQube webhook chahiye).
+
+</details>
+
+### 40. Open-source Jenkins controller goes down — what is true?
+
+*Open-source Jenkins controller band ho jaye — kya sach hai?*
+
+Options: **A.** Agents elect a new controller · **B.** Builds move to GitHub · **C.** No new builds until it is restored · **D.** Nothing changes
+
+<details><summary><b>Show answer / Jawab dekhein</b></summary>
+
+**Correct option:** C. No new builds until it is restored
+
+**Answer:** No built-in active-active HA: new builds stop; recover fast with backups + JCasC.
+
+*Jawab:* Built-in active-active HA nahi: naye builds rukte hain; backups + JCasC se jaldi bahali.
 
 </details>

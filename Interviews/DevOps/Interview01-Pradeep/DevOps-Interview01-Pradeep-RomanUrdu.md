@@ -6,7 +6,7 @@
 | **Subject** | DevOps (general interview preparation) |
 | **Mode** | Single interview — validated with current official docs |
 | **Video** | Edureka — DevOps Interview Preparation webinar — speaker: Pradeep (Edureka; ~15 years in IT) — link: Not provided |
-| **Date checked** | 30 Nov 2026 |
+| **Date checked** | 2 Dec 2026 |
 
 > **Disclaimer:** This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.
 
@@ -19,10 +19,11 @@
 | **Channel** | Edureka (YouTube webinar) |
 | **Date / length** | Transcript mein nahi bataya gaya |
 | **Original sawal** | 2 intro topics + 54 sawal (audience ke sawal samet) |
-| **Is file mein** | 60 sawal (5 mila diye; 9 current practice se add kiye) |
-| **Har level ke sawal** | Beginner 15 · Intermediate 28 · Advanced 17 |
-| **Validation natija** | Verified 31 · Updated 19 · Wrong in video 1 · Added 9 |
-| **Main topics** | DevOps basics, DevOps vs Agile, tool stack, Git, CI/CD aur Jenkins, configuration management (Puppet, Chef, Ansible, push vs pull), IaC, Nagios monitoring, containers aur Docker, Docker Compose |
+| **Is file mein** | 71 sawal (5 mila diye; 20 current practice se add kiye) |
+| **Har level ke sawal** | Beginner 15 · Intermediate 35 · Advanced 21 |
+| **Validation natija** | Verified 31 · Updated 19 · Wrong in video 1 · Added 20 |
+| **Main topics** | DevOps basics, DevOps vs Agile, tool stack, Git, CI/CD aur Jenkins, configuration management (Puppet, Chef, Ansible, push vs pull), IaC, Nagios monitoring, containers aur Docker, Docker Compose; izafa: Terraform, Kubernetes objects aur Helm, Docker gehrai se, cloud basics (AWS), artifact repositories, observability, secrets, GitOps/Argo CD, SRE (SLO, error budgets), scenario sawal |
+| **Legacy topics** | Puppet, Chef aur Nagios ab bhi pooche jate hain magar kam use hote hain — inhein Ansible, Terraform, Kubernetes aur Prometheus ke baad seekhein |
 
 ### Is file ko kaise parhein
 
@@ -51,8 +52,8 @@
 | 13 | Beginner | Push aur pull configuration management mein kya farq hai? | Push = server sends changes (Ansible); Pull = nodes poll the server (Puppet, Chef, SaltStack minions by default) | `-` | Verified |
 | 14 | Beginner | Containers kya hain, aur virtual machines se kaise mukhtalif hain? | App + dependencies packaged; share host kernel; small, fast; VMs have full guest OS | `docker run -d -p 80:80 nginx` | Updated |
 | 15 | Beginner | DORA metrics kya hain? | Deployment frequency, lead time for changes, change failure rate, time to restore (+ rework rate) | `-` | Added - not in video |
-| 16 | Intermediate | Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho? | git revert <hash> creates a new commit that undoes it — safe for shared history | `git revert <commit-hash>` | Verified |
-| 17 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r <hash>; add --no-commit-id --name-only for just file names | `git diff-tree --no-commit-id --name-only -r <hash>` | Verified |
+| 16 | Intermediate | Git mein aisa commit kaise revert karein jo push ho kar public ho chuka ho? | git revert &lt;hash&gt; creates a new commit that undoes it — safe for shared history | `git revert <commit-hash>` | Verified |
+| 17 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r &lt;hash&gt;; add --no-commit-id --name-only for just file names | `git diff-tree --no-commit-id --name-only -r <hash>` | Verified |
 | 18 | Intermediate | Aakhri N commits ko ek commit mein squash kaise karein? Kya isay wapas kar sakte hain? | git reset --soft HEAD~N then git commit (or git rebase -i); undo via reflog | `git reset --soft HEAD~4 && git commit` | Verified |
 | 19 | Intermediate | Kya do log remote repository par push kiye baghair Git mein mil kar kaam kar sakte hain? | Possible (push/pull between each other's repos, bundles, patches) but pushing to a shared remote is best | `git pull ../colleague-repo main` | Verified |
 | 20 | Intermediate | git bisect kya hai? | Binary search through history to find the commit that introduced a bug | `git bisect start / bad / good` | Verified |
@@ -79,23 +80,34 @@
 | 41 | Intermediate | Continuous monitoring kyun zaroori hai? | Find problems early, proactively; reduce cost and business/reputation damage | `-` | Verified |
 | 42 | Intermediate | MongoDB image banane ki Dockerfile likhein. | FROM base image → RUN install → EXPOSE 27017 → ENTRYPOINT mongod; MAINTAINER deprecated | `docker build -t my-mongo .` | Updated |
 | 43 | Intermediate | Docker Compose kya hai? | YAML file defining multiple containers (web + db + cache) started with one command | `docker compose up -d` | Updated |
-| 44 | Advanced | Kya Puppet module seedha Puppet agent par deploy ho sakta hai? | Yes — modules hold classes (main class = module name); apply directly, e.g. puppet apply | `puppet apply -e "include apache"` | Verified |
-| 45 | Advanced | Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef? | Both capable; choose by team skills; today Terraform/cloud-native tools usually provision | `-` | Updated |
-| 46 | Advanced | Kaun behtar hai — push ya pull configuration management? | It depends — push for one-time provisioning/on-demand; pull for continuous enforcement | `-` | Verified |
-| 47 | Advanced | Nagios kaise kaam karta hai? | Central server + scheduler runs plugins → plugins check & return results → web UI + alerts | `check_disk / check_load / check_http` | Verified |
-| 48 | Advanced | NRPE (Nagios Remote Plugin Executor) kya hai? | Agent on remote host runs local plugins; Nagios server calls it via check_nrpe over TLS; NCPA is the modern agent | `check_nrpe -H host -c check_load` | Updated |
-| 49 | Advanced | Nagios external commands kab check karta hai? | At intervals set by command_check_interval, and right after event handlers run | `command_check_interval=-1` | Verified |
-| 50 | Advanced | Nagios mein active aur passive checks mein kya farq hai? | Active = Nagios initiates on schedule; Passive = external app submits results (async, behind firewalls) | `-` | Verified |
-| 51 | Advanced | Flapping kya hai, aur Nagios isay kaise pakarta hai? | Frequent state changes; Nagios uses last 21 checks → % state change vs high/low thresholds | `enable_flap_detection=1` | Verified |
-| 52 | Advanced | Kaun behtar hai — Nagios ya Splunk? | Different jobs — Nagios = availability monitoring (complex setup); Splunk = log analytics (easier, paid) | `-` | Updated |
-| 53 | Advanced | Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein? | Containers — lightweight, one service each, no VM per service | `-` | Verified |
-| 54 | Advanced | Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments). | Dockerfile + code in Git → Jenkins builds image → test container → same image to staging/prod | `docker build -t app:1.0 . && docker run app:1.0` | Verified |
-| 55 | Advanced | LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun? | Both work; Docker for lightweight images; CM tools for existing servers and to prepare Docker hosts — best together | `-` | Verified |
-| 56 | Advanced | Kya DevOps microservice architecture ki madad ke liye laya gaya? | Not only — DevOps came from CM/IaC ideas; needed for all architectures, mandatory for microservices | `-` | Verified |
-| 57 | Advanced | Kubernetes kya hai aur Docker ke saath kyun use hota hai? | Container orchestration — scheduling, scaling, self-healing, rolling updates, service discovery | `kubectl apply -f deployment.yaml` | Added - not in video |
-| 58 | Advanced | Prometheus aur Grafana kya hain (modern monitoring / observability)? | Prometheus pulls time-series metrics + alerting; Grafana dashboards; observability = metrics, logs, traces | `rate(http_requests_total[5m])` | Added - not in video |
-| 59 | Advanced | DevSecOps / shift-left security kya hai? | Security built into every pipeline stage — SAST, dependency scan, image scan, IaC scan, secrets | `trivy image app:1.0` | Added - not in video |
-| 60 | Advanced | Blue-green aur canary deployments kya hain? | Blue-green = switch all traffic between two identical envs; canary = send a small % first, then increase | `-` | Added - not in video |
+| 44 | Intermediate | Terraform kya hai, aur yeh kaise kaam karta hai (plan, apply, state, modules)? | Declarative IaC tool (HCL) — write → init → plan → apply; state file maps code to real resources; modules for reuse; OpenTofu = open-source fork | `terraform init && terraform plan && terraform apply` | Added - not in video |
+| 45 | Intermediate | Kubernetes ke main objects samjhayen — Pod, Deployment, Service, ConfigMap, Secret — aur Helm. | Pod = smallest unit; Deployment = replicas + rolling updates; Service = stable network address; ConfigMap/Secret = config; Helm = package manager (charts) | `kubectl get pods; kubectl describe pod <name>; kubectl logs <pod>` | Added - not in video |
+| 46 | Intermediate | Docker gehrai se — image layers, multi-stage builds, aur CMD vs ENTRYPOINT kya hain? | Each instruction = cached layer; multi-stage = build in one stage, copy only output to a small runtime image; ENTRYPOINT = fixed program, CMD = default args | `docker build -t app:1.0 .` | Added - not in video |
+| 47 | Intermediate | DevOps engineer ko cloud ki kaun si buniyadi baatein maloom honi chahiye (AWS misaal)? | Compute (EC2), storage (S3), identity (IAM, least privilege), network (VPC, subnets, security groups), managed containers (EKS/ECS), pay-as-you-go | `aws s3 ls` | Added - not in video |
+| 48 | Intermediate | Artifact repository kya hai, aur hum isay kyun use karte hain? | Stores versioned build outputs (JAR, npm, Docker images) — Nexus, Artifactory, ECR, GHCR; build once, deploy many; also a proxy cache for dependencies | `docker push registry.example.com/app:1.4.2` | Added - not in video |
+| 49 | Intermediate | Observability ke teen sutoon (logs, metrics, traces) kya hain? | Metrics = numbers over time (Prometheus); logs = event records (ELK, Loki); traces = one request across services (Jaeger, Tempo); OpenTelemetry collects all three | `-` | Added - not in video |
+| 50 | Intermediate | DevOps mein secrets kaise manage karte hain? | Never in Git; central vault (HashiCorp Vault, AWS Secrets Manager, Azure Key Vault); CI credentials store; short-lived credentials; rotate; secret scanning | `vault kv get secret/app/db` | Added - not in video |
+| 51 | Advanced | Kya Puppet module seedha Puppet agent par deploy ho sakta hai? | Yes — modules hold classes (main class = module name); apply directly, e.g. puppet apply | `puppet apply -e "include apache"` | Verified |
+| 52 | Advanced | Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef? | Both capable; choose by team skills; today Terraform/cloud-native tools usually provision | `-` | Updated |
+| 53 | Advanced | Kaun behtar hai — push ya pull configuration management? | It depends — push for one-time provisioning/on-demand; pull for continuous enforcement | `-` | Verified |
+| 54 | Advanced | Nagios kaise kaam karta hai? | Central server + scheduler runs plugins → plugins check & return results → web UI + alerts | `check_disk / check_load / check_http` | Verified |
+| 55 | Advanced | NRPE (Nagios Remote Plugin Executor) kya hai? | Agent on remote host runs local plugins; Nagios server calls it via check_nrpe over TLS; NCPA is the modern agent | `check_nrpe -H host -c check_load` | Updated |
+| 56 | Advanced | Nagios external commands kab check karta hai? | At intervals set by command_check_interval, and right after event handlers run | `command_check_interval=-1` | Verified |
+| 57 | Advanced | Nagios mein active aur passive checks mein kya farq hai? | Active = Nagios initiates on schedule; Passive = external app submits results (async, behind firewalls) | `-` | Verified |
+| 58 | Advanced | Flapping kya hai, aur Nagios isay kaise pakarta hai? | Frequent state changes; Nagios uses last 21 checks → % state change vs high/low thresholds | `enable_flap_detection=1` | Verified |
+| 59 | Advanced | Kaun behtar hai — Nagios ya Splunk? | Different jobs — Nagios = availability monitoring (complex setup); Splunk = log analytics (easier, paid) | `-` | Updated |
+| 60 | Advanced | Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein? | Containers — lightweight, one service each, no VM per service | `-` | Verified |
+| 61 | Advanced | Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments). | Dockerfile + code in Git → Jenkins builds image → test container → same image to staging/prod | `docker build -t app:1.0 . && docker run app:1.0` | Verified |
+| 62 | Advanced | LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun? | Both work; Docker for lightweight images; CM tools for existing servers and to prepare Docker hosts — best together | `-` | Verified |
+| 63 | Advanced | Kya DevOps microservice architecture ki madad ke liye laya gaya? | Not only — DevOps came from CM/IaC ideas; needed for all architectures, mandatory for microservices | `-` | Verified |
+| 64 | Advanced | Kubernetes kya hai aur Docker ke saath kyun use hota hai? | Container orchestration — scheduling, scaling, self-healing, rolling updates, service discovery | `kubectl apply -f deployment.yaml` | Added - not in video |
+| 65 | Advanced | Prometheus aur Grafana kya hain (modern monitoring / observability)? | Prometheus pulls time-series metrics + alerting; Grafana dashboards; observability = metrics, logs, traces | `rate(http_requests_total[5m])` | Added - not in video |
+| 66 | Advanced | DevSecOps / shift-left security kya hai? | Security built into every pipeline stage — SAST, dependency scan, image scan, IaC scan, secrets | `trivy image app:1.0` | Added - not in video |
+| 67 | Advanced | Blue-green aur canary deployments kya hain? | Blue-green = switch all traffic between two identical envs; canary = send a small % first, then increase | `-` | Added - not in video |
+| 68 | Advanced | GitOps kya hai, aur Argo CD kaise kaam karta hai? | Git = single source of truth for desired state; an agent in the cluster pulls and reconciles (pull-based); Argo CD / Flux; rollback = git revert | `argocd app sync my-app` | Added - not in video |
+| 69 | Advanced | SLI, SLO, SLA aur error budgets kya hain? SRE teams incidents kaise handle karti hain? | SLI = measured metric; SLO = internal target; SLA = contract with penalty; error budget = 100% − SLO; incident → mitigate first → blameless postmortem | `-` | Added - not in video |
+| 70 | Advanced | Scenario: deployment ke foran baad production band ho gaya. Aap kya karenge? | Confirm impact → roll back first (previous artifact / helm rollback / revert) → communicate → investigate logs, metrics, diff → fix forward with a test → postmortem | `kubectl rollout undo deployment/web` | Added - not in video |
+| 71 | Advanced | Scenario: microservice application ke liye CI/CD pipeline design karein. | PR → build + unit tests + scans → image to registry → deploy to dev/staging (GitOps) → integration/smoke tests → approval or canary → prod → monitor & rollback | `-` | Added - not in video |
 
 ## Hissa 1 — Beginner
 
@@ -780,16 +792,156 @@ services:
 # docker compose up -d
 ```
 
+### Q44. [Intermediate] Terraform kya hai, aur yeh kaise kaam karta hai (plan, apply, state, modules)?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+**Terraform** declarative **Infrastructure as Code** tool hai: aap **chahiye wala infrastructure** (VMs, networks, buckets, Kubernetes clusters) **HCL** files mein likhte hain, aur Terraform **providers** (AWS, Azure, GCP, Kubernetes…) ke zariye asal resources banata ya badalta hai.
+
+| Step / idea | Kya karta hai |
+|---|---|
+| `terraform init` | Providers aur modules download |
+| `terraform plan` | Kuch karne se pehle **kya badlega** dikhata hai |
+| `terraform apply` | Changes karta hai |
+| `terraform destroy` | Jo manage karta hai sab hata deta hai |
+| **State file** | Code ko asal resources se jorti hai; **remote backend** (S3, Terraform Cloud) mein **locking** ke saath rakhein — haath se edit ya secrets ke saath commit kabhi nahi |
+| **Modules** | Dobara use hone wale hisse (jaise har environment ke liye ek "vpc" module) |
+
+**Terraform vs Ansible:** Terraform infrastructure **banata** hai (servers create); Ansible un par chalne wali cheezein **configure** karta hai (packages, files, services). Bohot si teams dono use karti hain.
+
+> **Update:** Aug 2023 se Terraform ke naye versions **Business Source License (BSL)** par hain — source-available, open source nahi. **OpenTofu** Linux Foundation ke neeche open-source, drop-in fork hai. HashiCorp ab **IBM** ka hai (deal Feb 2025 mein mukammal).
+
+```hcl
+# main.tf
+provider "aws" { region = "us-east-1" }
+
+resource "aws_instance" "web" {
+  ami           = "ami-0abcdef1234567890"   # example AMI id
+  instance_type = "t3.micro"
+  tags = { Name = "web-server" }
+}
+```
+
+### Q45. [Intermediate] Kubernetes ke main objects samjhayen — Pod, Deployment, Service, ConfigMap, Secret — aur Helm.
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+| Object | Kya hai |
+|---|---|
+| **Pod** | Sab se chhoti unit — ek ya zyada containers jo network aur storage share karte hain |
+| **Deployment** | Pod ki **N replicas** chalati rehti hai, **rolling updates** aur **rollbacks** karti hai |
+| **Service** | **Pakka naam/IP** jo Pods mein load-balance karta hai (ClusterIP, NodePort, LoadBalancer) |
+| **Ingress** | Bahar se Services tak HTTP routing |
+| **ConfigMap / Secret** | Pods mein daali jane wali configuration aur hassas values (Secrets sirf base64 hain — RBAC/encryption se bachayen) |
+| **Namespace** | Ek cluster mein teams ya environments alag karta hai |
+
+**Helm** **Kubernetes ka package manager** hai: **chart** app ki saari YAML variables (`values.yaml`) ke saath jorta hai, taa ke ek command (`helm upgrade --install`) se install ya upgrade ho.
+
+**Toota Pod debug karna:** `kubectl get pods` (status: CrashLoopBackOff, ImagePullBackOff, Pending) → `kubectl describe pod` (events) → `kubectl logs` (app errors).
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers:
+        - name: web
+          image: myrepo/web:1.4.2
+          ports: [{ containerPort: 8080 }]
+```
+
+### Q46. [Intermediate] Docker gehrai se — image layers, multi-stage builds, aur CMD vs ENTRYPOINT kya hain?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+- **Layers:** Dockerfile ki har instruction ek **read-only layer** banati hai jo **cache** hoti hai. Kam badalne wale steps (dependencies install) aksar badalne walon (source copy) se **pehle** rakhein taa ke rebuild tez ho.
+- **Multi-stage build:** bari "builder" image mein compile karein, phir **sirf natija** chhoti runtime image mein copy → chhoti, mehfooz images, compilers ya source code ke baghair.
+- **CMD vs ENTRYPOINT:** `ENTRYPOINT` container ka **pakka program** hai; `CMD` **default arguments** (ya default command) deta hai jise `docker run … <args>` badal sakta hai.
+- **Achhi practice:** chhoti base images (alpine, distroless, slim), **non-root user** se chalayen, `.dockerignore`, versions pin, images scan (Trivy), secrets image mein kabhi nahi.
+
+```dockerfile
+# Multi-stage build for a Java app
+FROM maven:3-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B package -DskipTests
+
+FROM eclipse-temurin:21-jre-alpine
+RUN adduser -D app
+USER app
+COPY --from=build /src/target/app.jar /app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+
+### Q47. [Intermediate] DevOps engineer ko cloud ki kaun si buniyadi baatein maloom honi chahiye (AWS misaal)?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+| Shoba | AWS service | Yeh jaanein |
+|---|---|---|
+| Compute | **EC2**, Lambda | VMs vs serverless functions; auto scaling |
+| Storage | **S3**, EBS | Object storage vs disks; artifacts, backups, Terraform state ke liye S3 |
+| Identity | **IAM** | Users, roles, policies; **least privilege**; lambi chalne wali keys nahi, roles |
+| Network | **VPC**, subnets, security groups | Public vs private subnets; firewall rules |
+| Containers | **EKS**, ECS, ECR | Managed Kubernetes, container service, image registry |
+| Monitoring | CloudWatch | Metrics, logs, alarms |
+
+**CI/CD kahan fit hota hai:** pipeline image banati hai, **ECR** par push karti hai, aur **EKS/ECS** par deploy — infrastructure **Terraform/CloudFormation** se bana hota hai. Azure aur GCP mein yahi hisse doosre naamon se hain.
+
+### Q48. [Intermediate] Artifact repository kya hai, aur hum isay kyun use karte hain?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+**Artifact repository** **builds ke version wale outputs** rakhti hai — JAR/WAR files, npm/pip packages, Helm charts aur **Docker images**. Misalein: **Nexus**, **JFrog Artifactory**, aur container registries (**Docker Hub, Amazon ECR, GitHub Container Registry**).
+
+**Kyun:**
+
+- **Build once, deploy many** — dev, QA aur prod **wahi tested artifact** deploy karte hain, dobara build nahi.
+- **Traceability aur rollback** — har version mehfooz; purana version seconds mein dobara deploy.
+- **Dependency proxy/cache** — Maven Central ya npm sust ho tab bhi tez, qabil-e-aitbaar builds.
+- **Security** — artifacts scan, kaun publish kar sakta hai control.
+
+### Q49. [Intermediate] Observability ke teen sutoon (logs, metrics, traces) kya hain?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+**Monitoring** batati hai **ke** kuch ghalat hai; **observability** system ke data se **kyun** dhoondne mein madad karti hai.
+
+| Sutoon | Kya hai | Tools |
+|---|---|---|
+| **Metrics** | Waqt ke saath numbers — CPU, latency, error rate, requests/sec | Prometheus, Grafana, CloudWatch |
+| **Logs** | Apps aur systems ke waqt ke saath events | ELK (Elasticsearch, Logstash, Kibana), Loki |
+| **Traces** | **Ek request ka bohot si microservices mein** raasta, har qadam ka waqt | Jaeger, Grafana Tempo |
+
+**OpenTelemetry** vendor-neutral standard hai (SDKs + collector) jo teenon banata aur bhejta hai.
+
+### Q50. [Intermediate] DevOps mein secrets kaise manage karte hain?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+- **Secrets kabhi Git mein nahi** — code, Dockerfiles ya Terraform files mein nahi. Leak pakarne ke liye **secret scanning** (jaise GitHub secret scanning, gitleaks); leak hui key ko sirf delete nahi, **rotate** karna zaroori hai.
+- Inhein **central secret manager** mein rakhein: **HashiCorp Vault**, **AWS Secrets Manager**, **Azure Key Vault**, GCP Secret Manager.
+- CI/CD mein tool ka **credentials store** (Jenkins Credentials, GitHub Actions secrets) — values logs mein chhupi rehti hain.
+- Lambi chalne wali keys ki bajaye **kam waqt ke, khud jaari hone wale credentials** (IAM roles, CI se cloud tak OIDC, Vault dynamic secrets).
+- Kubernetes mein RBAC aur encryption at rest ke saath Secrets, ya vault se sync (External Secrets Operator, Sealed Secrets).
+
 
 ## Hissa 3 — Advanced
 
-### Q44. [Advanced] Kya Puppet module seedha Puppet agent par deploy ho sakta hai?
+### Q51. [Advanced] Kya Puppet module seedha Puppet agent par deploy ho sakta hai?
 
 *Source: Video Q36 (audience question) · Status: **[Verified]***
 
 **Haan.** Har module mein class honi chahiye; main (default) class ka naam module jaisa hota hai. Aap woh module/class seedha agent par laga sakte hain — jaise node ko assign karein, ya `puppet apply` se locally chalayen.
 
-### Q45. [Advanced] Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef?
+### Q52. [Advanced] Cloud par infrastructure provision karne ke liye kaun behtar hai — Puppet ya Chef?
 
 *Source: Video Q37 (audience question) · Status: **[Updated]***
 
@@ -797,13 +949,13 @@ Dono barabar taqatwar hain; team ke tajurbe aur dilchaspi par munhasir (licensin
 
 > **Update:** **AWS OpsWorks for Chef Automate ka end of life 5 May 2024** aur **OpsWorks Stacks ka 26 May 2024** ko ho gaya — is liye yeh wajah ab nahi rahi. Aaj cloud provisioning aam taur par **Terraform / OpenTofu, CloudFormation ya Pulumi** se hoti hai, aur Puppet/Chef/Ansible baad mein servers configure karte hain.
 
-### Q46. [Advanced] Kaun behtar hai — push ya pull configuration management?
+### Q53. [Advanced] Kaun behtar hai — push ya pull configuration management?
 
 *Source: Video Q39 (audience question) · Status: **[Verified]***
 
 **Halaat par munhasir hai.** **Push** **ek dafa ya zaroorat par** kaam ke liye munasib hai, jaise servers provision karna. **Pull** un servers ke liye munasib hai jo pehle se environment mein chal rahe hon aur unhein **musalsal updates** milte rehne chahiyen (agents check-in kar ke drift theek karte hain).
 
-### Q47. [Advanced] Nagios kaise kaam karta hai?
+### Q54. [Advanced] Nagios kaise kaam karta hai?
 
 *Source: Video Q41 · Status: **[Verified]***
 
@@ -820,7 +972,7 @@ Remote hosts ke liye extra agent chahiye — NRPE dekhein.
 
 Agar Nagios par kaam nahi kiya, speaker ka mashwara mukhtasar jawab: "Nagios server sahi plugins ke saath install karein; plugins CPU, memory waghera web UI ko report karte hain; remote hosts ke liye remote plugin executor install karein."
 
-### Q48. [Advanced] NRPE (Nagios Remote Plugin Executor) kya hai?
+### Q55. [Advanced] NRPE (Nagios Remote Plugin Executor) kya hai?
 
 *Source: Video Q42 · Status: **[Updated]***
 
@@ -830,7 +982,7 @@ Agar Nagios par kaam nahi kiya, speaker ka mashwara mukhtasar jawab: "Nagios ser
 >
 > **Update:** **NRPE deprecated** hai (4.0.1 ke baad naye features nahi); Nagios naye systems ke liye **NCPA** (Nagios Cross-Platform Agent) ka mashwara deta hai.
 
-### Q49. [Advanced] Nagios external commands kab check karta hai?
+### Q56. [Advanced] Nagios external commands kab check karta hai?
 
 *Source: Video Q43 · Status: **[Verified]***
 
@@ -839,7 +991,7 @@ Nagios external commands check karta hai:
 1. **Baqaida waqfon par** jo main configuration file (`nagios.cfg`) mein **`command_check_interval`** option se set hon.
 2. **Event handlers chalne ke foran baad** — taa ke agar event handler Nagios ko commands bheje to foran amal ho.
 
-### Q50. [Advanced] Nagios mein active aur passive checks mein kya farq hai?
+### Q57. [Advanced] Nagios mein active aur passive checks mein kya farq hai?
 
 *Source: Video Q44 · Status: **[Verified]***
 
@@ -849,7 +1001,7 @@ Nagios external commands check karta hai:
 | **Baqaida schedule** par | Schedule se bandhe nahi — jab kuch ho tab bheje jate hain |
 | Aam checks | **Asynchronous** services ke liye jinhein poll karna mushkil ho, aur **firewall ke peeche** hosts jahan Nagios na pohanch sake |
 
-### Q51. [Advanced] Flapping kya hai, aur Nagios isay kaise pakarta hai?
+### Q58. [Advanced] Flapping kya hai, aur Nagios isay kaise pakarta hai?
 
 *Source: Video Q45 · Status: **[Verified]***
 
@@ -864,7 +1016,7 @@ Nagios external commands check karta hai:
 
 Flapping ke dauran Nagios uski notifications rok deta hai.
 
-### Q52. [Advanced] Kaun behtar hai — Nagios ya Splunk?
+### Q59. [Advanced] Kaun behtar hai — Nagios ya Splunk?
 
 *Source: Video Q46 (audience question) · Status: **[Updated]***
 
@@ -872,13 +1024,13 @@ Speaker ki raye: Nagios bohot use hota hai aur support zyada hai, magar **instal
 
 > **Note:** dono alag masle hal karte hain — **Nagios** check karta hai hosts/services chal rahe hain ya nahi (availability monitoring); **Splunk** **logs/machine data** jama aur search karta hai (paid). Naye stacks mein aksar **Prometheus + Grafana**, Zabbix, Datadog ya ELK/OpenSearch stack hota hai.
 
-### Q53. [Advanced] Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein?
+### Q60. [Advanced] Bari application microservices mein toot gayi hai, har ek ki apni dependencies. Containers mein chalayenge ya virtual machines mein?
 
 *Source: Video Q48 · Status: **[Verified]***
 
 **Containers.** VMs ke saath har microservice ke liye alag VM chahiye hoti — bohot CPU aur kai GB memory. Containers **halke** hain: har ek sirf apni ek service apni dependencies ke saath chalata hai, shared hardware par — laptop par bhi har microservice ka container chal sakta hai.
 
-### Q54. [Advanced] Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments).
+### Q61. [Advanced] Samjhayen ke Docker poore SDLC mein kaise use hota hai (yaksan environments).
 
 *Source: Video Q50 · Status: **[Verified]***
 
@@ -889,7 +1041,7 @@ Speaker ki raye: Nagios bohot use hota hai aur support zyada hai, magar **instal
 
 Kyun ke har jagah source ek hi hai, environment **yaksan** rehta hai — "meri machine par to chalta hai" wale masle khatam. Images **Docker Hub** ya private registry se aati / wahan push hoti hain.
 
-### Q55. [Advanced] LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun?
+### Q62. [Advanced] LAMP stack ke liye Chef/Puppet use karein ya Docker? Agar Docker hai to Chef/Puppet jaise tools ki zaroorat kyun?
 
 *Source: Video Q52, Q53 (audience questions) · Status: **[Verified]***
 
@@ -902,13 +1054,13 @@ Kyun ke har jagah source ek hi hai, environment **yaksan** rehta hai — "meri m
 
 **Docker ke saath CM tools kyun?** Container ko khud kam CM chahiye, magar **host machines** provision aur tayyar karni parti hain — Docker engine, Git jaisi zaroori cheezein, users, security settings. Yeh Chef/Puppet/Ansible karte hain. Enterprise level par **dono mil kar behtareen natija** dete hain — har ek ka apna kaam hai.
 
-### Q56. [Advanced] Kya DevOps microservice architecture ki madad ke liye laya gaya?
+### Q63. [Advanced] Kya DevOps microservice architecture ki madad ke liye laya gaya?
 
 *Source: Video Q54 (audience question) · Status: **[Verified]***
 
 **Sirf us ke liye nahi.** DevOps configuration management aur Infrastructure as Code ke khayalat ke saath aaya. Yeh **har architecture** (purani service-oriented architectures samet) ke liye agility aur release quality ke liye zaroori hai. Magar **microservices ke liye taqreeban lazmi** hai — DevOps practices ke baghair bohot si alag alag deploy hone wali services nahi chal saktin.
 
-### Q57. [Advanced] Kubernetes kya hai aur Docker ke saath kyun use hota hai?
+### Q64. [Advanced] Kubernetes kya hai aur Docker ke saath kyun use hota hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -930,7 +1082,7 @@ spec:
           ports: [{containerPort: 80}]
 ```
 
-### Q58. [Advanced] Prometheus aur Grafana kya hain (modern monitoring / observability)?
+### Q65. [Advanced] Prometheus aur Grafana kya hain (modern monitoring / observability)?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -938,13 +1090,13 @@ spec:
 - **Grafana** — Prometheus aur bohot se data sources ke liye **dashboards aur visualisation**.
 - **Observability** = **metrics + logs + traces** (jaise Prometheus, Loki/ELK, Jaeger/Tempo, OpenTelemetry). Yeh webinar ke Nagios jaise checks ka naya roop hai.
 
-### Q59. [Advanced] DevSecOps / shift-left security kya hai?
+### Q66. [Advanced] DevSecOps / shift-left security kya hai?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
 **DevSecOps** DevOps pipeline ke **har marhale mein security** shamil karta hai, sirf aakhir mein check karne ki bajaye ("**shift left**" = pehle test). Aam pipeline checks: **SAST** (code scanning, jaise SonarQube), **dependency/SCA** scanning, **container image scanning** (jaise Trivy), **IaC scanning** (jaise Checkov), **secret scanning**, aur chalti apps par **DAST**. Secrets vault mein (HashiCorp Vault, AWS Secrets Manager), code mein nahi.
 
-### Q60. [Advanced] Blue-green aur canary deployments kya hain?
+### Q67. [Advanced] Blue-green aur canary deployments kya hain?
 
 *Source: Added (not in video) · Status: **[Added - not in video]***
 
@@ -953,6 +1105,62 @@ spec:
 | **Blue-green** | Do ek jaise environments; khali wale (green) par deploy, test, phir **saara traffic** blue se green par | Foran rollback — wapas switch |
 | **Canary** | Naya version pehle **thore % users/servers** ko, metrics dekhein, phir dheere dheere barhayen | Kharab release ka asar mehdood |
 | **Rolling** | Instances ko thore thore kar ke badalna | Extra environment ki zaroorat nahi |
+
+### Q68. [Advanced] GitOps kya hai, aur Argo CD kaise kaam karta hai?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+**GitOps** production mein kya chalna chahiye is ke liye **Git ko ek hi sachai ka zariya** banata hai. System **sirf Git badal kar** badalte hain (pull request → review → merge).
+
+**Argo CD** (CNCF graduated project, Flux ki tarah) **Kubernetes cluster ke andar** chalta hai, manifests/Helm charts ki **Git repo dekhta** rehta hai, aur **musalsal reconcile** karta hai: agar live cluster Git se mukhtalif ho ("drift"), wapas sync kar deta hai.
+
+| Push-based CD (purana) | Pull-based GitOps |
+|---|---|
+| CI server cluster mein `kubectl apply`/`helm` chalata hai | Cluster ke andar agent Git se pull karta hai |
+| CI ko cluster credentials chahiye | Cluster credentials cluster se bahar nahi jate |
+| Drift pata nahi chalta | Drift pakra aur theek hota hai |
+
+**Aam taqseem:** Jenkins/GitHub Actions **CI** (build, test, image push, GitOps repo mein image tag update); Argo CD **CD**. **Rollback = `git revert`.** Argo Rollouts canary aur blue-green deta hai.
+
+### Q69. [Advanced] SLI, SLO, SLA aur error budgets kya hain? SRE teams incidents kaise handle karti hain?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+| Istilah | Matlab | Misaal |
+|---|---|---|
+| **SLI** (indicator) | Service ki sehat ka **napa gaya** number | Is mahine 99.95% requests kamyab |
+| **SLO** (objective) | Team ka **hadaf** | Har 30 din mein 99.9% kamyabi |
+| **SLA** (agreement) | Customers ke saath **muahida**, jurmane ke saath | 99.5% se kam ho to refund |
+| **Error budget** | Ijazat wali nakami = 100% − SLO | 0.1% ≈ har 30 din mein 43 minute errors |
+
+Error budget bacha ho to team **tez release** karti hai; khatam ho jaye to **releases dheeme** kar ke reliability theek karti hai.
+
+**Incident response:** pata chalna (alerts) → **incident commander** muqarrar → **pehle asar kam karein** (rollback, scale, feature flag off) → status batate rahein → asal wajah dhoondein → **blameless postmortem** likhein, action items ke saath taa ke dobara na ho.
+
+### Q70. [Advanced] Scenario: deployment ke foran baad production band ho gaya. Aap kya karenge?
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+1. **Tasdeeq aur daira** — dashboards aur alerts: kaun si service, kitne users, kab se? Kya shuru hone ka waqt deploy se milta hai?
+2. **Pehle service bahal karein — rollback.** Pichla artifact dobara deploy (`kubectl rollout undo`, `helm rollback`, blue-green wapas switch, feature flag off, ya GitOps mein `git revert`). Users band hon to production mein debug na karein.
+3. **Batayen** — team/stakeholders ko khabar, status page update.
+4. **Tehqeeq** — release ka diff, logs aur traces, config/secret/DB migration changes check karein.
+5. **Mehfooz fix** — theek karein, aisa **test** jorein jo isay pakre, normal pipeline se release.
+6. **Blameless postmortem** — tests/canary ne kyun nahi pakra? Hifazat jorein (canary, smoke tests, health checks).
+
+### Q71. [Advanced] Scenario: microservice application ke liye CI/CD pipeline design karein.
+
+*Source: Added (not in video) · Status: **[Added - not in video]***
+
+**Har microservice (apni repo ya folder, apni pipeline):**
+
+1. **Source:** feature branch → **pull request** → review; webhook CI shuru karta hai.
+2. **CI:** build → **unit tests** → code quality (SonarQube) → dependency + secret scan → **Docker image** banayen (multi-stage) → **image scan** (Trivy) → **registry** par na badalne wale tag (git SHA / semver) ke saath push.
+3. **Dev/staging tak CD:** **GitOps repo** mein image tag update; Argo CD deploy karta hai; **integration aur smoke tests** chalayen.
+4. **Production:** manual approval (**continuous delivery**) ya khud-ba-khud (**continuous deployment**), **canary ya blue-green** ke saath, kharab metrics par khud rollback.
+5. **Chalana:** metrics, logs, traces, alerts; pipeline napne ke liye **DORA metrics**.
+
+**Infrastructure** (clusters, databases) **Terraform** mein; **secrets** vault mein; wahi artifact har environment se guzarta hai.
 
 
 ## Important sayings (ahem baatein)
@@ -982,31 +1190,35 @@ spec:
 | Book | Continuous Delivery — Jez Humble & David Farley | CI best practice, nightly build |
 | Companies / regions | Netflix (many deployments a day); US, UK, Australia, UAE, Singapore, Hong Kong salaries | Intro and CI/CD |
 | Frameworks | Agile, Scrum, ITIL | DevOps vs Agile; asset vs CM |
+| Added tools | Terraform, OpenTofu, Kubernetes, Helm, Argo CD, Flux, Nexus, Artifactory, ECR, Vault, AWS Secrets Manager, OpenTelemetry, Jaeger, Loki, Trivy, Kaniko | Added questions (not in video) |
+| SRE | SLI, SLO, SLA, error budget, incident commander, blameless postmortem | SRE question |
 
 ## Validation table (tasdeeq)
 
-Official documentation se check kiya, tareekh: 30 Nov 2026.
+Official documentation se check kiya, tareekh: 2 Dec 2026.
 
 | No. | What the video said | Current correct information | Official source | Date checked |
 |---|---|---|---|---|
-| 1 | Code deployed 30x more often; 50% fewer failures; salaries $100k–120k; survey percentages | Figures from older State of DevOps reports/surveys; not current — check the latest DORA report and salary data before quoting | <https://dora.dev/research/> | 30 Nov 2026 |
-| 2 | Book 'Continuous Integration' by 'Jess Humble' | 'Continuous Delivery' by Jez Humble & David Farley (2010); 'Continuous Integration' is by Paul Duvall | <https://continuousdelivery.com/> | 30 Nov 2026 |
-| 3 | Netflix flow (auto-promote to production) = continuous delivery; continuous deployment = deploy to test env | Automatic release to production = continuous deployment; always releasable with approval to prod = continuous delivery | <https://continuousdelivery.com/> | 30 Nov 2026 |
-| 4 | Jenkins master / slave; Build Pipeline plugin; Multi-slave config plugin | Terms are controller / agent; pipelines are defined in a Jenkinsfile (Pipeline plugin); configure Jenkins with JCasC | <https://www.jenkins.io/doc/book/pipeline/> | 30 Nov 2026 |
-| 5 | 'Project metrics' for per-project access | Project-based Matrix Authorization Strategy | <https://www.jenkins.io/doc/book/security/managing-security/> | 30 Nov 2026 |
-| 6 | Backup Jenkins = copy the jobs folder | Back up the whole JENKINS_HOME (config, jobs, plugins, secrets, users) or use a backup plugin; keep config as code | <https://www.jenkins.io/doc/book/system-administration/backing-up/> | 30 Nov 2026 |
-| 7 | Puppet master / slave | Puppet server / agent; agents pull catalogs over HTTPS (port 8140), every 30 min by default | <https://www.puppet.com/docs/puppet/8/architecture.html> | 30 Nov 2026 |
-| 8 | Chef server pushes configuration to the nodes | chef-client on each node pulls its configuration from the Chef Infra Server (pull model) | <https://docs.chef.io/chef_overview/> | 30 Nov 2026 |
-| 9 | Chef 'service' resource: action start is default | service resource default action is :nothing (file → :create, package → :install) | <https://docs.chef.io/resources/service/> | 30 Nov 2026 |
-| 10 | SaltStack uses pull | Salt works mainly push (master → minions over an event bus); pull mode optional | <https://docs.saltproject.io/en/latest/topics/about_salt_project.html> | 30 Nov 2026 |
-| 11 | Ansible only push (speaker had not seen pull) | Push by default; ansible-pull provides pull mode | <https://docs.ansible.com/ansible/latest/cli/ansible-pull.html> | 30 Nov 2026 |
-| 12 | Chef is the default choice on AWS because of OpsWorks | OpsWorks for Chef Automate end of life 5 May 2024; OpsWorks Stacks 26 May 2024 | <https://docs.aws.amazon.com/opsworks/latest/userguide/opscm-eol-faqs.html> | 30 Nov 2026 |
-| 13 | NRPE is the way to monitor remote hosts | NRPE is deprecated (since 4.0.1); Nagios recommends NCPA for modern systems | <https://support.nagios.com/kb/article/monitoring-linux-using-the-nagios-remote-plugin-executor-nrpe-941.html> | 30 Nov 2026 |
-| 14 | Each container has its own Linux kernel; works via a bootloader | Containers share the host kernel and are isolated with namespaces and cgroups; only VMs have their own kernel | <https://docs.docker.com/get-started/docker-overview/> | 30 Nov 2026 |
-| 15 | Docker is used for virtualization | Docker is containerization (OS-level), not hardware virtualization | <https://docs.docker.com/get-started/docker-overview/> | 30 Nov 2026 |
-| 16 | Dockerfile with MAINTAINER and mongodb-10gen repo | MAINTAINER is deprecated — use LABEL org.opencontainers.image.authors; use current mongodb-org packages or the official mongo image | <https://docs.docker.com/reference/build-checks/maintainer-deprecated/> | 30 Nov 2026 |
-| 17 | Install Docker Compose separately (docker-compose) | Compose v2 is a Docker CLI plugin: docker compose up; v1 standalone is retired | <https://docs.docker.com/compose/> | 30 Nov 2026 |
-| 18 | OpenStack uses Nagios as the default monitoring tool | OpenStack has no single default monitoring tool; Nagios was common in older deployments (Prometheus-based stacks are common now) | <https://docs.openstack.org/> | 30 Nov 2026 |
+| 1 | Code deployed 30x more often; 50% fewer failures; salaries $100k–120k; survey percentages | Figures from older State of DevOps reports/surveys; not current — check the latest DORA report and salary data before quoting | <https://dora.dev/research/> | 2 Dec 2026 |
+| 2 | Book 'Continuous Integration' by 'Jess Humble' | 'Continuous Delivery' by Jez Humble & David Farley (2010); 'Continuous Integration' is by Paul Duvall | <https://continuousdelivery.com/> | 2 Dec 2026 |
+| 3 | Netflix flow (auto-promote to production) = continuous delivery; continuous deployment = deploy to test env | Automatic release to production = continuous deployment; always releasable with approval to prod = continuous delivery | <https://continuousdelivery.com/> | 2 Dec 2026 |
+| 4 | Jenkins master / slave; Build Pipeline plugin; Multi-slave config plugin | Terms are controller / agent; pipelines are defined in a Jenkinsfile (Pipeline plugin); configure Jenkins with JCasC | <https://www.jenkins.io/doc/book/pipeline/> | 2 Dec 2026 |
+| 5 | 'Project metrics' for per-project access | Project-based Matrix Authorization Strategy | <https://www.jenkins.io/doc/book/security/managing-security/> | 2 Dec 2026 |
+| 6 | Backup Jenkins = copy the jobs folder | Back up the whole JENKINS_HOME (config, jobs, plugins, secrets, users) or use a backup plugin; keep config as code | <https://www.jenkins.io/doc/book/system-administration/backing-up/> | 2 Dec 2026 |
+| 7 | Puppet master / slave | Puppet server / agent; agents pull catalogs over HTTPS (port 8140), every 30 min by default | <https://www.puppet.com/docs/puppet/8/architecture.html> | 2 Dec 2026 |
+| 8 | Chef server pushes configuration to the nodes | chef-client on each node pulls its configuration from the Chef Infra Server (pull model) | <https://docs.chef.io/chef_overview/> | 2 Dec 2026 |
+| 9 | Chef 'service' resource: action start is default | service resource default action is :nothing (file → :create, package → :install) | <https://docs.chef.io/resources/service/> | 2 Dec 2026 |
+| 10 | SaltStack uses pull | Salt works mainly push (master → minions over an event bus); pull mode optional | <https://docs.saltproject.io/en/latest/topics/about_salt_project.html> | 2 Dec 2026 |
+| 11 | Ansible only push (speaker had not seen pull) | Push by default; ansible-pull provides pull mode | <https://docs.ansible.com/ansible/latest/cli/ansible-pull.html> | 2 Dec 2026 |
+| 12 | Chef is the default choice on AWS because of OpsWorks | OpsWorks for Chef Automate end of life 5 May 2024; OpsWorks Stacks 26 May 2024 | <https://docs.aws.amazon.com/opsworks/latest/userguide/opscm-eol-faqs.html> | 2 Dec 2026 |
+| 13 | NRPE is the way to monitor remote hosts | NRPE is deprecated (since 4.0.1); Nagios recommends NCPA for modern systems | <https://support.nagios.com/kb/article/monitoring-linux-using-the-nagios-remote-plugin-executor-nrpe-941.html> | 2 Dec 2026 |
+| 14 | Each container has its own Linux kernel; works via a bootloader | Containers share the host kernel and are isolated with namespaces and cgroups; only VMs have their own kernel | <https://docs.docker.com/get-started/docker-overview/> | 2 Dec 2026 |
+| 15 | Docker is used for virtualization | Docker is containerization (OS-level), not hardware virtualization | <https://docs.docker.com/get-started/docker-overview/> | 2 Dec 2026 |
+| 16 | Dockerfile with MAINTAINER and mongodb-10gen repo | MAINTAINER is deprecated — use LABEL org.opencontainers.image.authors; use current mongodb-org packages or the official mongo image | <https://docs.docker.com/reference/build-checks/maintainer-deprecated/> | 2 Dec 2026 |
+| 17 | Install Docker Compose separately (docker-compose) | Compose v2 is a Docker CLI plugin: docker compose up; v1 standalone is retired | <https://docs.docker.com/compose/> | 2 Dec 2026 |
+| 18 | OpenStack uses Nagios as the default monitoring tool | OpenStack has no single default monitoring tool; Nagios was common in older deployments (Prometheus-based stacks are common now) | <https://docs.openstack.org/> | 2 Dec 2026 |
+| 19 | (not mentioned) Terraform licence | Terraform 1.6+ is under the Business Source License (source-available); OpenTofu is the open-source fork; IBM completed its HashiCorp acquisition on 27 Feb 2025 | <https://spacelift.io/blog/hashicorps-license-change> | 2 Dec 2026 |
+| 20 | (not mentioned) GitOps | Argo CD (CNCF graduated, Dec 2022) runs in the cluster and pulls desired state from Git; CI no longer needs cluster credentials | <https://cncf.io/announcements/2022/12/06/the-cloud-native-computing-foundation-announces-argo-has-graduated> | 2 Dec 2026 |
 
 ## Key Takeaways (khulasa)
 
@@ -1025,6 +1237,9 @@ Official documentation se check kiya, tareekh: 30 Nov 2026.
 13. Containers **host kernel share** karte hain (namespaces, cgroups) — chhote aur tez; microservices ke liye behtareen. `MAINTAINER` ki jagah `LABEL`; multi-container apps ke liye `docker compose up`.
 14. CM tools aur Docker **mil kar** kaam karte hain — CM hosts tayyar karta hai, Docker apps package karta hai; Kubernetes containers orchestrate karta hai.
 15. Purane webinar ki baatein update: Jenkins/Puppet naam, AWS OpsWorks band (2024), NRPE deprecated, Compose v1 khatam.
+16. **Terraform** infrastructure banata hai (init → plan → apply, locking ke saath remote state); Ansible usay configure karta hai. Naya Terraform = BSL licence; **OpenTofu** = open-source fork.
+17. **Kubernetes:** Pod → Deployment (replicas, rolling updates) → Service; config ConfigMap/Secret mein; **Helm** package karta hai. **GitOps/Argo CD** Git se pull kar ke reconcile karta hai.
+18. Ops skills: artifact repositories (build once, deploy many), **logs + metrics + traces** (OpenTelemetry), secrets vault mein, **SLO/error budgets**, aur deploy se production toote to **pehle rollback**.
 
 ## Corrections table (durustiyan)
 

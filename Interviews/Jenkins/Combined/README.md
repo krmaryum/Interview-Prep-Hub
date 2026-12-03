@@ -2,7 +2,7 @@
 
 **Prepared by:** Muhammad Khalid Khan
 **Source:** Edureka — Jenkins Tutorial: Continuous Integration overview with demo — Edureka trainer (name not stated) + Edureka — Jenkins Interview Questions — Arvind (Edureka) · validated 2 Dec 2026
-**51 questions** · Beginner 18 · Intermediate 21 · Advanced 12
+**60 questions** · Beginner 18 · Intermediate 27 · Advanced 15
 
 > This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.
 

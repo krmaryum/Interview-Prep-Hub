@@ -115,9 +115,9 @@ Options: **A.** git add · **B.** git commit · **C.** git push · **D.** git st
 
 **Correct option:** A. git add
 
-**Answer:** git add <file>
+**Answer:** git add &lt;file&gt;
 
-*Jawab:* git add <file>
+*Jawab:* git add &lt;file&gt;
 
 </details>
 
@@ -157,15 +157,15 @@ Options: **A.** git add then git commit · **B.** git clone again · **C.** git 
 
 *main par push ho chuka commit mehfooz tareeqe se undo?*
 
-Options: **A.** git amend · **B.** git reset --hard <id> + force push · **C.** git revert <id> · **D.** git rm <id>
+Options: **A.** git amend · **B.** git reset --hard &lt;id&gt; + force push · **C.** git revert &lt;id&gt; · **D.** git rm &lt;id&gt;
 
 <details><summary><b>Show answer / Jawab dekhein</b></summary>
 
-**Correct option:** C. git revert <id>
+**Correct option:** C. git revert &lt;id&gt;
 
-**Answer:** git revert <commit-id> — adds an undo commit.
+**Answer:** git revert &lt;commit-id&gt; — adds an undo commit.
 
-*Jawab:* git revert <commit-id> — undo commit jorta hai.
+*Jawab:* git revert &lt;commit-id&gt; — undo commit jorta hai.
 
 </details>
 
@@ -310,9 +310,9 @@ Options: **A.** git branch -r · **B.** git diff-tree --no-commit-id --name-only
 
 **Correct option:** B. git diff-tree --no-commit-id --name-only -r
 
-**Answer:** git diff-tree --no-commit-id --name-only -r <hash>
+**Answer:** git diff-tree --no-commit-id --name-only -r &lt;hash&gt;
 
-*Jawab:* git diff-tree --no-commit-id --name-only -r <hash>
+*Jawab:* git diff-tree --no-commit-id --name-only -r &lt;hash&gt;
 
 </details>
 
@@ -422,9 +422,9 @@ Options: **A.** git clean -f · **B.** git reset --hard · **C.** git rm · **D.
 
 **Correct option:** D. git rm --cached
 
-**Answer:** git rm --cached <file> (+ .gitignore).
+**Answer:** git rm --cached &lt;file&gt; (+ .gitignore).
 
-*Jawab:* git rm --cached <file> (+ .gitignore).
+*Jawab:* git rm --cached &lt;file&gt; (+ .gitignore).
 
 </details>
 
@@ -534,9 +534,9 @@ Options: **A.** git branch --go · **B.** git move · **C.** git restore -b · *
 
 **Correct option:** D. git switch -c
 
-**Answer:** git switch -c <name> (old: git checkout -b).
+**Answer:** git switch -c &lt;name&gt; (old: git checkout -b).
 
-*Jawab:* git switch -c <name> (purani: git checkout -b).
+*Jawab:* git switch -c &lt;name&gt; (purani: git checkout -b).
 
 </details>
 
@@ -585,9 +585,9 @@ Options: **A.** git cherry-pick · **B.** git fetch · **C.** git merge · **D.*
 
 **Correct option:** A. git cherry-pick
 
-**Answer:** git cherry-pick <hash>.
+**Answer:** git cherry-pick &lt;hash&gt;.
 
-*Jawab:* git cherry-pick <hash>.
+*Jawab:* git cherry-pick &lt;hash&gt;.
 
 </details>
 

@@ -49,7 +49,7 @@
 | 11 | Beginner | Git ki kuch bunyadi commands samjhayen. | init, status, clone, add, commit, push (plus pull, log, branch) | `git init; git add .; git commit -m "msg"; git push origin main` | Updated |
 | 12 | Beginner | Toota hua (aakhri) commit kaise theek karein? | git commit --amend — edit the last commit's message and/or add staged changes | `git commit --amend` | Verified |
 | 13 | Beginner | Git mein conflict kya hai, aur kaise hal karte hain? | Same lines edited in two branches, or edit vs delete; fix markers → git add → git commit | `git status; git add file; git commit` | Verified |
-| 14 | Beginner | Jo commit push ho kar public ho chuka ho usay kaise revert karein? | Fix in a new commit, or git revert <hash> (new commit undoing it) — never rewrite public history | `git revert <commit-id>` | Verified |
+| 14 | Beginner | Jo commit push ho kar public ho chuka ho usay kaise revert karein? | Fix in a new commit, or git revert &lt;hash&gt; (new commit undoing it) — never rewrite public history | `git revert <commit-id>` | Verified |
 | 15 | Beginner | git pull aur git fetch mein kya farq hai? | fetch downloads new commits into remote-tracking branches (origin/main) without changing your branch; pull = fetch + merge | `git fetch origin; git merge origin/main` | Updated |
 | 16 | Beginner | Git mein staging area (index) kya hai? | Intermediate area where changes are prepared and reviewed before commit (git add) | `git add file; git diff --staged` | Verified |
 | 17 | Beginner | SubGit kya hai? | Tool for SVN → Git migration; writable two-way Git mirror of an SVN repo | `subgit import --svn-url <url> repo.git` | Updated |
@@ -62,7 +62,7 @@
 | 24 | Intermediate | Delete hui branch wapas lane par kaun sa kaam wapas aata hai? | The commits the branch pointed to (via reflog); uncommitted/untracked work is not part of a branch | `git reflog; git branch <name> <sha>` | Wrong in video |
 | 25 | Intermediate | git status aur git diff mein kya farq hai? | status = which files are modified/staged/untracked (summary); diff = the exact line changes | `git status; git diff; git diff --staged` | Updated |
 | 26 | Intermediate | git clone aur git remote mein kya farq hai? | remote = named URL entry in config; clone = copy an existing repo into a new directory (sets origin) | `git remote -v` | Verified |
-| 27 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r <hash>; --no-commit-id --name-only for just file paths; or git show --name-only | `git diff-tree --no-commit-id --name-only -r <hash>` | Updated |
+| 27 | Intermediate | Kisi khaas commit mein badli hui files ki list kaise nikalein? | git diff-tree -r &lt;hash&gt;; --no-commit-id --name-only for just file paths; or git show --name-only | `git diff-tree --no-commit-id --name-only -r <hash>` | Updated |
 | 28 | Intermediate | git config ka kaam kya hai? | Set Git settings (user.name, user.email, editor, default branch) at system/global/local level | `git config --global user.name "Your Name"` | Verified |
 | 29 | Intermediate | Commit object mein kya hota hai? | Tree (snapshot of files), parent commit(s), author/committer, message; identified by a SHA-1 hash | `git cat-file -p HEAD` | Updated |
 | 30 | Intermediate | Jo branching strategies aap ne use ki hain unhein bayan karein. | Feature branching, task branching (task key in name), release branching (only fixes, merge to master + develop, tag) | `git switch -c feature/login` | Verified |
@@ -70,7 +70,7 @@
 | 32 | Intermediate | Kaise pata chale ke koi branch master mein merge ho chuki hai? | git branch --merged / --no-merged | `git branch --merged main` | Verified |
 | 33 | Intermediate | Mojooda commit amend karne ki bajaye naya commit banana kyun behtar hai? | Amend destroys the previous saved state; overused amend grows commits with unrelated changes; rewrites shared history | `-` | Verified |
 | 34 | Intermediate | Hooks directory mein kya hota hai? | .git/hooks — scripts run automatically on Git events (pre-commit, commit-msg, post-commit, pre-push) | `ls .git/hooks` | Verified |
-| 35 | Intermediate | File ko Git se kaise hatayen magar file system se nahi? | git rm --cached <file> + add to .gitignore; git restore --staged / git reset <file> only unstages | `git rm --cached secret.env` | Updated |
+| 35 | Intermediate | File ko Git se kaise hatayen magar file system se nahi? | git rm --cached &lt;file&gt; + add to .gitignore; git restore --staged / git reset &lt;file&gt; only unstages | `git rm --cached secret.env` | Updated |
 | 36 | Intermediate | Git workflow (GitFlow) samjhayen. | Two long-running branches — master (production-ready) and develop (integration); feature, release, hotfix branches | `-` | Verified |
 | 37 | Intermediate | HEAD, working tree aur index mein farq samjhayen. | Working tree = files you edit; index = staging file (paths, SHA-1, timestamps); HEAD = last commit of the checked-out branch | `git status` | Verified |
 | 38 | Intermediate | Fork, branch aur clone mein kya farq hai? | Fork = server-side copy on the hosting platform; clone = local copy of a repo; branch = separate line of development inside a repo | `git clone <url>; git branch feature-x` | Verified |
@@ -86,7 +86,7 @@
 | 48 | Advanced | Repository ko kaise configure karein ke commit se theek pehle code sanity-check tools chalein? | pre-commit hook script (linters, formatters); non-zero exit blocks the commit | `.git/hooks/pre-commit` | Verified |
 | 49 | Advanced | git cherry-pick kya hai? | Apply one specific commit from another branch onto the current branch (e.g. backport a fix) | `git cherry-pick <commit-hash>` | Verified |
 | 50 | Advanced | git reflog kya hai? | Local log of every move of branch tips and HEAD (commits, checkouts, resets) — the safety net | `git reflog` | Verified |
-| 51 | Advanced | git reflog se delete hui branch kaise wapas layen? | git reflog → find the SHA where the branch was → git checkout -b <branch> <sha> | `git checkout -b preprod <sha>` | Updated |
+| 51 | Advanced | git reflog se delete hui branch kaise wapas layen? | git reflog → find the SHA where the branch was → git checkout -b &lt;branch&gt; &lt;sha&gt; | `git checkout -b preprod <sha>` | Updated |
 | 52 | Advanced | git reflog ki kuch subcommands batayen. | show, expire, delete, exists (+ --help) | `git reflog show main` | Verified |
 | 53 | Advanced | "git push --force-with-lease" kya hai aur kab use karein? | Safer force-push after rewriting history — fails if someone else pushed in the meantime | `git push --force-with-lease` | Added - not in video |
 | 54 | Advanced | SHA-1 ya SHA-256 — Git kaun sa hash use karta hai? | SHA-1 (hardened) by default; SHA-256 repos supported (git init --object-format=sha256); Git 3.0 plans SHA-256 default | `git init --object-format=sha256` | Added - not in video |
@@ -771,7 +771,7 @@ Official documentation se check kiya, tareekh: 30 Nov 2026.
 | 2 | In Git, work is shared automatically by the commit command; in SVN nothing is shared automatically | Reverse: a Git commit is local until you push; an SVN commit goes straight to the central server | <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> | 30 Nov 2026 |
 | 3 | Hosting: GitHub, GitLab, Bitbucket, SourceForge, 'Git Enterprise' | GitHub Enterprise; also Azure Repos, Gitea/Forgejo; AWS CodeCommit closed to new customers (2024) | <https://docs.github.com/en/enterprise-server@latest> | 30 Nov 2026 |
 | 4 | git push origin master | Default branch on GitHub/GitLab is now main; Git 3.0 plans main as the default for new repositories | <https://git-scm.com/docs/BreakingChanges> | 30 Nov 2026 |
-| 5 | git fetch stores new commits in a new branch in your local repository | fetch updates remote-tracking branches (origin/<branch>); pull = fetch + merge | <https://git-scm.com/docs/git-fetch> | 30 Nov 2026 |
+| 5 | git fetch stores new commits in a new branch in your local repository | fetch updates remote-tracking branches (origin/&lt;branch&gt;); pull = fetch + merge | <https://git-scm.com/docs/git-fetch> | 30 Nov 2026 |
 | 6 | SubGit can be used with Atlassian Bitbucket Server | Bitbucket Server reached end of support in Feb 2024 (Data Center continues); git svn is another migration option | <https://git-scm.com/docs/git-svn> | 30 Nov 2026 |
 | 7 | 'What is Git history?' — a tree object with mode, name and SHA-1 of each item | That describes git ls-tree; history is the commit chain, viewed with git log | <https://git-scm.com/docs/git-ls-tree> | 30 Nov 2026 |
 | 8 | When a deleted branch is recovered, the stashed files in the stash list are recovered | Recovering a branch restores its commits; stashes are separate, and uncommitted/untracked work is not part of a branch | <https://git-scm.com/docs/git-reflog> | 30 Nov 2026 |
@@ -779,7 +779,7 @@ Official documentation se check kiya, tareekh: 30 Nov 2026.
 | 10 | Commit object = files, parent reference, 40-char SHA-1 | Commit = tree, parent(s), author, committer, message; ID is SHA-1 (40 hex) or SHA-256 (64 hex) in SHA-256 repos | <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects> | 30 Nov 2026 |
 | 11 | Remove from Git but keep on disk: git reset file or add to .gitignore | git reset/restore --staged only unstages; for tracked files use git rm --cached, then .gitignore | <https://git-scm.com/docs/git-rm> | 30 Nov 2026 |
 | 12 | git reset returns the entire working tree to the last committed state | Only reset --hard does that; --soft keeps changes staged, --mixed (default) keeps them unstaged | <https://git-scm.com/docs/git-reset> | 30 Nov 2026 |
-| 13 | Recover deleted branch: git checkout -b <branch-name> | git checkout -b <branch-name> <sha-from-reflog> (or git branch <name> <sha>) | <https://git-scm.com/docs/git-reflog> | 30 Nov 2026 |
+| 13 | Recover deleted branch: git checkout -b &lt;branch-name&gt; | git checkout -b &lt;branch-name&gt; &lt;sha-from-reflog&gt; (or git branch &lt;name&gt; &lt;sha&gt;) | <https://git-scm.com/docs/git-reflog> | 30 Nov 2026 |
 | 14 | Jenkins: Manage Jenkins → Manage Plugins → install Git plugin | Menu is now Manage Jenkins → Plugins; Git plugin is usually pre-installed; also add credentials, repo URL/Jenkinsfile and a webhook | <https://plugins.jenkins.io/git/> | 30 Nov 2026 |
 | 15 | (not mentioned) authentication to GitHub | GitHub stopped accepting account passwords for Git operations on 13 Aug 2021 — use SSH keys or tokens | <https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/> | 30 Nov 2026 |
 | 16 | (not mentioned) hash algorithm | SHA-1 (hardened) by default; SHA-256 repositories supported; Git 3.0 plans SHA-256 as default for new repos | <https://git-scm.com/docs/hash-function-transition> | 30 Nov 2026 |
@@ -817,7 +817,7 @@ Official documentation se check kiya, tareekh: 30 Nov 2026.
 | 9 | no-commit ID / name only | --no-commit-id / --name-only | Options |
 | 10 | Git config global, user.email | git config --global user.email | Command |
 | 11 | Git branch --now -merged | git branch --no-merged | Option |
-| 12 | Git reset file, or the echo filename and .gitignore | git rm --cached file; echo file >> .gitignore | Correct untrack command |
+| 12 | Git reset file, or the echo filename and .gitignore | git rm --cached file; echo file &gt;&gt; .gitignore | Correct untrack command |
 | 13 | raise-to sign | caret (^) | HEAD^2 parent selector |
 | 14 | undergoes the changes | undoes the changes | git revert |
 | 15 | last and commits | last N commits | Squash question |
@@ -826,7 +826,7 @@ Official documentation se check kiya, tareekh: 30 Nov 2026.
 | 18 | Git log format reverse | git log --format=%B --reverse HEAD..HEAD@{1} | Command |
 | 19 | Git biset | git bisect | Command |
 | 20 | Git space cherry hyphen pick | git cherry-pick | Command |
-| 21 | Git checkout hyphen b | git checkout -b <name> <sha> | Command (SHA added) |
+| 21 | Git checkout hyphen b | git checkout -b &lt;name&gt; &lt;sha&gt; | Command (SHA added) |
 | 22 | Git reflog help | git reflog --help | Command |
 | 23 | last branch | lost branch | Reflog sentence |
 | 24 | pull operation affects changes to the main repository | push sends changes to the main repository | Meaning |
