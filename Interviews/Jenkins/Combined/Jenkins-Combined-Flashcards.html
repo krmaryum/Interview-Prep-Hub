@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenkins Combined — Flashcards & Quiz</title>
+<style>
+:root{--bg:#0f1419;--panel:#1a2129;--panel2:#222b35;--text:#e6edf3;--muted:#8b98a5;--acc:#4aa3ff;--ok:#2ea043;--bad:#da3633;--B:#3fb950;--I:#d29922;--A:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:14px 18px 8px;max-width:980px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.4}
+.warn{background:#2d2208;border:1px solid #5a4410;color:#f0c86a;border-radius:8px;padding:6px 10px;font-size:.78rem;margin-top:8px}
+.bar{max-width:980px;margin:10px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;background:var(--panel);border-radius:9px;overflow:hidden;border:1px solid #2c3641}
+.grp button{border:0;background:none;color:var(--muted);padding:7px 11px;cursor:pointer;font-size:.85rem}
+.grp button.on{background:var(--acc);color:#fff}
+main{max-width:980px;margin:auto;padding:14px 18px 40px}
+.card{perspective:1200px;height:330px;cursor:pointer;user-select:none}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;background:var(--panel);border:1px solid #2c3641;overflow:auto}
+.back{transform:rotateY(180deg);background:#13261a;border-color:#245c34}
+.lv{position:absolute;top:12px;left:16px;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:#0b0f13}
+.lv.B{color:var(--B)}.lv.I{color:var(--I)}.lv.A{color:var(--A)}
+.num{position:absolute;top:12px;right:16px;color:var(--muted);font-size:.78rem}
+.en{font-size:1.25rem;line-height:1.45}
+.ru{font-size:1.02rem;color:#a9c7e8;margin-top:10px;line-height:1.45}
+.back .en{font-size:1.1rem}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:var(--muted);font-size:.72rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn{background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:9px 14px;border-radius:9px;cursor:pointer;font-size:.9rem}
+.btn:hover{border-color:var(--acc)}
+.btn.ok{background:#173d22;border-color:#2ea043}.btn.bad{background:#401a1a;border-color:#da3633}
+.stats{text-align:center;color:var(--muted);margin-top:10px;font-size:.85rem}
+.list .item{background:var(--panel);border:1px solid #2c3641;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.list .q{font-weight:600}.list .a{color:#9fe2b0;margin-top:5px}
+.qz .q{background:var(--panel);border:1px solid #2c3641;border-radius:14px;padding:20px 22px;position:relative}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;background:var(--panel2);border:1px solid #33404d;color:var(--text);padding:11px 14px;border-radius:10px;cursor:pointer;font-size:.95rem}
+.opt.right{background:#173d22;border-color:var(--ok)}.opt.wrong{background:#401a1a;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.res{background:var(--panel);border-radius:14px;padding:24px;text-align:center}
+.big{font-size:2.4rem;font-weight:800;margin:6px 0}
+table.lvl{margin:12px auto;border-collapse:collapse}table.lvl td{padding:4px 12px;border-bottom:1px solid #2c3641}
+.hidden{display:none}
+@media(max-width:600px){.card{height:380px}.en{font-size:1.08rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Jenkins Combined — Flashcards</h1>
+  <div class="sub">Prepared by: Muhammad Khalid Khan · Subject: Jenkins · Source: Edureka — Jenkins Tutorial: Continuous Integration overview with demo + Edureka — Jenkins Interview Questions · validated with official docs (2 Dec 2026) · Beginner → Advanced</div>
+  <div class="warn">This file is made with the help of AI, so it might have some errors or mistakes. Please check with the original interview recording.</div>
+</header>
+<div class="bar">
+  <div class="grp" id="mode"><button data-v="cards" class="on">Flashcards</button><button data-v="quiz">Quiz (MCQ)</button><button data-v="list">All cards</button></div>
+  <div class="grp" id="lang"><button data-v="both" class="on">Both</button><button data-v="en">English</button><button data-v="ru">Roman Urdu</button></div>
+  <div class="grp" id="level"><button data-v="all" class="on">All</button><button data-v="B">Beginner</button><button data-v="I">Intermediate</button><button data-v="A">Advanced</button></div>
+</div>
+<main>
+  <section id="cards">
+    <div class="card" id="card"><div class="inner">
+      <div class="face front"><span class="lv" id="fl"></span><span class="num" id="fn"></span><div class="en" id="fqe"></div><div class="ru" id="fqr"></div><div class="hint">Tap / Space to flip · ← → to move</div></div>
+      <div class="face back"><span class="lv" id="bl"></span><span class="num" id="bn"></span><div class="en" id="bae"></div><div class="ru" id="bar"></div></div>
+    </div></div>
+    <div class="ctl">
+      <button class="btn" id="prev">← Previous</button>
+      <button class="btn bad" id="again">✗ Again</button>
+      <button class="btn ok" id="know">✓ I know it</button>
+      <button class="btn" id="next">Next →</button>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="onlyAgain">Only "again" cards</button>
+      <button class="btn" id="restart">Start over</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section id="quiz" class="hidden qz"></section>
+  <section id="list" class="hidden list"></section>
+</main>
+<script>
+const CARDS = [{"lv": "B", "q_en": "Continuous Integration means…", "q_ru": "Continuous Integration ka matlab…", "a_en": "Developers merge code to a shared repo often; every commit is built and tested automatically.", "a_ru": "Developers code aksar shared repo mein merge karte hain; har commit khud build aur test hota hai.", "opts": ["Frequent merges, each commit auto built & tested", "Building once at the end of the project", "Deploying manually every month", "Writing code without version control"]}, {"lv": "B", "q_en": "Jenkins is written in…", "q_ru": "Jenkins kis language mein likha hai?", "a_en": "Java — an open-source automation server.", "a_ru": "Java — open-source automation server.", "opts": ["Java", "Python", "Go", "Ruby"]}, {"lv": "B", "q_en": "Jenkins was forked from…", "q_ru": "Jenkins kis se fork hua?", "a_en": "Hudson (2011, after an Oracle dispute).", "a_ru": "Hudson (2011, Oracle se ikhtilaf ke baad).", "opts": ["Hudson", "Bamboo", "TeamCity", "Travis CI"]}, {"lv": "B", "q_en": "Java version required by current Jenkins LTS (2.555.1+)?", "q_ru": "Mojooda Jenkins LTS (2.555.1+) ko kaun sa Java chahiye?", "a_en": "Java 21 or Java 25 (Java 17 dropped).", "a_ru": "Java 21 ya Java 25 (Java 17 khatam).", "opts": ["Java 21 or 25", "Java 8", "Java 11", "Any Java version"]}, {"lv": "B", "q_en": "Default Jenkins web port?", "q_ru": "Jenkins ka default web port?", "a_en": "8080", "a_ru": "8080", "opts": ["8080", "80", "22", "9090"]}, {"lv": "B", "q_en": "Preferred way to run Jenkins today?", "q_ru": "Aaj Jenkins chalane ka pasandeeda tareeqa?", "a_en": "Standalone (package/service, Docker, java -jar jenkins.war) — not on Tomcat 9.", "a_ru": "Standalone (package/service, Docker, java -jar jenkins.war) — Tomcat 9 par nahi.", "opts": ["Standalone / Docker / service", "Tomcat 9 only", "Inside a web browser", "Only on Windows"]}, {"lv": "B", "q_en": "Restart Jenkins on a Linux server?", "q_ru": "Linux server par Jenkins restart kaise?", "a_en": "sudo systemctl restart jenkins (or /safeRestart in the browser).", "a_ru": "sudo systemctl restart jenkins (ya browser mein /safeRestart).", "opts": ["systemctl restart jenkins", "jenkins --reboot", "git restart jenkins", "mvn restart"]}, {"lv": "B", "q_en": "Where is the initial admin password?", "q_ru": "Pehla admin password kahan hota hai?", "a_en": "/var/lib/jenkins/secrets/initialAdminPassword", "a_ru": "/var/lib/jenkins/secrets/initialAdminPassword", "opts": ["secrets/initialAdminPassword", "/etc/passwd", "jenkins.war", "~/.ssh/id_rsa"]}, {"lv": "B", "q_en": "Two components Jenkins mainly integrates?", "q_ru": "Jenkins zyada tar kin do components ko jorta hai?", "a_en": "Version control (Git, SVN…) and build tools (Maven, Ant, Gradle).", "a_ru": "Version control (Git, SVN…) aur build tools (Maven, Ant, Gradle).", "opts": ["SCM and build tools", "Email and chat", "DNS and DHCP", "CPU and RAM"]}, {"lv": "B", "q_en": "Simplest job type configured fully in the UI?", "q_ru": "Sab se saada job type jo poora UI mein configure hota hai?", "a_en": "Freestyle project.", "a_ru": "Freestyle project.", "opts": ["Freestyle project", "Multibranch pipeline", "Organization folder", "Shared library"]}, {"lv": "B", "q_en": "Maven is…", "q_ru": "Maven kya hai?", "a_en": "A build automation / dependency tool for Java (pom.xml).", "a_ru": "Java ka build automation / dependency tool (pom.xml).", "opts": ["Java build tool (pom.xml)", "A version control system", "A container runtime", "A Jenkins agent"]}, {"lv": "B", "q_en": "Jenkins pipelines are written in…", "q_ru": "Jenkins pipelines kis mein likhi jati hain?", "a_en": "Groovy (DSL).", "a_ru": "Groovy (DSL).", "opts": ["Groovy", "YAML only", "Bash only", "XML"]}, {"lv": "B", "q_en": "Bamboo is made by…", "q_ru": "Bamboo kis ne banaya?", "a_en": "Atlassian — commercial; Server edition ended Feb 2024 (Data Center remains).", "a_ru": "Atlassian — commercial; Server edition Feb 2024 mein khatam (Data Center baqi).", "opts": ["Atlassian", "CloudBees", "JetBrains", "Oracle"]}, {"lv": "I", "q_en": "Plugins are packaged as…", "q_ru": "Plugins kis shakal mein package hote hain?", "a_en": ".hpi / .jpi files written in Java.", "a_ru": "Java mein likhi .hpi / .jpi files.", "opts": [".hpi / .jpi", ".exe", ".rpm", ".zip only"]}, {"lv": "I", "q_en": "Modern name for master/slave?", "q_ru": "Master/slave ka naya naam?", "a_en": "Controller / agent.", "a_ru": "Controller / agent.", "opts": ["Controller / agent", "Leader / follower", "Server / client", "Primary / replica"]}, {"lv": "I", "q_en": "Can controller and agents run different OSes?", "q_ru": "Kya controller aur agents ke OS alag ho sakte hain?", "a_en": "Yes — Linux, Windows, macOS can be mixed (Video 1 said otherwise).", "a_ru": "Haan — Linux, Windows, macOS mila sakte hain (Video 1 ne ulta kaha).", "opts": ["Yes", "No, must be identical", "Only Linux agents", "Only Windows agents"]}, {"lv": "I", "q_en": "Replacement for JNLP/Java Web Start agents?", "q_ru": "JNLP/Java Web Start agents ka mutabadil?", "a_en": "Inbound agent.jar from the command line (TCP or WebSocket) or SSH.", "a_ru": "Command line se inbound agent.jar (TCP ya WebSocket) ya SSH.", "opts": ["Inbound agent.jar / SSH", "Java applet", "Flash plugin", "FTP upload"]}, {"lv": "I", "q_en": "Recommended executors on the controller (built-in node)?", "q_ru": "Controller (built-in node) par recommended executors?", "a_en": "0 — run builds on agents.", "a_ru": "0 — builds agents par.", "opts": ["0", "10", "Unlimited", "Equal to CPU × 4"]}, {"lv": "I", "q_en": "Authorisation with per-user and per-job permissions?", "q_ru": "Har user aur har job ki permissions wali authorisation?", "a_en": "Project-based Matrix Authorization Strategy.", "a_ru": "Project-based Matrix Authorization Strategy.", "opts": ["Project-based matrix", "Anyone can do anything", "Legacy mode", "Logged-in users can do anything"]}, {"lv": "I", "q_en": "Top block of a declarative pipeline?", "q_ru": "Declarative pipeline ka upar wala block?", "a_en": "pipeline { } (scripted uses node { }).", "a_ru": "pipeline { } (scripted mein node { }).", "opts": ["pipeline { }", "node { }", "job { }", "build { }"]}, {"lv": "I", "q_en": "Scripted vs declarative — which is Groovy-based?", "q_ru": "Scripted vs declarative — kaun Groovy-based hai?", "a_en": "Both.", "a_ru": "Dono.", "opts": ["Both", "Only scripted", "Only declarative", "Neither"]}, {"lv": "I", "q_en": "Main benefit of a Jenkinsfile in Git?", "q_ru": "Git mein Jenkinsfile ka bara fayda?", "a_en": "Pipeline is versioned and code-reviewed (PRs), with an audit trail.", "a_ru": "Pipeline ka version aur code review (PRs), audit trail ke saath.", "opts": ["Versioned & reviewed pipeline", "Faster CPU", "No need for agents", "Free plugins"]}, {"lv": "I", "q_en": "Where may the parameters directive appear?", "q_ru": "parameters directive kahan aa sakta hai?", "a_en": "Only once, at the top level of the pipeline block.", "a_ru": "Sirf ek dafa, pipeline block ke top level par.", "opts": ["Top level only", "Inside any stage", "Inside agent", "Inside post"]}, {"lv": "I", "q_en": "post condition that runs last, after all others?", "q_ru": "Kaun si post condition sab ke baad aakhir mein chalti hai?", "a_en": "cleanup", "a_ru": "cleanup", "opts": ["cleanup", "always", "success", "changed"]}, {"lv": "I", "q_en": "Cron for every Monday at 11:59 PM?", "q_ru": "Har Monday raat 11:59 ka cron?", "a_en": "59 23 * * 1 (hour is 0–23).", "a_ru": "59 23 * * 1 (hour 0–23).", "opts": ["59 23 * * 1", "59 11 * * 1", "23 59 * * 1", "59 11 * * 0"]}, {"lv": "I", "q_en": "What does H mean in Jenkins cron?", "q_ru": "Jenkins cron mein H ka matlab?", "a_en": "A hashed value that spreads jobs to avoid load spikes.", "a_ru": "Hashed value jo jobs phaila kar load spikes se bachata hai.", "opts": ["Hashed spread value", "Hour 0", "Holiday", "Halt"]}, {"lv": "I", "q_en": "Best trigger to build on every push?", "q_ru": "Har push par build ka behtareen trigger?", "a_en": "A webhook from GitHub/GitLab (Poll SCM wastes resources).", "a_ru": "GitHub/GitLab ka webhook (Poll SCM resources zaya karta hai).", "opts": ["Webhook", "Build periodically every minute", "Manual Build Now", "Email trigger"]}, {"lv": "I", "q_en": "Environment variable with the build's sequence number?", "q_ru": "Build ka number batane wala environment variable?", "a_en": "BUILD_NUMBER", "a_ru": "BUILD_NUMBER", "opts": ["BUILD_NUMBER", "JOB_URL", "NODE_NAME", "GIT_URL"]}, {"lv": "I", "q_en": "What does git config do in a job?", "q_ru": "Job mein git config kya karta hai?", "a_en": "Sets identity/settings only — it does not clone; use SCM → Git or the git step.", "a_ru": "Sirf identity/settings set — clone nahi karta; SCM → Git ya git step use karein.", "opts": ["Sets settings, doesn't clone", "Clones the repo", "Pushes to remote", "Deletes the workspace"]}, {"lv": "I", "q_en": "What should you back up to save Jenkins?", "q_ru": "Jenkins bachane ke liye kya backup karein?", "a_en": "JENKINS_HOME (config XML, jobs, plugins, secrets).", "a_ru": "JENKINS_HOME (config XML, jobs, plugins, secrets).", "opts": ["JENKINS_HOME", "/tmp", "Only jenkins.war", "Browser cache"]}, {"lv": "I", "q_en": "Second stage failed after first passed — fastest fix?", "q_ru": "Pehla stage pass, doosra fail — sab se tez hal?", "a_en": "Fix the cause, then Restart from Stage (declarative).", "a_ru": "Wajah theek karein, phir Restart from Stage (declarative).", "opts": ["Restart from Stage", "Reinstall Jenkins", "Delete JENKINS_HOME", "Rebuild all jobs"]}, {"lv": "I", "q_en": "Where should secrets live?", "q_ru": "Secrets kahan rakhein?", "a_en": "Jenkins Credentials store (withCredentials / credentials()).", "a_ru": "Jenkins Credentials store (withCredentials / credentials()).", "opts": ["Credentials store", "Inside the Jenkinsfile", "In the job description", "In console output"]}, {"lv": "A", "q_en": "Job type that auto-discovers branches with a Jenkinsfile?", "q_ru": "Kaun sa job type Jenkinsfile wali branches khud dhoondta hai?", "a_en": "Multibranch Pipeline.", "a_ru": "Multibranch Pipeline.", "opts": ["Multibranch Pipeline", "Freestyle", "Maven project", "External job"]}, {"lv": "A", "q_en": "Job DSL is…", "q_ru": "Job DSL kya hai?", "a_en": "A Groovy-based DSL + plugin that creates/updates jobs from code.", "a_ru": "Groovy-based DSL + plugin jo code se jobs banata/update karta hai.", "opts": ["Groovy DSL that creates jobs", "A YAML CI file", "A Docker image", "A test framework"]}, {"lv": "A", "q_en": "Deploy a custom plugin build today?", "q_ru": "Aaj custom plugin build deploy kaise?", "a_en": "Manage Jenkins → Plugins → Advanced → Deploy plugin (.hpi), then restart.", "a_ru": "Manage Jenkins → Plugins → Advanced → Deploy plugin (.hpi), phir restart.", "opts": ["Plugins → Advanced → Deploy", "Edit jenkins.war", "git push to Jenkins", "Copy to /tmp"]}, {"lv": "A", "q_en": "Plugin for dynamic build agents as pods?", "q_ru": "Pods ki shakal mein dynamic agents ka plugin?", "a_en": "Kubernetes plugin.", "a_ru": "Kubernetes plugin.", "opts": ["Kubernetes plugin", "Green Balls", "Join plugin", "Mailer"]}, {"lv": "A", "q_en": "Status of Blue Ocean now?", "q_ru": "Blue Ocean ka ab kya haal hai?", "a_en": "Deprecated (July 2026) — use Pipeline Graph View.", "a_ru": "Deprecated (July 2026) — Pipeline Graph View use karein.", "opts": ["Deprecated", "In alpha", "Default UI", "Required plugin"]}, {"lv": "A", "q_en": "Continuous delivery vs continuous deployment?", "q_ru": "Continuous delivery vs continuous deployment?", "a_en": "Delivery: manual approval to prod; deployment: every passing change goes to prod automatically.", "a_ru": "Delivery: prod par manual approval; deployment: har pass change khud prod par.", "opts": ["Delivery manual to prod, deployment automatic", "Same thing", "Deployment is manual", "Delivery skips tests"]}, {"lv": "A", "q_en": "Define whole controller config as YAML in Git?", "q_ru": "Poori controller config Git mein YAML se?", "a_en": "Configuration as Code (JCasC).", "a_ru": "Configuration as Code (JCasC).", "opts": ["JCasC", "Job DSL", "Blue Ocean", "ThinBackup"]}, {"lv": "A", "q_en": "Pause a pipeline for human approval?", "q_ru": "Insani approval ke liye pipeline rokna?", "a_en": "input step (wrap in timeout).", "a_ru": "input step (timeout ke andar).", "opts": ["input", "sleep", "stash", "parallel"]}];
+const LVN={B:"Beginner",I:"Intermediate",A:"Advanced"};
+let lang="both", level="all", deck=[], pos=0, marks={}, onlyAgain=false;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function pool(){return CARDS.map((c,i)=>({...c,id:i})).filter(c=>level==="all"||c.lv===level)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){deck=pool();if(onlyAgain)deck=deck.filter(c=>marks[c.id]==="again");pos=0;render()}
+function txt(en,ru){if(lang==="both"&&en===ru)return [en,""];return [lang!=="ru"?en:"", lang!=="en"?ru:""]}
+function render(){
+  $("card").classList.remove("flip");
+  if(!deck.length){$("fqe").textContent=onlyAgain?"No cards marked \"again\" 🎉":"No cards";$("fqr").textContent="";$("fl").textContent="";$("fn").textContent="";stats();return}
+  const c=deck[pos];const [qe,qr]=txt(c.q_en,c.q_ru);const [ae,ar]=txt(c.a_en,c.a_ru);
+  $("fqe").textContent=qe;$("fqr").textContent=qr;$("bae").textContent=ae;$("bar").textContent=ar;
+  for(const k of ["fl","bl"]){$(k).textContent=LVN[c.lv];$(k).className="lv "+c.lv}
+  $("fn").textContent=$("bn").textContent=(pos+1)+" / "+deck.length;stats()}
+function stats(){const p=pool();const k=p.filter(c=>marks[c.id]==="know").length,a=p.filter(c=>marks[c.id]==="again").length;
+  $("stats").textContent=`✓ Know: ${k}   ✗ Again: ${a}   Not marked: ${p.length-k-a}   (${p.length} cards in this level filter)`}
+function move(d){if(!deck.length)return;pos=(pos+d+deck.length)%deck.length;render()}
+function mark(m){if(!deck.length)return;marks[deck[pos].id]=m;move(1)}
+$("card").onclick=()=>$("card").classList.toggle("flip");
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("know").onclick=()=>mark("know");$("again").onclick=()=>mark("again");
+$("shuffle").onclick=()=>{shuffle(deck);pos=0;render()};
+$("onlyAgain").onclick=()=>{onlyAgain=true;build()};
+$("restart").onclick=()=>{onlyAgain=false;marks={};build()};
+document.addEventListener("keydown",e=>{if($("cards").classList.contains("hidden"))return;
+  if(e.code==="Space"){e.preventDefault();$("card").classList.toggle("flip")}
+  if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+// list
+function renderList(){$("list").innerHTML=pool().map((c,i)=>{const [qe,qr]=txt(c.q_en,c.q_ru),[ae,ar]=txt(c.a_en,c.a_ru);
+ return `<div class="item"><span class="lv ${c.lv}" style="position:static">${LVN[c.lv]}</span> <b>${i+1}.</b> <div class="q">${esc(qe)}${qr?`<div class="ru">${esc(qr)}</div>`:""}</div><div class="a">${esc(ae)}${ar?`<div class="ru">${esc(ar)}</div>`:""}</div></div>`}).join("")}
+// quiz
+let qz=[],qi=0,score=0,wrong=[],answers=[];
+function startQuiz(list){qz=shuffle((list||pool()).map(c=>({...c,o:shuffle(c.opts.map((t,i)=>({t,ok:i===0})))})));qi=0;score=0;wrong=[];answers=[];showQ()}
+function showQ(){const s=$("quiz");if(!qz.length){s.innerHTML="<div class='res'>No questions for this level.</div>";return}
+ if(qi>=qz.length)return result();const c=qz[qi];const [qe,qr]=txt(c.q_en,c.q_ru);
+ s.innerHTML=`<div class="q"><span class="lv ${c.lv}">${LVN[c.lv]}</span><span class="num">${qi+1} / ${qz.length} · Score ${score}</span><div style="margin-top:18px" class="en">${esc(qe)}</div>${qr?`<div class="ru">${esc(qr)}</div>`:""}
+ ${c.o.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o.t)}</button>`).join("")}
+ <div id="fb" class="stats"></div><div class="ctl"><button class="btn hidden" id="nq">Next question →</button></div></div>`;
+ s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i))}
+function pick(i){const c=qz[qi];const bs=$("quiz").querySelectorAll(".opt");bs.forEach(b=>b.disabled=true);
+ const ok=c.o[i].ok;c.o.forEach((o,k)=>{if(o.ok)bs[k].classList.add("right")});if(!ok){bs[i].classList.add("wrong");wrong.push(c)}else score++;
+ answers.push({lv:c.lv,ok});const [ae,ar]=txt(c.a_en,c.a_ru);$("fb").innerHTML=(ok?"✓ Correct. ":"✗ Not quite. ")+esc(ae)+(ar?"<br><span class='ru'>"+esc(ar)+"</span>":"");
+ const n=$("nq");n.classList.remove("hidden");n.onclick=()=>{qi++;showQ()}}
+function result(){const pct=Math.round(score*100/qz.length);const per={};answers.forEach(a=>{per[a.lv]=per[a.lv]||[0,0];per[a.lv][1]++;if(a.ok)per[a.lv][0]++});
+ $("quiz").innerHTML=`<div class="res"><div>Your score</div><div class="big">${score} / ${qz.length} (${pct}%)</div>
+ <table class="lvl">${["B","I","A"].filter(l=>per[l]).map(l=>`<tr><td>${LVN[l]}</td><td>${per[l][0]} / ${per[l][1]}</td><td>${Math.round(per[l][0]*100/per[l][1])}%</td></tr>`).join("")}</table>
+ <div class="ctl"><button class="btn" id="newq">New quiz</button>${wrong.length?`<button class="btn bad" id="rw">Retry only wrong ones (${wrong.length})</button>`:""}</div></div>`;
+ $("newq").onclick=()=>startQuiz();if(wrong.length)$("rw").onclick=()=>startQuiz(wrong.map(w=>CARDS[w.id]? {...CARDS[w.id],id:w.id}:w))}
+// toggles
+function grp(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+let mode="cards";
+function show(){["cards","quiz","list"].forEach(m=>$(m).classList.toggle("hidden",m!==mode));if(mode==="list")renderList();if(mode==="quiz")startQuiz()}
+grp("mode",v=>{mode=v;show()});
+grp("lang",v=>{lang=v;render();if(mode==="list")renderList();if(mode==="quiz")showQ()});
+grp("level",v=>{level=v;onlyAgain=false;build();show()});
+build();
+</script>
+</body>
+</html>
